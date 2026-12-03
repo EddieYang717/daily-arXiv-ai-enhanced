@@ -96,13 +96,6 @@ class Runner:
                     totals.add(page.total)
                     state['candidates'] = sorted(set(state['candidates']) | set(page.candidates))
                     state['metadata'].update(page.items)
-                    # A rolled-over /new page can still contain an older pending day's
-                    # papers. Reuse the metadata without moving their publication date.
-                    for previous_day, previous in self.state['days'].items():
-                        if previous_day < day:
-                            for identifier in set(previous['candidates']) & page.items.keys():
-                                previous['metadata'][identifier] = page.items[identifier]
-                                previous['errors'].pop(identifier, None)
                     state['errors'].update(page.errors)
                     for identifier in page.items:
                         state['errors'].pop(identifier, None)
@@ -145,7 +138,7 @@ class Runner:
         self.save()
         return sorted(days), papers
 
-    def process_day(self, day):
+    def process_day(self, day, *, reserve_earlier=True):
         state = self.day(day)
         if state['language'] != self.language:
             raise ValueError(f'{day}: pending language differs from current language')
@@ -154,11 +147,12 @@ class Runner:
         retained = {i: row for i, row in existing.items() if successful_ai(row, historical=True)}
         expected = set(state['candidates']) | set(existing)
         reserved = {}
-        for previous_day, previous in sorted(self.state['days'].items()):
-            if previous_day < day:
-                for identifier in set(previous['candidates']) & expected - existing.keys():
-                    if identifier not in self.published:
-                        reserved.setdefault(identifier, previous_day)
+        if reserve_earlier:
+            for previous_day, previous in sorted(self.state['days'].items()):
+                if previous_day < day:
+                    for identifier in set(previous['candidates']) & expected - existing.keys():
+                        if identifier not in self.published:
+                            reserved.setdefault(identifier, previous_day)
         expected -= reserved.keys()
         skipped = {i for i in expected if i not in existing and i in self.published and self.published[i] != day}
         expected -= skipped
@@ -274,16 +268,13 @@ class Runner:
             if mode == 'daily':
                 if day != utc_date():
                     raise ValueError('daily only accepts the current UTC date; use backfill for past IDs')
-                if manifest:
-                    _, papers = self.seed_backfill(manifest)
                 self.collect_daily(day)
-                days = sorted(d for d, state in self.state['days'].items()
-                    if d != day and (not state['listing_complete'] or
-                        any(i not in self.published for i in state['candidates']))) + [day]
+                # An unfinished historical day must not fail or claim papers from today's run.
+                ok = self.process_day(day, reserve_earlier=False)
             else:
                 days, papers = self.seed_backfill(manifest)
-            for target in days:
-                ok = self.process_day(target) and ok
+                for target in days:
+                    ok = self.process_day(target) and ok
             if not self.dry_run:
                 self.report['indexed_files'] = len(reindex(self.root))
                 self.report['publication_ready'] = True
@@ -326,6 +317,8 @@ def main(argv=None):
         parser.error('Invalid categories')
     if args.mode == 'backfill' and not args.manifest:
         parser.error('backfill requires --manifest')
+    if args.mode != 'backfill' and args.manifest:
+        parser.error('--manifest is only supported in backfill mode')
     try:
         runner = Runner(args.data_root, args.report_dir, language, os.environ.get('MODEL_NAME') or 'deepseek-chat', categories, args.dry_run)
         runner.original_published = dict(runner.published)

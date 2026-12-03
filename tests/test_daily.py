@@ -281,6 +281,60 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(runner.day('2026-09-28')['candidates'], ['2609.00001'])
         self.assertFalse(list((self.root / 'data').iterdir()))
 
+    def test_daily_ignores_incomplete_history_without_losing_live_papers(self):
+        day, old = '2026-09-28', '2026-09-25'
+        previous = self.root / 'data/2026-09-24_AI_enhanced_Chinese.jsonl'
+        write_jsonl(previous, [enriched(paper('2609.00003'))])
+        original = previous.read_bytes()
+        client = FakeClient({
+            'https://arxiv.org/list/cs.IT/new': listing(total=2, next_url='?page=2'),
+            'https://arxiv.org/list/cs.IT/new?page=2': listing('2609.00003', total=2),
+            'https://arxiv.org/list/eess.SP/new': listing(count=0, total=0),
+        })
+        runner = self.runner(client=client, enhancer=lambda rows, m, l, cb: [cb(i['id'], enriched(i)) for i in rows])
+        # One older ID appears again in the current list and one is historical only.
+        checkpoint = runner.day(old)
+        checkpoint['candidates'] = ['2609.00001', '2609.00002']
+        checkpoint['errors'] = {'_listing': 'HTTP 429'}
+        untouched = copy.deepcopy(checkpoint)
+        with patch('arxiv_daily.runner.utc_date', return_value=day):
+            self.assertTrue(runner.run('daily', day))
+        self.assertEqual(set(runner.report['days']), {day})
+        self.assertEqual(runner.report['days'][day]['already_published'], ['2609.00003'])
+        self.assertEqual(runner.report['reconciliation'], [])
+        self.assertEqual([row['id'] for row in read_jsonl(self.root / f'data/{day}.jsonl')], ['2609.00001'])
+        self.assertEqual(runner.day(old), untouched)
+        self.assertEqual(previous.read_bytes(), original)
+        self.assertTrue(all('/list/' in url for url in client.calls))
+        self.assertFalse((self.root / f'data/{old}.jsonl').exists())
+
+    def test_daily_failure_is_reported_for_incomplete_current_listing(self):
+        day = '2026-09-28'
+        runner = self.runner(client=FakeClient({
+            'https://arxiv.org/list/cs.IT/new': listing(),
+            'https://arxiv.org/list/eess.SP/new': FetchError('HTTP 429'),
+        }), enhancer=lambda *args: self.fail('AI must not be called for an unverified list'))
+        runner.day('2026-09-25')['status'] = 'incomplete'
+        with patch('arxiv_daily.runner.utc_date', return_value=day):
+            self.assertFalse(runner.run('daily', day))
+        self.assertFalse(runner.report['ok'])
+        self.assertEqual(set(runner.report['days']), {day})
+        self.assertEqual(runner.report['days'][day]['status'], 'incomplete')
+        self.assertFalse(list((self.root / 'data').iterdir()))
+
+    def test_daily_verified_empty_listing_succeeds_with_an_old_gap(self):
+        day = '2026-09-28'
+        runner = self.runner(client=FakeClient({
+            f'https://arxiv.org/list/{category}/new': listing(count=0, total=0)
+            for category in TARGETS
+        }), enhancer=lambda *args: self.fail('AI must not be called for an empty list'))
+        runner.day('2026-09-25')['status'] = 'incomplete'
+        with patch('arxiv_daily.runner.utc_date', return_value=day):
+            self.assertTrue(runner.run('daily', day))
+        self.assertEqual(set(runner.report['days']), {day})
+        self.assertEqual(runner.report['days'][day]['status'], 'no_new_content')
+        self.assertFalse(list((self.root / 'data').iterdir()))
+
     def test_pagination_complete_and_missing_next_detected(self):
         first_url = 'https://arxiv.org/list/cs.IT/new'
         next_url = first_url + '?skip=1&show=1'

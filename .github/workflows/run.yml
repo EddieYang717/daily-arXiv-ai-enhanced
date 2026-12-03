@@ -1,10 +1,6 @@
 name: arXiv-daily-ai-enhanced
 
 on:
-  # Bootstrap this incident's recovery when its reviewed manifest reaches main.
-  push:
-    branches: [main]
-    paths: [recovery/2026-09-24-28.json]
   schedule:
     - cron: "30 1 * * *"
   workflow_dispatch:
@@ -52,7 +48,7 @@ jobs:
       - run: uv sync --frozen
       - name: Offline regression tests
         run: uv run --frozen python -m unittest discover -s tests -v
-      - name: Collect, recover and validate daily bundles
+      - name: Collect and validate requested bundles
         id: process
         continue-on-error: true
         env:
@@ -61,7 +57,7 @@ jobs:
           TOKEN_GITHUB: ${{ secrets.TOKEN_GITHUB }}
         run: |
           args=("$MODE" --data-root _data_branch --report-dir run-artifacts)
-          if [[ "$MODE" == "backfill" || "$MODE" == "daily" ]]; then
+          if [[ "$MODE" == "backfill" ]]; then
             args+=(--manifest recovery/2026-09-24-28.json)
           fi
           if [[ "$DRY_RUN" == "true" ]]; then
