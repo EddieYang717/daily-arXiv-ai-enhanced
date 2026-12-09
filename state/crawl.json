@@ -125776,11 +125776,2005 @@
         "cs.IT",
         "eess.SP"
       ]
+    },
+    "2026-12-09": {
+      "ai": {
+        "2612.11859": {
+          "item": {
+            "AI": {
+              "conclusion": "显式建模视角可靠性的质量加权融合策略可有效缓解多视角HRRP质量不一致问题，为多基地雷达目标识别提供鲁棒方案。",
+              "method": "两阶段训练：先用UNet编码器预训练学习鲁棒HRRP特征表示，再微调以提取逐视角特征；由质量感知加权网络预测各视角可靠性权重并加权特征贡献，随后拼接送入特征融合模块完成跨视角融合与分类。",
+              "motivation": "多基地雷达中各站点位置不同、杂波与干扰等非理想因素导致多视角HRRP成像质量不一致，现有识别方法无法感知质量差异，识别性能退化。",
+              "relevance_reason": "该文面向雷达HRRP目标识别，虽涉及多视角特征融合与质量加权，但不涉及CSI获取、信道估计、CSI反馈压缩或信道知识建模，与研究方向仅属泛雷达AI邻域。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "雷达目标识别",
+                "多视角特征融合",
+                "质量感知加权"
+              ],
+              "result": "实验表明QAMN在多基地雷达场景下相较现有方法显著提升识别性能。",
+              "tldr": "提出质量感知多视角识别网络QAMN，对多基地雷达各视角HRRP的可靠性显式建模，用质量加权与跨视角融合提升目标识别鲁棒性。"
+            },
+            "abs": "https://arxiv.org/abs/2612.11859",
+            "authors": [
+              "Guozheng Sun",
+              "Lei Wang",
+              "Yanhao Wang",
+              "Yimin Liu"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.11859",
+            "pdf": "https://arxiv.org/pdf/2612.11859",
+            "summary": "Radar automatic target recognition (RATR) based on high-resolution range profile (HRRP) has attracted increasing attention for its ability to capture fine-grained structural features. However, in multistatic radar systems, heterogeneous operating conditions such as varying radar positions and nonideal factors like clutter and interference can lead to multi-view HRRPs with inconsistent imaging quality. Existing recognition methods are generally unable to perceive such quality variations, thereby resulting in degraded recognition performance. To address this, we propose a quality-aware multi-view recognition network (QAMN) that explicitly models the reliability of each HRRP for robust multi-view target recognition. QAMN is trained in two stages: a UNet-based encoder is first pre-trained to learn robust HRRP feature representations. Subsequently, the encoder is fine-tuned to extract per-view features, while a quality-informed weighting network predicts reliability weights and applies them to weight the feature contributions. The weighted features are then concatenated and fed into a feature fusion module that performs efficient cross-view feature integration and classification. Experimental results demonstrate that the proposed QAMN significantly improves recognition performance in multistatic radar systems compared with existing methods.",
+            "title": "Quality-Aware HRRP Target Recognition Network for Multistatic Radar Systems"
+          },
+          "key": "5346e0e74b160fecdba3624e850eaa5aa1ccfa69ffdc09fa4cc825654ef9486b"
+        },
+        "2612.12079": {
+          "item": {
+            "AI": {
+              "conclusion": "TCN提取的CTG表征具有一定判别力，叠加登记数据可显著提升新生儿结局预测性能，为CTG解读与临床预警提供了真实世界证据。",
+              "method": "基于斯德哥尔摩地区公立医院30,871例分娩及瑞典妊娠登记数据构建真实世界队列；用时间卷积网络（TCN）学习CTG表征，并与母体登记特征融合进行低Apgar预测，另做登记因素效应分析。",
+              "motivation": "产时监测中若能提前预测新生儿不良结局，可帮助临床团队做好准备与支持，因此需要评估CTG的预测能力以及母体登记信息的增量价值。",
+              "relevance_reason": "该文属于产科临床预测（CTG信号+登记数据），与无线通信CSI获取、信道估计/反馈/压缩等研究方向无关。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "本地测试集4,629例中，仅CTG的AUROC为0.689、AP为0.121；融合登记数据后AUROC升至0.763、AP升至0.207。高龄、较高BMI、既往剖宫产与低Apgar风险升高相关，产次多与身材较高与风险降低相关。",
+              "tldr": "该研究用时间卷积网络（TCN）从产时胎心监护（CTG）信号中学习表征，并结合瑞典妊娠登记数据预测低Apgar评分（<7）；在30,871例出生队列中，AUROC由0.689（仅CTG）提升至0.763（融合登记数据）。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12079",
+            "authors": [
+              "Xinqi Bao",
+              "Lukas Uggla",
+              "Sophia Brismar Wendel",
+              "Max Gordon",
+              "Saikat Chatterjee"
+            ],
+            "categories": [
+              "eess.SP",
+              "cs.LG"
+            ],
+            "comment": null,
+            "id": "2612.12079",
+            "pdf": "https://arxiv.org/pdf/2612.12079",
+            "summary": "Anticipating neonatal outcomes during intrapartum monitoring could help clinical teams prepare for assessment and support. This study aimed to examine how well cardiotocography (CTG) predicts low Apgar score (smaller than 7) and how much maternal registry data add to that prediction in the real-world cohort. The cohort comprised 30,871 births at public hospitals in the Stockholm region, together with the registry data from Swedish Pregnancy Register. A temporal convolutional network was trained to learn the CTG representations. In 4,629 local test cases, it achieved an AUROC of 0.689 and average precision (AP) of 0.121, showing discrimination. When adding the registry data to the CTG feature representations, it further increased the performance with the AUROC to 0.763 and AP to 0.207. Besides, in the registry effect analysis, older maternal age, higher body mass index, and prior cesarean delivery were associated with higher odds of low Apgar, while greater parity and taller maternal stature were associated with lower odds. These findings provide real-world evidence for interpreting CTG and predicting neonatal outcomes.",
+            "title": "Cardiotocography and Registry Data for Predicting Neonatal Outcomes in a Real-World Cohort"
+          },
+          "key": "43b782e49598ea79fd28b76c4b739359f4c8e248fde1a3259af50437bd17242a"
+        },
+        "2612.12089": {
+          "item": {
+            "AI": {
+              "conclusion": "大规模无标签CTG预训练可替代相当比例标注数据，收益随任务与标签量变化；对标注资源受限的团队开展CTG研究有实用价值，但与本课题的无线CSI方向无关联。",
+              "method": "CTG-FM采用卷积层+3层双向Transformer，预训练任务为对被掩码片段预测教师模型特征；与同架构从头训练在三类设置下对比：STHLM队列13项出生结局任务（不同标签量）、CTU-UHB直接迁移与本地微调、CTU-UHB训练并在Lille外部队列测试减速定位。",
+              "motivation": "公开产时CTG数据稀缺且标签（出生结局、减速定位）获取代价高，需评估自监督预训练能在多大程度上减少标注需求。",
+              "relevance_reason": "论文属生物医学生理信号（胎心监护）基础模型研究，与无线通信CSI获取、反馈、压缩及信道建模无任何关联，属研究画像明确排除的bio/medical AI。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "标签稀缺时收益最大：Apgar<7任务100个标签下AUROC由0.564升至0.601；全标签时相当（0.688 vs 0.689）。CTU-UHB每折200条微调AUROC 0.628，高于441–442条从头训练的0.585（+0.043，95%CI 0.006–0.079）；Lille事件级F1分别为0.428持平。",
+              "tldr": "提出轻量级产时CTG基础模型CTG-FM（约26万参数，3层双向Transformer），在3万余条无标签胎心/宫缩波形上以掩码片段教师特征预测进行自监督预训练，量化其可替代的标注量。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12089",
+            "authors": [
+              "Xinqi Bao",
+              "Max Gordon",
+              "Sophia Brismar Wendel",
+              "Saikat Chatterjee"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12089",
+            "pdf": "https://arxiv.org/pdf/2612.12089",
+            "summary": "Publicly available intrapartum cardiotocography (CTG) data are limited, and labels for tasks such as birth outcome prediction and fetal heart rate deceleration localization are costly to obtain. This study introduces CTG-FM, a lightweight intrapartum CTG foundation model with convolutional layers, three bidirectional Transformer layers, and approximately 260,000 parameters, and evaluates how many labels self-supervised pretraining can save. CTG-FM was pretrained on unlabeled fetal heart rate and uterine contraction waveforms from 30,871 Stockholm deliveries by predicting teacher-derived features for masked segments. We compared the pretrained model with the same architecture trained from scratch in three settings: 13 birth outcome tasks at different label counts in Stockholm cohort (STHLM), birth outcome prediction in CTU-UHB by direct transfer and local fine-tuning, and deceleration localization after training in CTU-UHB and testing in the independent Lille cohort. Pretraining helped most when labels were scarce. For 1-min Apgar below 7, AUROC rose from 0.564 to 0.601 with 100 labels. With all labels, performance was similar (0.688 versus 0.689). In CTU-UHB, fine-tuning on 200 local recordings per fold achieved an AUROC of 0.628, exceeding 0.585 for training from scratch on all 441--442 (difference +0.043, 95% CI 0.006--0.079). With 130 CTU-UHB recordings for fine-tuning or 260 for training from scratch, event-level F1 in Lille was identical (0.428). Pretraining on a large unlabeled CTG cohort can replace a substantial share of the labeled data. The benefit varies by task and diminishes as more labels become available, helping teams with limited annotation resources conduct CTG research.",
+            "title": "CTG-FM: A Foundation Model for Intrapartum Cardiotocography Analysis"
+          },
+          "key": "24e34f869b25b266df049cc8312a674df81dffe1bdcf5c902f9547d79dd54697"
+        },
+        "2612.12197": {
+          "item": {
+            "AI": {
+              "conclusion": "锚点条件化+共享随机候选池+索引传输的框架可有效改善超低码率语义压缩的率-语义折中；但其为NLP文本压缩，未涉及无线信道或CSI问题。",
+              "method": "两阶段方案：编码端发送选定锚点token及其位置，条件化共享掩码语言模型，使候选生成分布集中于源句语义邻域；编解码端以共享随机性生成同一有限候选池，编码端再发送熵编码索引，选出在码率与相似度折中上最优的候选。",
+              "motivation": "超低码率下语义文本压缩允许解码器不逐字复现源句、只需保持语义；现有方法在该码率区间语义保真度不足。",
+              "relevance_reason": "该文为自然语言语义压缩方法，虽涉及压缩与生成式模型，但与CSI获取、信道估计/反馈及无线物理层AI无直接关联。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "语义压缩",
+                "生成式模型/掩码语言模型",
+                "超低码率压缩"
+              ],
+              "result": "在WikiText与European Parliament语料上，以嵌入余弦相似度和双向蕴含为指标，ACSLM相比现有方法在超低码率区间显著提升语义质量。",
+              "tldr": "提出ACSLM两阶段语义文本压缩方案：先传输锚点token及位置以条件化共享掩码语言模型生成候选池，再传熵编码索引选中语义最优重建，在超低码率下显著提升语义质量。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12197",
+            "authors": [
+              "Jinheng Zhang",
+              "Tara Javidi",
+              "Shirin Saeedi Bidokhti"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": null,
+            "id": "2612.12197",
+            "pdf": "https://arxiv.org/pdf/2612.12197",
+            "summary": "We study semantic text compression in the ultra-low-rate regime, where the decoder need not reproduce the source sentence exactly but should preserve its meaning under a semantic similarity measure. We propose Anchored Channel Simulation with Language Models (ACSLM), a two-stage compression scheme that extracts a compact anchor description for shared candidate reconstructions generation. The encoder first transmits selected anchor tokens and their positions, which condition a shared masked language model and concentrate the candidate-generation distribution around the semantic neighborhood of the source sentence. The encoder and decoder then generate a common finite pool of candidate reconstructions using shared randomness, and the encoder transmits an entropy-coded index identifying the candidate that best balances a tradeoff between rate and similarity. We evaluate the resulting rate--semantic-quality tradeoffs on WikiText and European Parliament corpora using embedding-based cosine similarity and bidirectional entailment as semantic quality metrics. Our results show that ACSLM substantially improves semantic quality especially at the ultra-low-rate regime compared with existing works.",
+            "title": "Ultra-Low-Rate Semantic Text Compression with Anchored Language Models"
+          },
+          "key": "201a9eed222fafdecd36e1020bb4e479cf651d1f9b2b54687381fbddaf0015f0"
+        },
+        "2612.12230": {
+          "item": {
+            "AI": {
+              "conclusion": "该文为RIS/RHS及相关超表面变形提供系统性参考与教学性框架，指出信道建模与信道估计是超表面收发机落地的关键环节，并预示超表面向收发机内集成的发展方向。",
+              "method": "综述/教程式方法：回顾从Gabor全息、反射阵到编码超表面的物理与历史根源；总结RIS文献在信号与路径损耗建模、部署与安装、波束成形、信道估计、原型与应用方面的结论；构建统一分类法（STAR-RIS/IOS、主动RIS、BD-RIS、堆叠智能超表面、动态超表面天线、共形与形状自适应表面、流体/可移动/夹持天线等）。",
+              "motivation": "可编程超表面已将无线传播环境从不可控损伤转变为可优化资源，且超表面硬件正从环境墙面进入收发机内部（如RHS），但领域缺乏贯通RIS到RHS的物理脉络、建模方法与形态分类的统一梳理。",
+              "relevance_reason": "论文系统覆盖RIS/RHS的信道建模、路径损耗与信道估计等核心无线信道问题，与CSI获取和RIS辅助信道估计方向高度相关，但为综述性质、未提出新的AI方法。",
+              "relevance_score": 4,
+              "relevance_topics": [
+                "RIS-assisted channel estimation",
+                "信道与路径损耗建模",
+                "RIS",
+                "全息表面/超表面收发机",
+                "波束成形"
+              ],
+              "result": "给出一条从RIS到RHS的连贯技术演进路径，归纳RHS基于导波泄漏与全息干涉图样记录的波束成形机理，并将多种新兴表面形态纳入统一分类框架，梳理其信道估计与建模挑战。",
+              "tldr": "综述与教程：系统梳理从可重构智能表面（RIS）到可重构全息表面（RHS）的物理起源、信道与路径损耗建模、部署、波束成形、信道估计与原型应用，并给出各类衍生表面形态的统一分类。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12230",
+            "authors": [
+              "Jalal Jalali",
+              "Mostafa Darabi",
+              "Rodrigo C. de Lamare",
+              "Marco Di Renzo"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12230",
+            "pdf": "https://arxiv.org/pdf/2612.12230",
+            "summary": "Programmable metasurfaces have changed the way in which wireless engineers view the radio channel. Within a few years, reconfigurable intelligent surfaces (RISs) turned the propagation environment from an uncontrollable impairment into a resource that can be optimized. The same metasurface hardware is now moving from the walls of the environment into the transceiver itself. The reconfigurable holographic surface (RHS) is the clearest example of this shift: a thin, low-cost antenna{, typically} with embedded feeds, elements that control how much of a guided reference wave leaks into free space, and beamforming achieved by recording an interference pattern in the same manner as an optical hologram. This paper is a survey and tutorial on the path from RIS to RHS. We first review the physical and historical roots of the field, from Gabor's holography and reflectarrays to coding metasurfaces. We then summarize what the RIS literature has established about signal and path-loss modeling, deployment and mounting, beamforming, channel estimation, prototypes and applications, and outline {how these results led to generalizations of the early concepts}. Next, we organize the many surface forms that emerged from RIS into a unified taxonomy: simultaneously transmitting and reflecting surfaces and intelligent omni-surfaces, active RIS, beyond-diagonal RIS, stacked intelligent metasurfaces, dynamic metasurface antennas, conformal and shape-adaptive surfaces, as well as fluid, movable and pinching antennas.",
+            "title": "From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces: A Comprehensive Survey for Future Wireless Networks"
+          },
+          "key": "c8189cf4bb376b10f6ff8968f03162545ee8bba6a017f4388449d7c1383b1cc8"
+        },
+        "2612.12240": {
+          "item": {
+            "AI": {
+              "conclusion": "所提上下界与修正估计为该类复合FSO信道提供了带严格误差保证、可解析计算的LCR评估方法，并给出仅用较大极限速率即可满足容差的充分条件。",
+              "method": "构造两个准静态极限LCR（各忽略一种时间变化来源但保留双边缘分布），以RSS作为下界、加权和作为上界，推导均匀相对误差界；零偏轴情形下给出闭式极限LCR以实现无求积计算；用高斯过程仿真与1200组条件的收敛数值积分对比验证。",
+              "motivation": "复合FSO信道中两增益同时随时间变化时，精确LCR需数值积分，缺乏可解析计算且带误差保证的近似手段。",
+              "relevance_reason": "论文属FSO信道二阶统计量（LCR）的解析建模，不涉及CSI获取/反馈、AI方法或射频MIMO/massive MIMO/mmWave/RIS信道，故与研究画像关联很弱。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "FSO信道建模",
+                "衰落统计（LCR）"
+              ],
+              "result": "RSS低估的相对误差一致低于3.21%，几何平均修正估计的双侧相对误差低于1.65%；仿真中最大绝对相对误差约3.05%（RSS）与1.63%（修正估计）。",
+              "tldr": "分析复合FSO信道（对数正态湍流+Rician指向误差）的LCR近似：给出RSS下界与加权和上界的相对误差界（<3.21%），并用几何平均得到双向误差<1.65%的修正估计。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12240",
+            "authors": [
+              "Dong-ha Oh",
+              "Yu-jin Choi",
+              "Ji-sang Yoo",
+              "Jung-Hoon Noh"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": "13 pages, 4 figures",
+            "id": "2612.12240",
+            "pdf": "https://arxiv.org/pdf/2612.12240",
+            "summary": "The level crossing rate (LCR) describes how often fades occur in wireless links. For composite free-space optical (FSO) channels with independent lognormal turbulence and Rician pointing displacement, exact LCR evaluation with both gains varying in time requires numerical integration. We analyze the root-sum-of-squares (RSS) approximation, a lower bound combining two quasi-static limiting LCRs. Each limiting LCR neglects one source of temporal variation while retaining both marginal gain distributions. From these rates, we derive a sharp weighted-sum upper bound that, together with the RSS lower bound, guarantees relative RSS underestimation uniformly below 3.21% across the stated model family. The geometric mean of the bounds gives a corrected estimate with a uniform two-sided relative-error bound below 1.65%. The limiting-rate ratio at the reception threshold also gives a sufficient condition for using the larger limiting LCR alone within a prescribed tolerance. At zero boresight, closed-form limiting LCRs enable quadrature-free evaluation of RSS, the weighted-sum upper bound, the corrected estimate, and the dominant-rate condition. Gaussian-process simulations assess the analytical LCRs. Separate comparisons with converged numerical integration across 1200 sampled conditions give maximum observed absolute relative errors of approximately 3.05% for RSS and 1.63% for the corrected estimate.",
+            "title": "Level Crossing Rate Approximations for Composite FSO Channels With Uniform Error Guarantees"
+          },
+          "key": "5236688204d5977648cb20fb2a2b8684e82f71368af56bfc42840dbeea2fdc96"
+        },
+        "2612.12405": {
+          "item": {
+            "AI": {
+              "conclusion": "训练码字的时序决定了可复用于新码字的响应成分；可在采集EEG前评估码书与试次窗口，以判断起始与结束响应能否被分别估计。",
+              "method": "将重卷积解码器分解为空间滤波器（EEG通道加权和）与时间响应（预测闪光序列诱发波形），在三个公开数据集上以匹配训练规模分别用目标用户或其他用户估计两部分；并通过仿真与实测EEG检验闪光时序对解码的影响。",
+              "motivation": "c-VEP脑机接口对新用户和新刺激码字需要重新校准，限制灵活性；作者希望明确解码器中哪些部分需个体校准、哪些可跨用户/跨码字复用。",
+              "relevance_reason": "该文属于脑机接口EEG信号解码，与无线CSI获取、信道估计、反馈压缩等研究主题无关联。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "无目标用户校准时，31.5 s Gold码试次平均准确率91.0%（新用户）和92.4%（未参与训练的码字）；2.2 s试次从m序列到burst码84.4%、反向72.2%。个体空间滤波器提升2.3–11.6个百分点，个体时间响应在码书内提升2.3–11.3个百分点但跨码族无显著增益；burst码中固定闪光时长导致起始/结束响应不可分离，仿真复现了大部分迁移损失。",
+              "tldr": "该论文研究c-VEP型脑机接口中重卷积解码器的可迁移性，分析空间滤波与时间响应两部分各自受益于个体校准的程度，以及闪光时序对跨码字时间响应迁移的影响。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12405",
+            "authors": [
+              "Soroush Zare",
+              "Ye Sun"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12405",
+            "pdf": "https://arxiv.org/pdf/2612.12405",
+            "summary": "Objective. Brain-computer interfaces based on code-modulated visual evoked potentials (c-VEPs) require calibration for new users and stimulus codes, limiting their flexibility. This study investigated which parts of a reconvolution decoder benefit from individual calibration and how flash timing affects temporal response transfer across codes. Approach. The decoder was evaluated in terms of a spatial filter, which forms a weighted sum of electroencephalography (EEG) channels, and a temporal response, which predicts the waveform evoked by a flash sequence. In three public datasets, each part was estimated from the target user or other users at matched training sizes. The effect of flash timing on decoding was tested in simulations and recorded EEG. Main results. Without target-user calibration, mean accuracy on 31.5 s Gold-code trials was 91.0% for new users and 92.4% for codes held out of training (chance 5%). On 2.2 s trials from new users, accuracy was 84.4% from m-sequence to burst codes and 72.2% in reverse (chance 25%). At the largest matched training sizes, individual spatial filters improved accuracy by 2.3 to 11.6 percentage points. Individual temporal responses improved accuracy by 2.3 to 11.3 percentage points within a code book but not detectably across the two code families. In the tested burst codes, every flash had the same duration, so onset and offset responses could not be estimated separately. This reproduced much of the transfer loss from burst to m-sequence codes in simulation, with partial support from recorded EEG. Significance. Training code timing can determine which response components a decoder learns for reuse with new codes. The planned code book and trial window can be assessed before EEG collection to determine whether onset and offset responses can be estimated separately.",
+            "title": "Flash timing shapes decoder transfer across stimulus codes in c-VEP brain-computer interfaces"
+          },
+          "key": "41320b9769bfe2ff6b7872dbc5864588829411e1c0bb7becdc2b0912130c9c8c"
+        },
+        "2612.12406": {
+          "item": {
+            "AI": {
+              "conclusion": "该文建立了带均值-方差代价约束的经典-量子信道二阶编码理论，结论与经典均值-方差定理形式一致但以量子信息量替换。",
+              "method": "逆定理由任意随机码构造码字索引的二元检验，保持平均译码成功并控制对参考态的平均接受概率；可达性通过将消息集按比例分为两类、各用常组合载荷码并加O(log n)头部标识类别的方案实现；二阶项归约为标量高斯矩问题。",
+              "motivation": "在经典-量子信道中引入同时的均值与方差码字代价约束，刻画有限码长下二阶最优速率，补充经典均值-方差理论在量子信道上的对应结果。",
+              "relevance_reason": "该文属量子信息论中的信道编码二阶渐近分析，不涉及CSI获取、反馈压缩或AI方法。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "证明一阶速率为受约束Holevo容量（对任意固定平均错误概率），二阶项为标量高斯矩问题最优值，其中以量子条件信息方差替代经典方差；并证明方差允许量正且有限时最小化分布唯一支撑于两点。",
+              "tldr": "该文为带均值与方差约束的有限输入经典-量子信道建立了二阶编码定理，给出O(log n)余项的匹配逆定理与可达界，并用二点支撑的标量高斯矩问题刻画二阶项。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12406",
+            "authors": [
+              "Adeel Mahmood",
+              "Aaron B. Wagner",
+              "Mark M. Wilde"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": null,
+            "id": "2612.12406",
+            "pdf": "https://arxiv.org/pdf/2612.12406",
+            "summary": "We establish matching second-order converse and achievability bounds with an $O(\\log n)$ remainder for classical communication over finite-input, finite-dimensional memoryless classical--quantum channels under simultaneous mean and variance constraints on the codeword cost. Over $n$ channel uses, the expected total cost is at most $n\\Gamma$ and its variance is at most $nV$, where $\\Gamma$ and $V$ are fixed. The receiver may perform an arbitrary collective measurement. Under suitable regularity conditions, the optimal first-order coding rate equals the constrained Holevo capacity for every fixed average error probability in $(0,1)$. The optimal second-order term is characterized by the same scalar Gaussian moment problem as in the classical mean--variance theorem, with quantum conditional information variance replacing classical conditional information variance. We establish that the scalar moment problem has a unique minimizing distribution supported on exactly two points whenever the variance allowance is positive and finite. The converse constructs codeword-indexed binary tests from an arbitrary stochastic code that preserve average decoding success and have average acceptance $1/M$ against any fixed reference state, where $M$ is the code size. For achievability, we partition the message set into two classes with prescribed proportions and target cost levels. Each class uses a separate constant-composition payload code, and a header of length $O(\\log n)$ identifies the class to the receiver.",
+            "title": "Communication over Classical-Quantum Channels under Mean and Variance Cost Constraints"
+          },
+          "key": "9efe7e96f1e14d2b51d73e698a2e1a672f669e7e59ea7d52185a167a7914bb5c"
+        },
+        "2612.12421": {
+          "item": {
+            "AI": {
+              "conclusion": "skip cost的下界揭示了共同包排序的固有局限，而分组构造在渐近率3/4下实现零skip与最优重建，为该模型下的速率上界提供了匹配结果。",
+              "method": "针对常数修复矩阵的修复方案，分析各MDS阵列码读模式；在所有共同包排序上给出最坏每助手skip cost的下界，并对Zhang等的Construction A求出平均总skip cost最小值；借鉴zigzag构造提出分组（grouping）框架，构造渐近率3/4的MDS阵列码。",
+              "motivation": "分布式存储中修复失败节点时需从存活节点读取数据，skip cost衡量读取数据包的连续性，直接影响修复效率；现有MDS阵列码修复方案的skip cost缺乏系统性分析与下界，需研究共同包排序下的最优性与可构造的低skip码。",
+              "relevance_reason": "该文属于分布式存储编码理论（MDS阵列码修复的skip cost），与无线通信CSI获取、信道估计/反馈/压缩及物理层AI无任何交集。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "界表明即使最优共同包排序仍存在显著的每助手最坏skip cost；求出Construction A的最小平均总skip cost；分组框架构造出渐近率3/4、系统节点修复零skip cost且重建最优的MDS阵列码（需码长指数级的特征二域），并证明M=4时该渐近率在(k+1)助手常数修复矩阵模型下最优。",
+              "tldr": "研究擦除编码存储系统中修复失败节点的skip cost（数据包连续性开销），对若干MDS阵列码的常数修复矩阵读模式给出共同包排序下的每助手最坏skip cost下界、平均总skip cost最优值，并基于zigzag构造提出分组框架，构造出渐近率3/4、系统节点修复零skip cost且重建最优的MDS阵列码。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12421",
+            "authors": [
+              "Zhiyu Yuan",
+              "Gennian Ge"
+            ],
+            "categories": [
+              "cs.IT",
+              "math.CO"
+            ],
+            "comment": null,
+            "id": "2612.12421",
+            "pdf": "https://arxiv.org/pdf/2612.12421",
+            "summary": "In an erasure-coded storage system, a failed node can be repaired using data read from surviving nodes. A key challenge in designing efficient distributed storage systems is minimizing the skip cost when repairing failed nodes, which measures the contiguity of the packets accessed at helper nodes during the repair process. We study the read patterns used by repair schemes with constant repair matrices in several existing MDS array codes. We consider the largest per-helper skip cost across all systematic-node repairs and give a lower bound on its minimum over all common packet orderings. For these read patterns, the bounds show that even the best common packet ordering leaves a substantial worst-case per-helper skip cost. For Construction A of Zhang et al., we also determine the minimum average total skip cost over all common orderings, summing over helpers for each repair and averaging over systematic-node failures. Moreover, inspired by the zigzag construction of Zhang et al., we develop a grouping framework and use it to construct a family of MDS array codes with optimal rebuilding and zero skip cost for systematic-node repair at asymptotic rate $3/4$, though our method requires a characteristic-two field of size exponential in the code length. For $M=4$, this asymptotic rate is proven to be optimal in our $(k+1)$-helper repair model with constant repair matrices.",
+            "title": "Skip Cost in MDS Array Codes: Lower Bounds and High-Rate Zero-Skip-Cost Repair"
+          },
+          "key": "8c8f3ef60dd0ae15ff91023dadba8759cb4932bf6d6b7ceb7601a4bedadc7207"
+        },
+        "2612.12445": {
+          "item": {
+            "AI": {
+              "conclusion": "基于谱半径的降维功率可行性与矩阵无关实现可有效用于CF-mMIMO的接入与功率控制，但该工作聚焦资源分配而非CSI获取，与CSI方向关联有限。",
+              "method": "将有限块长可靠性需求映射为目标SINR；将AP-UE下行功率分解为UE总功率与AP功率分数，固定分数时得到降维线性功率不等式，用谱半径判可行并求最小UE功率向量；用指数梯度更新功率分数，矩阵无关操作保证可扩展性。",
+              "motivation": "在URLLC严格可靠性与导频复用导致的信道估计误差下，CF-mMIMO需要高效的用户接入与功率控制，以在AP功率约束内接纳尽可能多的UE并满足目标SINR。",
+              "relevance_reason": "涉及导频复用与CF-mMIMO信道估计误差背景，但核心是资源分配（接入与功率控制）的优化框架，而非CSI获取、反馈压缩或AI信道建模方法。",
+              "relevance_score": 2,
+              "relevance_topics": [
+                "cell-free mMIMO",
+                "pilot reuse / channel estimation error",
+                "power control",
+                "URLLC"
+              ],
+              "result": "在重度导频复用下提升接入UE比例，大规模场景运行时间低于对比基准；并评估非理想条件下预测接入与实际SINR满足度之间的偏差。",
+              "tldr": "针对导频复用下的URLLC cell-free mMIMO系统，提出基于Perron-Frobenius谱半径的APC（PF-APC）框架，实现用户接入与功率控制的低复杂度联合优化。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12445",
+            "authors": [
+              "Jianchen Zhu",
+              "Fengqing Wang",
+              "Jing Xu"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": "Accepted for publication in IEEE Transactions on Vehicular Technology",
+            "id": "2612.12445",
+            "pdf": "https://arxiv.org/pdf/2612.12445",
+            "summary": "This paper studies user admission and power control (APC) for ultra-reliable low-latency communication (URLLC)-oriented cell-free massive multiple-input multiple-output (CF-mMIMO) systems under pilot reuse. Finite-blocklength reliability requirements are mapped to a target signal-to-interference-plus-noise ratio (SINR) to identify a large feasible set of user equipment (UEs) under access point (AP) power constraints. We propose a Perron-Frobenius-based APC (PF-APC) framework. Each AP-UE downlink power is decomposed into the total downlink power allocated to a UE and an AP power fraction in the UE's serving set. For fixed power fractions, this yields a reduced-dimensional linear power inequality, enabling a spectral radius-based feasibility test and computation of the minimum UE power vector. An exponentiated gradient update refines the power fractions, while matrix-free operations enable scalable feasibility testing and admission adjustment. Results show that PF-APC improves the admitted UE ratio under heavy pilot reuse and achieves lower runtime than the considered benchmarks in large-scale settings. Further simulations evaluate gaps between predicted admission and actual SINR satisfaction under nonideal conditions.",
+            "title": "User Admission and Power Control for URLLC in Cell-Free Massive MIMO"
+          },
+          "key": "56c25e7a7b65850b30042ee787efb23571b1c6d9f9064063240726e1ac3d5d5f"
+        },
+        "2612.12471": {
+          "item": {
+            "AI": {
+              "conclusion": "同频协作ISAC是可扩展性更优的协作感知方案，张量结构可有效抑制同频干扰并支持跨AP融合。",
+              "method": "多频段范式：各AP本地张量分解估计感知参数后做信息融合；同频范式：将含同频干扰的接收信号表示为张量，利用跨AP张量结构设计规避同频干扰的单AP参数估计算法，并设计同频数据关联与信息融合方法。",
+              "motivation": "多频段协作ISAC中正交频段分配使总感知带宽随协作AP数线性增长，在频谱受限的6G网络中难以扩展，因此需要探索共享频段的同频协作方案。",
+              "relevance_reason": "论文聚焦协作式ISAC感知参数估计与信息融合，未涉及CSI获取、信道估计/反馈/压缩或信道知识建模等核心方向。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "张量分解信号处理",
+                "协作式ISAC"
+              ],
+              "result": "仿真表明同频协作范式在频谱占用与计算开销更低的情况下，达到与多频段范式相当的感知精度与鲁棒性。",
+              "tldr": "论文比较了多频段与同频两种协作式通感一体化(ISAC)范式：多频段下各AP分配独立频段，用张量分解做本地感知参数估计再融合；同频下各AP共享频段，将含同频干扰的接收信号建模为张量，利用跨AP张量结构设计单AP参数估计算法与同频数据关联与融合，实现低频谱与低复杂度下的可比感知精度。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12471",
+            "authors": [
+              "Yining Xu",
+              "Cunhua Pan",
+              "Jun Tang",
+              "Hong Ren",
+              "Dongming Wang",
+              "Yongming Huang",
+              "Jiangzhou Wang"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": "This work has been submitted to the IEEE for possible publication",
+            "id": "2612.12471",
+            "pdf": "https://arxiv.org/pdf/2612.12471",
+            "summary": "This paper investigates two cooperative integrated sensing and communication (ISAC) paradigms: multi-band coop- erative ISAC and co-frequency cooperative ISAC. In the multi- band paradigm, each access point (AP) is assigned a dedicated frequency band to eliminate co-channel interference. A tensor- decomposition-based method is first introduced to estimate sens- ing parameters locally at each AP, followed by information fusion for cooperative sensing. Although this setup is straightforward to implement, assigning orthogonal frequency bands to different APs causes the total sensing bandwidth to increase linearly with the number of cooperating APs, which limits its scalability in spectrum-constrained 6G networks. To address this limitation, we advocate a co-frequency configuration, where all APs share the same frequency band. In this paradigm, we propose a signal processing method for co-frequency cooperative ISAC. Specifi- cally, the received signal containing co-frequency interference is formulated as a tensor. Then, we exploit the special structure of the received signal tensors across different APs. Based on this structure, we design a tensor-based signal processing algorithm for single-AP parameter estimation which circumvents the impact of co-frequency interference, and then design a co-frequency data association and information fusion method to achieve coopera- tive sensing. Simulation results demonstrate that the proposed co-frequency paradigm achieves comparable sensing accuracy and robustness with lower spectrum usage and computational overhead than the multi-band paradigm.",
+            "title": "Paradigm Shift of Cooperative ISAC: From Multi-band to Co-frequency Configuration"
+          },
+          "key": "2920d898ff870099eef53e25cee70106045f1274747e6a632123933624a4f894"
+        },
+        "2612.12550": {
+          "item": {
+            "AI": {
+              "conclusion": "任务导向的联合设计（导频设计+神经量化反馈+码本约束预编码）可在不显式信道重建的情况下提升有限反馈MIMO系统性能，兼顾3GPP标准化约束。",
+              "method": "端到端学习框架：UE用神经网络将CSI-RS观测映射为有限速率反馈并经理性标量量化（FSQ）；BS将多用户反馈联合映射为3GPP Type I/II码本中的预编码方向；CSI-RS设计、分布式反馈策略与预编码策略在求和速率目标下联合训练。",
+              "motivation": "传统做法在BS显式重建信道，且反馈与预编码分离设计，在有限CSI-RS开销与有限反馈速率下并非对最终多用户预编码任务最优；作者希望以任务为导向联合优化导频、反馈与码本约束预编码。",
+              "relevance_reason": "该文直接针对FDD MIMO的CSI-RS导频设计、有限速率神经量化CSI反馈与码本约束预编码进行端到端联合优化，与CSI获取、压缩反馈及降低导频开销的核心方向高度契合。",
+              "relevance_score": 5,
+              "relevance_topics": [
+                "CSI反馈与压缩",
+                "有限反馈MIMO",
+                "码本学习/3GPP Type I-II码本",
+                "CSI-RS导频设计",
+                "降低导频开销",
+                "神经量化(FSQ)",
+                "端到端物理层AI"
+              ],
+              "result": "在相同CSI-RS开销与反馈载荷下，eCoPrec优于学习型基线，尽管最终预编码方向被约束在Type I/II码本内。",
+              "tldr": "提出eCoPrec框架，在FDD多用户MIMO下行系统中联合设计CSI-RS、UE端FSQ量化反馈策略与BS端受3GPP Type I/II码本约束的预编码策略，以任务为导向直接优化求和速率，性能优于学习型基线。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12550",
+            "authors": [
+              "Yongqiang Zhang",
+              "Qurrat-Ul-Ain Nadeem"
+            ],
+            "categories": [
+              "cs.IT",
+              "eess.SY"
+            ],
+            "comment": "12 pages, 6 figures, submitted to an IEEE journal for publication",
+            "id": "2612.12550",
+            "pdf": "https://arxiv.org/pdf/2612.12550",
+            "summary": "In frequency-division duplexing (FDD) multi-user multiple-input multiple-output (MIMO) downlink systems, channel state information (CSI) acquisition relies on downlink CSI-reference signal (CSI-RS) transmission and finite-rate user equipment (UE) feedback. The 3rd Generation Partnership Project (3GPP) specifies Type I and Type II codebooks to enable structured finite-rate CSI feedback. In this paper, rather than explicitly reconstructing the channels at the BS, we investigate a task-oriented approach in which the limited UE feedback is optimized directly for the subsequent multi-user precoding decision. Specifically, we jointly design the CSI-RS, distributed feedback policies at the UEs, and a codebook-constrained multi-user precoding policy at the BS to maximize the downlink sum rate. Each UE maps its received CSI-RS observations to finite-rate feedback using a neural network followed by finite scalar quantization (FSQ), while the BS jointly maps the feedback from all UEs to transmit precoding directions drawn from the 3GPP Type I or Type II codebook. We refer to the resulting framework as end-to-end codebook-based precoding (eCoPrec), whose components are jointly trained under the sum-rate maximization objective. Numerical results demonstrate that eCoPrec outperforms learning-based baselines under the same CSI-RS overhead and feedback payload, despite constraining the final data precoding directions to the Type I/II codebooks.",
+            "title": "Task-Oriented Feedback and 3GPP Codebook-Based Precoding for FDD Multi-User MIMO"
+          },
+          "key": "d78146012cc2c63a6a4d7a0d1c23b6c98568b1fb8c4b1d93a69a3f1078ec2e69"
+        },
+        "2612.12584": {
+          "item": {
+            "AI": {
+              "conclusion": "协方差型BCI的通道重建方法应在留出受试者上、以预期下游终点进行验证，并将预测保持率与解码准确率分开报告；信号误差准则不保证预测一致性。",
+              "method": "在BCI Competition IV 2a的9名受试者与PhysioNet的30名受试者上，于每数据集两种通道缺失水平下，固定Riemannian切空间分类器，比较球面样条插值、本研究训练的两个生成模型、SAITS自注意力模型以及预训练ZUNA 1.1的重建效果，并比较按MAE与按预测改变率选择方法的差异。",
+              "motivation": "BCI标定后电极失效需重建缺失EEG通道，常规做法按信号重构误差选择方法，但该方法选择是否会保持解码器预测尚不明确。",
+              "relevance_reason": "研究对象为EEG脑机接口通道重建，不涉及CSI、信道估计或反馈，仅方法层面（自注意力重建、生成模型、评测准则）可间接借鉴。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "自注意力/Transformer模型（SAITS）",
+                "缺失数据重建与生成模型",
+                "预训练模型迁移（ZUNA）",
+                "Riemannian几何特征"
+              ],
+              "result": "方法排序依赖评价准则：SAITS在缺失通道MAE最低，球面样条协方差Frobenius误差最低，而三个训练模型在对数欧氏与仿射不变Riemannian误差上更优；在未参与模型拟合与选择的受试者中，按MAE而非预测改变率选法使预测改变率在缺失3/6通道时分别增加7.9和7.0个百分点（BCI）、缺失8通道时增加7.4个百分点（PhysioNet），但缺失16通道时反而降低6.9个百分点，无准则可一致迁移。",
+              "tldr": "该论文比较了脑机接口(BCI)中缺失EEG通道的重建方法，发现按重构误差（如MAE）选择方法并不保证解码器预测一致，建议在留出受试者上以预测保持率为下游指标验证重建方法。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12584",
+            "authors": [
+              "Jiwoon Lee",
+              "Youngshin Kang",
+              "Junghwan Lee",
+              "Syed Bahauddin Alam",
+              "Cheolsoo Park"
+            ],
+            "categories": [
+              "eess.SP",
+              "cs.LG"
+            ],
+            "comment": "This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible",
+            "id": "2612.12584",
+            "pdf": "https://arxiv.org/pdf/2612.12584",
+            "summary": "When electrodes fail after a brain-computer interface (BCI) has been calibrated, the missing electroencephalography (EEG) channels are usually reconstructed so that the decoder can continue to operate, and the reconstruction method is typically chosen by signal error. Whether this choice preserves the decoder's predictions is unclear. We compared spherical-spline interpolation, three models trained for this study (two generative models and the self-attention model SAITS) and the pretrained ZUNA 1.1 model in nine BCI Competition IV Dataset 2a participants and 30 PhysioNet participants, at two channel-loss levels per dataset, with participant-specific Riemannian tangent-space classifiers held fixed. The ranking of methods depended on the criterion. SAITS achieved the lowest missing-channel mean absolute error (MAE) and spherical splines the lowest Frobenius covariance error, whereas all three study-trained models had lower log-Euclidean and affine-invariant Riemannian errors than splines in the BCI dataset. In participants excluded from model fitting and method selection, choosing the method by MAE rather than by prediction-change rate (the disagreement between predictions for reconstructed and fully observed signals) increased prediction changes by 7.9 and 7.0 percentage points with three and six missing BCI channels and by 7.4 points with eight missing PhysioNet channels, but decreased them by 6.9 points with 16. No criterion therefore transferred consistently to held-out participants. Reconstruction methods for covariance-based BCIs should be validated in held-out participants at the intended downstream endpoint, with prediction preservation reported separately from decoding accuracy.",
+            "title": "Beyond Reconstruction Error: Evaluating Missing-Channel EEG Recovery by Prediction Preservation in Brain-Computer Interfaces"
+          },
+          "key": "77cc0de37bc12c50ce71273266f58a7d8c230d8943648165278d32ac50d7f1b3"
+        },
+        "2612.12615": {
+          "item": {
+            "AI": {
+              "conclusion": "RemoteRF 提供了可扩展、低时延、跨机构可互联的开放无线测试台架构，便于实验室按需扩展新硬件而无需更新客户端。",
+              "method": "采用 schema 驱动的服务端/主机端封装，仅将设备命令以 RPC 形式转发；引入远程句柄镜像支持有状态流式驱动、服务端封装处理低时延循环、受监管的生命周期管理长时后台进程（如全栈 5G 网络），并集中实施预留、用户组权限与设备锁定。",
+              "motivation": "共享无线测试台能降低软件定义无线电等昂贵硬件的使用门槛，但现有平台将用户代码限制在远程虚拟机中，且跨机构部署与互联困难。",
+              "relevance_reason": "该文属于无线测试台系统与远程实验基础设施，不涉及 CSI 获取、信道估计、CSI 反馈压缩或 AI 辅助物理层方法。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "无线测试台/实验平台基础设施"
+              ],
+              "result": "在 UCLA 部署 30 多台设备、累计 8000 余次预留与 5000 小时使用；校内控制时延低于 15 ms，跨太平洋直连较中继转发降低 34% 时延，多无线电并发时服务端时延近似恒定。",
+              "tldr": "RemoteRF 是一个开源共享无线硬件测试台平台，通过 RPC 封装设备命令、远程句柄镜像和服务器端封装，实现从本地 Python 脚本预留与控制 SDR/相控阵/雷达等设备，并在 UCLA 与跨太平洋链路上评估其延迟与并发性能。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12615",
+            "authors": [
+              "Ethan Y. Ge",
+              "Ian P. Roberts"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12615",
+            "pdf": "https://arxiv.org/pdf/2612.12615",
+            "summary": "Shared wireless testbeds broaden access to costly software-defined radios, phased arrays, and radars, yet existing platforms typically confine user code to remote virtual machines and remain difficult for individual labs to deploy or link across institutions. In this paper, we present the system architecture and evaluation of RemoteRF, an open-source platform that lets users reserve and control networked hardware from local Python scripts without installing device drivers. Schema-driven wrappers on servers and hosts route only device commands as remote procedure calls (RPCs), letting labs add new hardware without client updates while enforcing reservations, user-group permissions, and device lockouts centrally. To go beyond simple single-call RPCs, RemoteRF adds remote handle mirroring for stateful streaming drivers, server-side wrappers for latency-sensitive loops, and supervised lifecycles for long-running background processes such as full-stack 5G networks. Evaluations on UCLA's deployment of over 30 devices -- with over 8,000 reservations and 5,000 hours of use to date -- and an international link over RemoteRF Global demonstrate sub-15 ms on-campus control, a 34% transpacific latency reduction via direct links over relaying, and near-constant server latency across multiple concurrent radios.",
+            "title": "RemoteRF: System Architecture of a Globally Distributed Wireless Testbed"
+          },
+          "key": "dc643235f65b2ee839851d5b825e3efdbb4e6e85407b8282d050ab5053a0cfd1"
+        },
+        "2612.12628": {
+          "item": {
+            "AI": {
+              "conclusion": "该笛卡尔码+喷泉码方案可在低时间精度与多标签干扰条件下实现鲁棒的标签识别，已在ATLAS野生动物追踪系统中落地验证。",
+              "method": "采用笛卡尔码：低阶比特用于确定循环子序列的相位并区分近同时脉冲；其余比特实现喷泉码编码标签标识符；序列以等间隔脉冲循环发送，接收机可从任意短子序列（不要求连续）解码，并可由稍长子序列做错误检测，且能自动估计脉冲间隔。在ATLAS系统中实现并用仿真器与真实硬件标签验证。",
+              "motivation": "野生动物追踪系统需要接收机在脉冲时间不精确、多标签几乎同时发送、子序列短且可能不连续的情况下可靠识别标签，并支持多种物种的不同脉冲间隔设置。",
+              "relevance_reason": "该文研究野生动物追踪标签的编码与识别，属传感器网络应用层编码设计，与无线CSI获取、信道估计、CSI反馈压缩或信道知识建模无任何关联。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "仿真显示接收机识别性能符合理论预测；真实硬件标签可被实体接收机正确识别。",
+              "tldr": "提出一种用于野生动物追踪标签的循环编码脉冲方法，标签发送由笛卡尔码构成的短脉冲序列（低比特编码相位、其余比特为喷泉码编码标签ID），接收机可从任意短的、非连续子序列中识别标签、检测错误并区分近同时刻传输。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12628",
+            "authors": [
+              "Sivan Toledo",
+              "Yuval Birman"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": null,
+            "id": "2612.12628",
+            "pdf": "https://arxiv.org/pdf/2612.12628",
+            "summary": "We describe a method that allows wildlife tracking tags to emit a cyclic sequence of short coded pings, optimized for localization performance, which allows receivers to identify tags. All the tags emit the same set of $\\ell$ different codes, which we refer to as symbols. Each tag transmits a different unique sequence of $m$ symbols. The sequence is transmitted in pings equally-spaced in time, cyclically. Receivers can identify tags from essentially any short subsequence, which does not need to be contiguous. Receivers can easily detect identification errors using slightly longer subsequences. Receivers can also disambiguate transmissions from two tags that transmit almost simultaneously, without relying on the timing of pings, which might not be very precise. In addition, tags can transmit using several inter-ping intervals (appropriate for different species), and receivers can automatically determine the inter-ping times. Our method uses a Cartesian code, in which the low-order bit allows receivers to identify the phase of a subsequence (that is, when an instance of the cyclic sequence started) and to disambiguate some of the pings when two tags transmit almost concurrently. The other bits implement a fountain code that encodes the tag's identifier. We have implemented the method in the ATLAS wildlife tracking system and we have verified that it behaves according to our predictions. The testing includes both a simulator that emits simulated pings from several tags into a receiver and collects statistics about the receiver's identification performance, and using a real hardware tag that a physical receiver is able to identify.",
+            "title": "Self Identification of Time-of-Arrival Tracking Transmitters"
+          },
+          "key": "52773ce1b043647b69515c38baf04248cf910c7debcd92dbdca80487889652d3"
+        },
+        "2612.12631": {
+          "item": {
+            "AI": {
+              "conclusion": "将模型化有限速率反馈/预编码先验与选择性深度学习结合，可在受限反馈下获得更优的CSI反馈与多用户预编码性能，且训练上更易实现。",
+              "method": "用户端DNN从接收导频估计初始信道方向，模型化方法给出细化方向及其相对幅度/相位，二者量化索引构成反馈报告；基站据索引构建信道代理，闭式求解RZF预编码器，再用第二个DNN学习残差校正；两DNN采用独立损失训练，避免通过离散比特传播替代梯度。",
+              "motivation": "FDD大规模MIMO多用户预编码依赖短下行训练与少量反馈比特，端到端深度学习虽为SOTA，但其离散反馈表示未显式利用有限速率反馈与多用户预编码的既有理论结果。",
+              "relevance_reason": "直接研究有限反馈比特下的CSI反馈与多用户预编码，并将深度学习与经典有限速率反馈理论结合，与研究者CSI压缩/反馈及实用化AI方法方向高度契合。",
+              "relevance_score": 5,
+              "relevance_topics": [
+                "CSI反馈与量化",
+                "有限反馈MIMO预编码",
+                "FDD大规模MIMO",
+                "端到端深度学习与模型融合"
+              ],
+              "result": "仿真表明在所考察的所有反馈比特预算与SNR下均稳定优于端到端深度学习方案，反馈预算小且SNR高时增益最大。",
+              "tldr": "提出一种融合经典有限速率反馈与多用户预编码原理的混合深度学习方案：用户端DNN提取信道方向，模型化处理确定细化方向及幅度相位并量化反馈；基站由量化索引重构信道代理、闭式RZF预编码并加DNN残差校正，两个DNN分别训练以规避离散比特的替代梯度问题。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12631",
+            "authors": [
+              "Yongqiang Zhang",
+              "Qurrat-Ul-Ain Nadeem"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": "6 pages, 2 figures, submitted to an IEEE conference for publication",
+            "id": "2612.12631",
+            "pdf": "https://arxiv.org/pdf/2612.12631",
+            "summary": "Multiuser precoding in frequency-division duplexing (FDD) massive multiple-input multiple-output (MIMO) systems relies on channel information inferred from a short downlink training sequence and conveyed using a limited number of feedback bits. While end-to-end deep learning designs are the state of the art for this problem, their discrete feedback representations rely on learning mechanisms originally developed for other machine-learning tasks. In doing so, they do not explicitly exploit established results on finite-rate feedback and multiuser precoding. In this paper, we introduce a feedback and precoding scheme that builds on classical finite-rate feedback and precoding principles, while using deep learning selectively where mathematical model-based methods are limited. At each user, a deep neural network (DNN) extracts an initial channel direction from the received pilots, while mathematical model-based processing determines a refinement direction along with its relative amplitude and phase. Their quantization indices form the feedback report. From these indices, the base station (BS) constructs a channel proxy, computes a regularized zero-forcing (RZF) precoder in closed form, and uses a second DNN to learn a residual correction. The two DNNs are trained with separate loss functions, avoiding the need to propagate surrogate gradients through the discrete feedback bits. Simulation results show that the proposed scheme consistently outperforms the end-to-end deep learning-based designs across all considered feedback budgets and signal-to-noise ratios (SNRs), with the largest gains when the feedback budget is small and the SNR is high.",
+            "title": "Rethinking Deep Learning for FDD Massive MIMO: Interpretable Feedback and Precoding"
+          },
+          "key": "7f9dd3f7b841cf7d21770d5cb5a63657bcf6ecf1d46f534a77b555fb8b3c3f0b"
+        },
+        "2612.12656": {
+          "item": {
+            "AI": {
+              "conclusion": "2ZeC可作为通用IR后处理工具，在无需被测系统访问的条件下有效压缩响应长度与延迟，并提供MATLAB/Python开源实现。",
+              "method": "交替推进前后两个时域边界，仅当裁剪前后幅度谱的归一化p-norm误差低于给定容差时接受裁剪；采用粗到细、步长折半搜索控制计算量并偏向降低延迟；以ℓ∞范数为默认度量。",
+              "motivation": "实测或生成的脉冲响应（IR）首尾含噪声样本，完整保留会增加存储、计算与延迟，并影响逆滤波等任务。",
+              "relevance_reason": "该文针对声学房间脉冲响应的通用截断后处理，属传统信号处理，与无线CSI获取、信道估计/反馈及AI方法无直接关联。",
+              "relevance_score": 1,
+              "relevance_topics": [],
+              "result": "合成FIR与实测房间脉冲响应实验中，谱容差为主要超参；较累积能量与滑动窗能量基线在长度缩减与合成误差间更均衡；房间均衡中将RIR长度平均保留至24%，逆滤波延迟由约200 ms降至28 ms且均衡器响应基本保持。",
+              "tldr": "提出2ZeC：一种应用无关的脉冲响应对称截断后处理算法，通过双向步进边界并约束幅度谱归一化p范数误差实现降长、降延迟。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12656",
+            "authors": [
+              "Fernando Marcos-Macías",
+              "María Pilar Daza-Llin",
+              "Mateo Cámara",
+              "José Luis Blanco"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": "Paper presented at an oral session in the XIV Iberian Congress of Acoustics (Tecniacústica26), 8 pages, 3 figures",
+            "id": "2612.12656",
+            "pdf": "https://arxiv.org/pdf/2612.12656",
+            "summary": "Robust impulse-response (IR) identification often produces responses with noisy leading and trailing samples that are unnecessary for accurate rendering. When retained in a finite impulse response implementation, these coefficients increase storage, computational cost, and delay, and may complicate tasks such as inverse filtering. This paper presents Two-sided Zeno's Crop (2ZeC), an application-agnostic post-processing algorithm that truncates measured or generated IRs without access to the system under test. 2ZeC alternately advances two temporal boundaries and accepts a crop only when the normalized $p$-norm error between the original and cropped magnitude spectra remains below a prescribed tolerance. A coarse-to-fine, stride-halving search limits the computational cost and favors delay reduction. Experiments on synthetic FIR filters and measured room impulse responses show that the spectral tolerance is the dominant hyperparameter and that the $\\ell_\\infty$ norm is an efficient default. Compared with cumulative- and sliding-window-energy baselines, 2ZeC achieves a better balance between length reduction and synthesis error. In room-response equalization, it retains, on average, 24% of the original RIR length and reduces a representative inverse-filter delay from approximately 200 to 28 ms while largely preserving the equalizer response. MATLAB and Python implementations of the algorithm are provided for reproducibility purposes and to facilitate adoption: this https URL.",
+            "title": "2ZeC: spectrally-regularized truncation of impulse responses"
+          },
+          "key": "b7b02b42e1082808835812203062bbaddbaa486e35333527e40bb3b4527e0ea6"
+        },
+        "2612.12684": {
+          "item": {
+            "AI": {
+              "conclusion": "结构化、白盒且轻量的层论图表示学习可有效处理非欧无线图中的漂移、欺骗与开集问题，在有限参数下优于黑盒GRL基线，为物理层AI提供可解释的轻量方案。",
+              "method": "白盒元胞层框架：闭式QR–Wiener前端（零学习权重）将前导码划分为正交的硬件与空间stalk；上同调展开剥离漂移不变的1-上链振荡器偏移，逐AP Givens对齐，三元上边缘门控切断伪造链路；双向读出支持未见设备的Friis MAP三边定位、无标签硬件亲和消除EIRP偏差，并用零空间可辨识的Dustbin–Sinkhorn非平衡传输；不使用卷积与BatchNorm。",
+              "motivation": "非欧几里得二部图（Cell-Free AP网络与相干天线网关）上的图表示学习用于物理层认证与空间感知时，存在静态位置捷径、MAC欺骗与异步振荡器导致的同质性破坏、以及黑盒神经层过参数化与开集崩溃三类问题。",
+              "relevance_reason": "涉及Cell-Free无线网络、轻量图表示学习与基于前导码的物理层处理，但核心任务是认证、防欺骗与定位而非CSI获取、重建、压缩反馈或信道知识建模。",
+              "relevance_score": 2,
+              "relevance_topics": [
+                "Cell-Free网络",
+                "图表示学习",
+                "轻量/参数高效架构",
+                "物理层处理"
+              ],
+              "result": "在5个基准、10个已发表GRL基线及2个对照、5个随机种子上，识别Macro-F1提升+5.9%（含排斥+6.3%），开集AUROC提升+19.6%，AP中断定位RMSE降低2.19–2.34 m，体制F1较HGT提升+12.8%（+15.2%），参数量仅25.0K–42.1K（比O(d)-NSD少7.7–12.2倍）。",
+              "tldr": "提出PhySheaf——一种白盒元胞层（cellular sheaf）图表示学习框架，用正交子空间分解、规范平凡化与上边缘跳变建模多径耦合、振荡器偏移与MAC欺骗，实现Cell-Free IoT中联合物理层认证、防欺骗与空间定位，参数仅25–42K。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12684",
+            "authors": [
+              "Fengchong Yao",
+              "Hailin Deng",
+              "Yanxin Peng",
+              "Jianbing Li"
+            ],
+            "categories": [
+              "eess.SP",
+              "cs.AI",
+              "cs.DC"
+            ],
+            "comment": null,
+            "id": "2612.12684",
+            "pdf": "https://arxiv.org/pdf/2612.12684",
+            "summary": "Distributed Internet of Things (IoT) infrastructures---spanning Cell-Free access-point (AP) networks and coherent antenna gateways---form non-Euclidean bipartite wireless graphs. However, Graph Representation Learning (GRL) for joint physical-layer authentication, spoofing defense, and spatial sensing faces three obstacles: static position shortcuts, homophilic corruption under Medium Access Control (MAC) spoofing and asynchronous AP oscillators, and overparameterization with open-set collapse in black-box neural sheaves. We propose \\textbf{PhySheaf}, a white-box cellular sheaf framework modeling multipath coupling, oscillator offsets, and MAC spoofing via orthogonal subspace splitting, vertex-anchored gauge trivialization, and coboundary jumps. A closed-form QR--Wiener stem (zero learned weights) partitions each preamble into orthogonal hardware and spatial stalks, on which cohomological unfolding strips drift-invariant 1-cochain oscillator offsets, applies per-AP Givens alignment, and severs forged links via tri-coboundary gating. Bidirectional readout shields unseen-device forward-Friis maximum a posteriori (MAP) trilateration, cancels unknown EIRP bias via unlabeled hardware affinity, and executes nullspace-identifiable unbalanced Dustbin--Sinkhorn transport without convolutions or BatchNorm, requiring only 25.0K--42.1K parameters (7.7x--12.2x fewer than O(d)-NSD). Across five benchmarks against 10 published GRL baselines and two controls over five seeds, PhySheaf boosts mean identification Macro-F1 by +5.9\\% (+6.3\\% with repulsion) and open-set AUROC by +19.6\\% over O(d)-NSD, cuts AP-outage localization RMSE by 2.19--2.34~m below all published GRL baselines, and raises regime F1 by +12.8\\% (+15.2\\% with repulsion) over HGT. Standalone code will be released upon acceptance.",
+            "title": "Orthogonal Dual-Stalk White-Box Cellular Sheaf Networks for Joint IoT Emitter Authentication, Spoofing Defense, and Spatial Sensing"
+          },
+          "key": "cbe0f7da0e9f80b5c5896a058e9d574baffa3207e6fca3574c5b9d9fa39e24db"
+        },
+        "2612.12711": {
+          "item": {
+            "AI": {
+              "conclusion": "超低速率语义CSI的价值可通过最小ANOVA阶数与上行编码结构被精确刻画与放大，极少量比特的相干反馈配合零周转即可显著超越传统级联消息传递，可作为时延敏感多用户MIMO的实用低开销CSI方案。",
+              "method": "分层证明分布式调度增益的Θ(r^{d*/2})律并据此导出单终端集中/等分多终端上报策略；用解码时延与3GPP传输块模块化约束划分早正交控制、无打孔Walsh叠加与联合编码三类载体；在24个3GPP TR 38.901站点与编码衰落上行中进行bit级增益分解、BLER门控功率适配与2/4比特反馈对比实验。",
+              "motivation": "现有研究难以区分\"真正的信道-布局状态匹配\"收益与\"调度频率偏移\"带来的伪增益，也缺乏超低速率语义CSI在截止时延约束多用户MIMO中何时有效、如何在上行可靠传输的理论依据。",
+              "relevance_reason": "论文聚焦超低速率CSI反馈的比特量、反馈内容（CQI/相干相位）与编码上行承载方式，并量化其对多用户MIMO调度的增益，与CSI压缩/有限反馈及低开销CSI获取方向高度契合，但AI方法成分较弱、以信息论与物理层设计为主。",
+              "relevance_score": 4,
+              "relevance_topics": [
+                "CSI feedback 与超低速率量化",
+                "有限反馈 MIMO / 多用户调度",
+                "CQI 与相位信息比特分配",
+                "上行编码承载与鲁棒传输",
+                "多用户 MIMO 物理层设计"
+              ],
+              "result": "隔离出纯状态匹配收益43.61/128.04 bits/frame；≤10% BLER自适应功率门控最多带来+28.31 bits/frame，模块化Walsh增益+5.3–11.4 pp；4比特CQI使相位盲探测坍缩6.2倍，零周转2比特相干反馈提升+24.73%，且在τ≥0.5 ms时全面优于顺序级联方案。",
+              "tldr": "论文从信息论与物理层两个层面刻画超低速率语义CSI在时延约束多用户MIMO中的增益规律：调度增益随最小ANOVA阶数d*呈Θ(r^{d*/2})缩放，并给出编码上行承载这类CSI的信号设计（正交控制、Walsh叠加、联合编码），在24个3GPP TR 38.901场景与编码衰落信道上量化纯状态匹配比特收益及2–4比特反馈增益。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12711",
+            "authors": [
+              "Seungwon Min"
+            ],
+            "categories": [
+              "cs.IT",
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12711",
+            "pdf": "https://arxiv.org/pdf/2612.12711",
+            "summary": "Isolating genuine channel-to-layout matching from mere scheduling-frequency shifts, this paper establishes the exact information-theoretic and physical-layer laws governing when ultra-low-rate semantic channel state information (CSI) improves deadline-constrained multiuser MIMO and how to carry it over coded uplinks. First, we prove that distributed scheduling gain scales universally as $\\Theta(r^{d^\\star/2})$ with minimal active ANOVA order $d^\\star$---mandating single-terminal concentration ($d^\\star=1$) before common CQI and equal-split multi-terminal reporting ($d^\\star\\ge 2$) afterward---while decoding latency and 3GPP transport-block modularity partition physical carriers into early orthogonal control, unpunctured Walsh overlay, and joint coding. Second, across 24 3GPP TR 38.901 sites and coded fading uplinks, we isolate pure state matching ($43.61$ of $128.04$ bits/frame), verify $\\le 10\\%$ BLER adaptive power gating (up to $+28.31$ bits/frame) and $+5.3$--$11.4$ pp modular Walsh gains, and show that once 4-bit CQI collapses phase-blind probes $6.2\\times$, zero-turnaround 2-bit coherent feedback adds $+24.73\\%$ and outperforms sequential cascades at every realistic turnaround ($\\tau\\ge 0.5$ ms).",
+            "title": "On the Scheduling Value of Semantic CSI"
+          },
+          "key": "7d82f309fd005e55fc37d589b54ffdc541689606822fe191633904e6860e395c"
+        },
+        "2612.12723": {
+          "item": {
+            "AI": {
+              "conclusion": "通过标量探测+神经过程代理的闭环波束细化可显著降低自干扰处理开销并提升全双工频谱效率。",
+              "method": "以常规波束对齐为起点，构建闭环局部细化框架：Transformer神经过程作为代理模型预测自干扰，配合上分位数采集策略与相关性校准的停止准则，仅在直接测量的波束对上提供服务；预测与服务区间解耦，使单一模型可按观测与区间长度自适应探测次数。",
+              "motivation": "全双工大规模MIMO中显式估计高维自干扰信道开销过大，需要低开销的波束设计方法。",
+              "relevance_reason": "论文涉及MIMO/波束域自干扰与Transformer代理模型及自适应测量预算，但聚焦全双工波束细化而非CSI获取、反馈压缩或信道知识建模，与研究方向关联较弱。",
+              "relevance_score": 2,
+              "relevance_topics": [
+                "massive MIMO",
+                "Transformer神经过程",
+                "自适应探测预算",
+                "自干扰/波束细化"
+              ],
+              "result": "基于28 GHz相控阵实测自干扰数据仿真，100时隙服务区间内625个候选波束对平均仅需约11次探测，达到86.7%中位归一化有效和频谱效率（1.59倍半双工），优于STEER+、高斯过程贝叶斯优化与固定预算策略。",
+              "tldr": "提出闭环局部波束细化框架，用少量标量自干扰探测测量（而非显式估计高维自干扰信道）来指导全双工大规模MIMO的波束设计，结合Transformer神经过程代理模型、上分位数探测与相关性校准早停。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12723",
+            "authors": [
+              "Ethan Y. Ge",
+              "Ian P. Roberts"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12723",
+            "pdf": "https://arxiv.org/pdf/2612.12723",
+            "summary": "Beamforming is a promising enabler of in-band full-duplex massive multiple-input multiple-output (MIMO) communication systems, yet designing effective beams in practice is often hindered by the high overhead of explicitly estimating high-dimensional self-interference channels. Rather than explicitly estimate the full self-interference channel, we instead propose a closed-loop local beam refinement framework guided by a small sequence of scalar self-interference probing measurements. Starting from conventional beam alignment, our framework combines a transformer neural process surrogate with upper-quantile probing and correlation-calibrated stopping to guide local probing and halt early while restricting refined service to directly measured beam pairs. Decoupling self-interference prediction from the service interval allows a single trained model to adapt the number of probing measurements it takes based on both its observations and the interval length. Simulations incorporating 28 GHz phased-array self-interference measurements demonstrate that our approach collects roughly 11 probing measurements across 625 candidate pairs on average over a 100-slot service interval to achieve 86.7% median normalized effective sum spectral efficiency (1.59x half-duplex), outperforming STEER+, Gaussian-process Bayesian optimization, and fixed-budget policies.",
+            "title": "Learned Beam Refinement for Full-Duplex Wireless Communication Systems"
+          },
+          "key": "b22f2d5ba690268febe4cbcd7cb2849aab7fc7ac49e9b96f973c780e0b74649e"
+        },
+        "2612.12766": {
+          "item": {
+            "AI": {
+              "conclusion": "提出后续研究重点：厘清波形特征的生理来源、可靠恢复部位特定波形、多场景数据采集与临床验证标准化；该综合为研究比较与雷达系统设计提供共同基础。",
+              "method": "综述性工作：结合心肺力学解释不同胸廓部位运动差异，结合电磁散射理论描述这些运动如何调制雷达测量；用统一的\"电磁逆问题+生理逆问题\"框架对信号处理方法、硬件系统及现有数据集中的同步参考测量进行对比评估。",
+              "motivation": "雷达可无接触监测心肺功能，但领域缺乏统一理论框架来比较各类感知方法并解释所测运动，导致研究之间难以横向对比、临床验证缺乏标准。",
+              "relevance_reason": "该文属雷达生命体征监测的生理/电磁综述，虽涉及电磁逆问题与运动参数估计，但不涉及CSI获取、反馈压缩、信道知识建模或无线AI方法，与研究方向关联很弱。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "雷达逆散射",
+                "运动参数估计"
+              ],
+              "result": "按空间分辨力与时间波形保真度对现有方法与系统进行分类比较，并评估现有数据集中同步参考测量对生理学解释的支撑程度。",
+              "tldr": "该综述提出\"Holographic Bio-Radar\"框架，将雷达回波恢复体表特定部位运动视为电磁逆问题，并与推断心搏/呼吸事件的生理逆问题相耦合，据此比较信号处理方法与硬件系统的空间分辨力与波形保真度。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12766",
+            "authors": [
+              "Wei Ren",
+              "Yimeng Zhao",
+              "Shuqin Dong",
+              "Jiahao Zheng",
+              "Changzhan Gu",
+              "Quanhua Liu",
+              "Jianqi Wang",
+              "Dapeng Wu",
+              "Fugui Qi"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": "18 pages, 6 figures, 3 tables",
+            "id": "2612.12766",
+            "pdf": "https://arxiv.org/pdf/2612.12766",
+            "summary": "Radar offers a contactless way to monitor disease-related changes in cardiac and respiratory function through body-surface motion. In this review, Holographic Bio-Radar denotes radar sensing that resolves motion at distinct anatomical sites and preserves local waveform shape and timing within each cardiac or respiratory cycle. The field lacks a unified theoretical framework for comparing sensing methods and interpreting the motion they measure. We link the electromagnetic inverse problem of recovering site-specific motion from radar echoes to the physiological inverse problem of inferring the events that generated that motion. We draw on cardiopulmonary mechanics to explain why distributed thoracic motions vary by site and on electromagnetic scattering theory to describe how these motions modulate radar measurements. Using this framework, we compare signal processing methods and hardware systems in terms of spatial discrimination and temporal waveform fidelity. We also assess how synchronized reference measurements in available datasets support physiological interpretation. Across applications, research priorities include clarifying physiological origins of waveform features, recovering site-specific waveforms reliably, collecting data across diverse settings, and standardizing clinical validation. This synthesis provides a common basis for comparing studies and guides radar system design for disease screening and long-term monitoring.",
+            "title": "Holographic Bio-Radar for Spatiotemporal Fine-Grained Physiological Sensing: A Survey"
+          },
+          "key": "47cdf379c7efa5c16bd24bd32fe073a1e660cccd857b6a7def4ad90d389ca5cf"
+        },
+        "2612.12779": {
+          "item": {
+            "AI": {
+              "conclusion": "频率相关鲁棒几何设计对宽带MA接收机有效，且认证型活跃频率筛选可在保证解质量的前提下大幅降低优化开销。",
+              "method": "以采样频率与联合DOA误差场景下的最小输出SINR最大化为目标，联合优化公共天线位置与频率相关接收合并器；固定几何时各频率合并问题可分离；提出CAFO算法，用逐频率原始-对偶界筛选频率、用全频带界认证试探几何的充分下降。",
+              "motivation": "宽带场景下干扰具有频率依赖性与DOA误差，单一频率优化的天线几何在全频带干扰抑制上不足，需要鲁棒的全频带几何设计且兼顾计算成本。",
+              "relevance_reason": "涉及MIMO天线几何与SINR优化，但核心是干扰抑制下的天线位置与合并器设计，不涉及CSI获取、反馈压缩或AI方法，与研究方向仅属同一宽带无线领域的弱相关。",
+              "relevance_score": 2,
+              "relevance_topics": [
+                "movable antenna",
+                "MIMO接收机设计",
+                "优化算法",
+                "抗干扰"
+              ],
+              "result": "仿真表明全频带位置优化相比中心频率优化提升平均最坏情况输出SINR；CAFO在获得与全频率序列二次规划相近最坏情况SINR的同时显著缩短设计时间。",
+              "tldr": "针对宽带多径信道中频率相关干扰与DOA误差下的可动天线接收机，提出联合优化公共天线几何与频率相关合并器的鲁棒设计，并给出认证型活跃频率优化算法以降低计算复杂度。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12779",
+            "authors": [
+              "Jiaqi Xiong",
+              "Jiangbo Si",
+              "Jiale Bai",
+              "Zan Li",
+              "Naofal Al-Dhahir"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12779",
+            "pdf": "https://arxiv.org/pdf/2612.12779",
+            "summary": "In wideband multipath channels, frequency-dependent interference and jamming-path direction-of-arrival (DOA) errors complicate antenna position optimization for movable-antenna (MA) receivers. A geometry optimized at one frequency may provide insufficient interference suppression elsewhere in the band. We propose a robust MA-aided receiver design that jointly optimizes a common antenna geometry and frequency-specific receive combiners. The objective is to maximize the minimum output signal-to-interference-plus-noise ratio (SINR) over sampled frequencies and joint DOA error scenarios. For a fixed geometry, the robust combining problems are separable across frequencies. To reduce the computational cost of position optimization, we develop a certified active-frequency optimization (CAFO) algorithm. CAFO uses per-frequency primal--dual bounds to screen frequencies and full-band bounds to certify sufficient decrease at trial geometries. Simulations show that full-band position optimization improves the mean worst-case output SINR compared with center-frequency position optimization. CAFO substantially reduces design time relative to all-frequency sequential quadratic programming while achieving comparable worst-case output SINR.",
+            "title": "Robust Wideband Anti-Jamming With Movable Antennas"
+          },
+          "key": "e32ae3ba142943a74a01b75de3a9ed9ac06e2ab1ce89908e313599987d1531ae"
+        },
+        "2612.12851": {
+          "item": {
+            "AI": {
+              "conclusion": "生成矩阵结构显著影响编码存储系统的服务速率区域，非系统矩阵可优于系统矩阵；服务速率区域可与列表译码相联系，为编码冗余系统的数据恢复优化提供码论工具。",
+              "method": "将对偶码陪集结构与恢复集（recovery set）关联，把生成矩阵选择问题转化为对偶码的覆盖问题；给出界与数学工具分析任意生成矩阵，并构造非系统矩阵优于系统的实例（oval codes、支持q元设计的码）；最后建立服务速率区域与列表译码的联系。",
+              "motivation": "在编码存储/分布式编码系统中，相同线性码的不同生成矩阵会导致不同的服务速率区域，需从码论角度刻画并优化每个数据对象的最大可达速率。",
+              "relevance_reason": "该文属编码理论/分布式存储的服务速率区域研究，与CSI获取、信道估计、CSI反馈压缩或无线物理层AI无直接关联。",
+              "relevance_score": 1,
+              "relevance_topics": [],
+              "result": "证明精心选取的非系统矩阵可比生成同一码的任何系统矩阵获得更优的最大可达速率，并在oval码、q-ary design码等族中构造出性能提升实例；利用最坏情形列表译码配置改进MDS编码系统中单一数据对象的恢复。",
+              "tldr": "该文研究同一线性码不同生成矩阵的服务速率区域，将恢复集结构与对偶码的陪集性质联系起来，把优选生成矩阵转化为对偶码的覆盖问题。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12851",
+            "authors": [
+              "Andrea Di Giusto",
+              "Alberto Ravagnani",
+              "Emina Soljanin"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": null,
+            "id": "2612.12851",
+            "pdf": "https://arxiv.org/pdf/2612.12851",
+            "summary": "We introduce a framework for studying the Service Rate Region of different generator matrices of the same linear code. We relate the structure of recovery sets of an arbitrary matrix to coset properties of the dual code. Under this approach, choosing a generator matrix with good recovery properties becomes a covering problem for the dual code. We apply this insight to optimize the maximum achievable rate for each data object. We develop bounds and other mathematical tools to study arbitrary generator matrices, showing that certain carefully chosen non-systematic matrices perform better than any systematic matrix generating the same code. This arguably counterintuitive result follows directly from the code-theoretic study of this problem. We then examine different families of codes, constructing examples where this performance improvement is achieved, such as oval codes and codes supporting $q$-ary designs. Finally, we establish a new link between the Service Rate Region and list decoding, using worst-case list-decoding configurations to improve the recovery of a single data object in MDS-coded systems.",
+            "title": "Improving Maximum Service Rates in Coded Distributed Storage Through Non-Systematic Recovery"
+          },
+          "key": "291c65934c7de2f7ace06bbf96b22138971636a7670aed9208ccab6d075ac180"
+        },
+        "2612.12853": {
+          "item": {
+            "AI": {
+              "conclusion": "环境到信道的数字孪生基础模型可作为可复用、环境感知的结构化信道知识来源，适配开放解耦 RAN 的部署需求。",
+              "method": "构建坐标辐射图与材质感知点云作为统一数字孪生表征（编码收发位置、场景几何、电磁材质）；用生成式 Transformer 预测收发两侧变长、无序多径结构（功率、时延、掩码矩阵）；用统计校准的匈牙利匹配对齐两组路径并重建宽带信道；在 Open RAN 架构中分离模型管理与训练编排与近实时推理，以服务形式向下游提供可复用环境感知信道知识。",
+              "motivation": "开放式 6G RAN 需要与厂商解耦、可跨网络功能复用的信道智能，但现有信道预测缺乏从物理环境到无线信道的统一学习基础，难以迁移复用。",
+              "relevance_reason": "该文以生成式 Transformer 与环境/几何辅助（数字孪生、点云、辐射图）直接建模信道多径与宽带信道重建，并强调跨场景泛化与可复用信道知识，与研究画像的核心方向高度契合。",
+              "relevance_score": 5,
+              "relevance_topics": [
+                "环境/几何感知信道建模",
+                "生成式 Transformer 与基础模型",
+                "数字孪生信道预测",
+                "多径结构与宽带信道重建",
+                "跨场景泛化与可复用信道知识",
+                "Open RAN 信道智能服务化"
+              ],
+              "result": "仿真表明多径预测准确、信道重建可靠，且对未见场景具有稳健泛化能力。",
+              "tldr": "提出 ChannelFM-GT，一种数字孪生驱动的信道基础模型，用生成式 Transformer 从坐标辐射图与材质点云预测收发端结构化多径（功率/时延/掩码矩阵），经匈牙利匹配对齐后重建宽带信道，并给出 Open RAN 服务化集成方案。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12853",
+            "authors": [
+              "Zhen Zhang",
+              "Jianhua Zhang",
+              "Silu Xing",
+              "Yuxiang Zhang",
+              "Li Yu",
+              "Yichen Cai",
+              "Nan Cheng",
+              "Guangjin Pan",
+              "Yaru Fu"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12853",
+            "pdf": "https://arxiv.org/pdf/2612.12853",
+            "summary": "Open and intelligent 6G radio access networks (RANs) require channel intelligence that is independent of vendor-specific implementations and reusable across heterogeneous network functions. However, existing channel predictions lack a unified learning foundation for capturing the mapping from physical environments to wireless channels, making them difficult to transfer and reuse in open and disaggregated RAN architectures. In this paper, we propose ChannelFM-GT, a digital twin (DT)-enabled channel foundation model with generative Transformers that establishes an end-to-end environment-to-channel learning capability. Coordinate radiation maps and material-aware point clouds are constructed to encode transmitter (Tx)/receiver (Rx) locations, scene geometry, and electromagnetic material properties. Based on this unified DT representation, a generative Transformer predicts structured multipath characteristics at the Tx and Rx sides using power, delay, and mask matrices, accommodating the variable number and unordered nature of multipath components. A statistically calibrated Hungarian matching scheme aligns the two predicted path sets and reconstructs the wideband channel. For Open RAN integration, ChannelFM-GT separates model management and training/update orchestration from near-real-time inference, in which a proposed service exposes reusable, environment-aware, structured channel knowledge to downstream applications. Simulation results show that ChannelFM-GT achieves accurate multipath prediction, reliable channel reconstruction, and robust generalization to previously unseen scenes.",
+            "title": "ChannelFM-GT: A Generative Transformer-Based Channel Foundation Model for Full-Dimensional Channel Prediction from Digital Twin Environments"
+          },
+          "key": "ea6c11d7cda92ba4b0d25cd5e9338c73b81c023df4126aafd6fb58725edf0b79"
+        },
+        "2612.12856": {
+          "item": {
+            "AI": {
+              "conclusion": "上下行解耦的切换顺序不应对固定规则一刀切，而应由统一的闭式判据给出，该框架为TN-NTN过渡区域的小区关联与切换策略设计提供了简洁可用的解析工具。",
+              "method": "建立上下行独立切换的部分切换框架；构造兼顾可达速率与NTN使用成本的效用最大化关联问题，推导闭式解；基于该解界定分离区域范围与切换边界，并定义\"相对NTN切换压力\"标量作为切换顺序判据。",
+              "motivation": "现有空地一体化网络(TN-NTN)的上下行切换通常联合进行或按固定顺序解耦，缺乏对用户从TN迁移到NTN过渡区域特性的刻画；固定顺序在网络条件变化时可能次优，需要明确切换顺序究竟由哪些因素决定。",
+              "relevance_reason": "该文属于非地面网络上下行关联与切换策略的网络层资源管理研究，仅在效用函数中用到信道参数，未涉及CSI获取、信道估计/反馈/压缩或AI辅助物理层设计，与研究方向关联很弱。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "TN-NTN 一体化",
+                "上下行解耦切换",
+                "效用最大化小区关联"
+              ],
+              "result": "分析表明固定切换顺序确实可能次优，最优过渡顺序取决于上下行信道、供给速率、带宽与NTN使用成本；切换顺序由两方向相对NTN切换压力这一标量决定，并可据此判断是否应进行上下行解耦。",
+              "tldr": "论文提出\"部分切换\"(partial handover)框架，使上行和下行在TN与NTN之间独立切换，将该关联建模为速率与NTN使用成本的效用最大化问题并给出闭式解，刻画上下行由不同网络服务的\"分离区域\"及其切换边界，并给出一个基于\"方向相对NTN切换压力\"标量的判据来决定哪个方向先切换。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12856",
+            "authors": [
+              "Sourav Mukherjee",
+              "Bho Matthiesen",
+              "Dirk Wübben",
+              "Armin Dekorsy",
+              "Petar Popovski"
+            ],
+            "categories": [
+              "cs.IT",
+              "eess.SP"
+            ],
+            "comment": "5 pages, 6 figures, submitted to IEEE for possible publication. Copyright can be transferred without any notice",
+            "id": "2612.12856",
+            "pdf": "https://arxiv.org/pdf/2612.12856",
+            "summary": "Integrated terrestrial and non-terrestrial networks (TN-NTN) conventionally handover the uplink (UL) and downlink (DL) jointly, while existing decoupled access schemes often prescribe a fixed order, such as UL via TN and DL via NTN. However, there remains a gap in characterizing the transition region when a user moves from TN connectivity to NTN or vice versa. In this context, fixing a transition order, such as TN-UL and TN-DL, followed by TN-UL and NTN-DL, and finally NTN-UL and NTN-DL, is a convenient choice. We show that this fixed assignment can be suboptimal considering network conditions, and that the transition order depends on the channel, offered rate, bandwidth, and NTN usage cost in the UL and DL directions. Towards this, we propose a \\emph{partial handover} framework in which the UL and DL transition independently between the TN and NTN. Further, we formulate the association as a utility-maximization problem that balances achievable rate and NTN usage cost, and derive its closed-form solution. Based on this result, we characterize the \\emph{split region}, where the UL and DL are served by different networks, determine its extent, and derive the corresponding handover boundaries. This leads to a simple criterion that determines which direction transitions first. The analysis shows that this transition order is governed by a defined scalar quantity relative NTN handover pressure of the two directions. This provides a simple criterion to decide which direction should move first and, for a given set of parameters, whether the links should be decoupled at all.",
+            "title": "Decoupled Access for Integrated Terrestrial--Non-Terrestrial Networks"
+          },
+          "key": "c44e649d0c10c135d253d6132627c396530acd97856c27bbb2395af32bf32d02"
+        },
+        "2612.12880": {
+          "item": {
+            "AI": {
+              "conclusion": "该建模与CEI框架可为微球部署与释放时机提供设计指导，提升覆盖与天敌吸引效果，支撑可持续作物保护。",
+              "method": "基于实验推导MeSA释放动力学与时空浓度解析模型；构建含时变风场与涡扩散系数的三维对流-扩散方程，气象数据经API获取；定义覆盖有效性指数CEI并在不同部署场景下分析；开发网页应用供参数化探索。",
+              "motivation": "传统合成植保产品存在环境风险，希望利用植物信号（HIPV/MeSA）实现自然启发的可持续害虫调控，并定量指导微球部署设计。",
+              "relevance_reason": "论文属于农业分子通信与化学扩散传播建模，不涉及CSI获取、信道估计、CSI反馈压缩或无线物理层AI，与研究画像无实质关联。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "微球布置在部署区域四角、并在夜间弱对流混合时段释放可获得最高覆盖；正午释放与强风天气不利于覆盖；CEI可随位置、日期、地面边界、发射机布局与释放时间变化进行可视化探索。",
+              "tldr": "该论文研究农业中基于分子通信（MC）的智能害虫防治：将水杨酸甲酯（MeSA）封装于微球作为发射机，建立释放动力学与三维对流-扩散传播模型，并提出覆盖有效性指数（CEI）评估部署方案。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12880",
+            "authors": [
+              "Fardad Vakilipoor",
+              "Nora Hirschmann",
+              "Bastian Heinlein",
+              "Julian Schladt",
+              "Annette Reineke",
+              "Robert Schober",
+              "Kathrin Castiglione",
+              "Maximilian Schäfer"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.12880",
+            "pdf": "https://arxiv.org/pdf/2612.12880",
+            "summary": "In agriculture, molecular communication (MC) offers a framework for smart pest control. While conventional approaches rely on synthetic plant protection products that pose environmental risks, harnessing plant signaling processes enables nature-inspired, sustainable alternatives. We consider a system where herbivore-induced plant volatiles (HIPVs), specifically methyl salicylate (MeSA), are encapsulated into microspheres deployed on plant leaves. The release of MeSA from these microspheres, acting as transmitters (TXs), deters pests and attracts their antagonists, offering an eco-friendly alternative to synthetic products. Based on experiments, we derive an analytical model for the MeSA release kinetics and its spatiotemporal concentration. To describe MeSA propagation in farming environments, we formulate a three-dimensional advection-diffusion equation incorporating a time-varying wind field and eddy diffusion coefficients derived from meteorological data, obtained via an API for specific dates and locations in Germany. We introduce the coverage effectiveness index (CEI), the time-averaged fraction of volume where MeSA concentration exceeds a given threshold, and analyze it across deployment scenarios. Results show that placing microspheres at the corners of the deployment region and releasing during periods of weaker convective mixing, typical at night, yields the highest coverage, whereas midday release and strongly windy days are unfavorable. We developed a web-based application letting practitioners and researchers explore the CEI for different combinations of location, date, ground boundary, TX arrangement, and release time. This analysis guides the practical design and deployment of microspheres to enhance coverage and improve antagonist attraction for crop protection.",
+            "title": "Molecular Communication for Agriculture: Channel Modeling and Deployment Strategies for Nature-Inspired Pest Control"
+          },
+          "key": "763d65011d42c037ca0a55173f6e48020721a2a75e4fdd05e6ac1bfba0f0f535"
+        },
+        "2612.12948": {
+          "item": {
+            "AI": {
+              "conclusion": "访问最优、β=1 的功能修复再生码可在全部参数角点上达到最优折衷，且具备长期修复稳定性与可形式化验证的正确性，为分布式存储编码设计提供了完整方案。",
+              "method": "对任意整数参数 1≤k≤d≤n-1 与 d-k+1≤α≤d，构造 β=1 的再生码；采用因果规则的辅助节点选择；通过分析后续修复中的秩需求给出显式充分域大小界；并在 Lean 4 中形式化验证构造与恢复保证。",
+              "motivation": "在再生码中兼顾\"访问最优\"（辅助节点仅直接传输存储符号、无本地计算）与达到存储-带宽折衷的割集界，并在任意长修复序列下保持数据恢复性质，是该领域的开放问题。",
+              "relevance_reason": "该文属于分布式存储编码（再生码）与形式化验证领域，与无线通信中 CSI 获取、信道估计/反馈压缩及无线 AI 方法无关联。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "所构造编码达到经典割集界，覆盖折衷曲线全部角点；在因果选择规则下被证明最优；可在固定有限域、有界内存下支持任意长修复序列并保持数据恢复；给出显式充分域大小上界；形式化验证完成。",
+              "tldr": "本文构造了单节点失效下访问最优的功能修复再生码，对任意 1≤k≤d≤n-1、d-k+1≤α≤d 给出 β=1 且达到经典割集界的编码，覆盖存储-带宽折衷曲线所有角点，并在因果辅助节点选择规则下证明最优性及有限域下的长期修复可靠性。"
+            },
+            "abs": "https://arxiv.org/abs/2612.12948",
+            "authors": [
+              "Minhan Gao",
+              "Kenneth W. Shum"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": null,
+            "id": "2612.12948",
+            "pdf": "https://arxiv.org/pdf/2612.12948",
+            "summary": "In this paper, we study access-optimal functional-repair regenerating codes for a single node failure, where each helper node directly transmits selected stored symbols without local computation. For arbitrary integer parameters $1\\leq k\\leq d\\leq n-1$ and $d-k+1\\leq\\alpha\\leq d$, we construct codes with $\\beta=1$ that attain the classical cut-set bound, covering all corner points of the storage-bandwidth tradeoff curve as $\\alpha$ varies. The helper nodes are selected according to a causal rule, and we establish the optimality of the construction under this rule. The codes preserve the data-recovery property under an arbitrarily long sequence of repairs over a fixed finite field, with bounded memory. We further give an explicit sufficient field-size bound by identifying the rank requirements needed to maintain recovery through subsequent repairs. The code construction and its recovery guarantees have been formalized in Lean~4.",
+            "title": "Access-optimal Functional-repair Regenerating Codes"
+          },
+          "key": "3a54a2a47d5afaf703215e7b33d0505d21f669dfbf51841b6911fe84ef705dd3"
+        },
+        "2612.13037": {
+          "item": {
+            "AI": {
+              "conclusion": "nvR 码具有多种优良性质与良好的渐近距离性能，可作为性能优越的 ECOC 编码方案。",
+              "method": "基于 N 个二元 n-vs-Rest 分类器构造 M×N 码字表，给出递归构造方法，分析等距性、等重性、最小距离与渐近距离特性，并研究不同 n 码表拼接的性质与最优性。",
+              "motivation": "解决 M 值多类分类问题，借助纠错输出码（ECOC）思想设计性能更优的二元分类器编码方案。",
+              "relevance_reason": "该文属于通用机器学习中的多类分类编码理论，与无线通信、CSI 获取/反馈/压缩或信道建模无任何关联。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "所得码在 n=M/2（M 为偶数）之外均满足非线性、等距与等重；拼接构造保持 ECOC 有效性，且可使同规模码表的最小距离最大化。",
+              "tldr": "提出用纠错码思想构造 n-vs-Rest (nvR) 型 ECOC 码字表，递归构造的码为非线性、等距、等重（除 n=M/2），并证明拼接不同 n 的码表保持 ECOC 有效性且最大化同规模码表的最小距离。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13037",
+            "authors": [
+              "Shigeichi Hirasawa",
+              "Gendo Kumoi",
+              "Hideki Yagi",
+              "Manabu Kobayashi",
+              "Toshiyasu Matsushima"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": "10 pages, 3 figures, 1 table, submitted for publication to IEEE Trans. Inf. Theory",
+            "id": "2612.13037",
+            "pdf": "https://arxiv.org/pdf/2612.13037",
+            "summary": "Consider a method to solve the $M$-value ($M \\ge 3$) classification problem by introducing the concept of error-correcting codes, known as the ECOC (Error-Correcting Output Codes) method using $N$ binary $n$ vs. the Rest-type classifiers. Codes obtained utilizing an $M \\times N$ codeword table are called $n$vR codes. We give a recursive construction of their codeword tables and show that the resulting codes are nonlinear, equidistant, and constant-weight except when $n = M/2$ ($M$: even). We further show that concatenating the codeword tables of $n$vR codes for distinct $n$ preserves these properties as well as the validity for ECOC, and that a family of the resulting codes maximizes the minimum distance among all valid codeword tables of the same size. We evaluated the properties of these codes, in particular their minimum distance and asymptotic distance properties, and found that the $n$vR codes have many interesting properties. We conclude that they have excellent performance.",
+            "title": "New Results on Codes Derived from $n$ vs. the Rest-Type Binary Classifiers Used for ECOC Methods"
+          },
+          "key": "e5205aa5b8f84a07744ac9e7c276df3a61a9523dd40ae59d1cf0bf62a9b6e890"
+        },
+        "2612.13118": {
+          "item": {
+            "AI": {
+              "conclusion": "独裁函数确实最大化 1/2 阶对称噪声稳定性，该结论覆盖全部相关范围，并可推广至更一般的稳定性参数区间。",
+              "method": "对 ρ≤1971/2000 使用单侧核归纳与半群估计；对 1971/2000≤ρ<1 追踪两个反射核的代价并用多项式界定其几何均值，辅以有限递推初始化与四个多项式不等式完成高维归纳，最后通过向上转移推广到所有 1/2≤α<1。",
+              "motivation": "研究布尔函数在对称噪声下的稳定性，验证独裁函数是否最大化 1/2 阶对称噪声稳定性这一猜想。",
+              "relevance_reason": "该文属于布尔函数与超立方体上的噪声稳定性理论，属纯数学/理论计算机科学范畴，与无线通信、CSI 获取或物理层 AI 无任何关联。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "对所有 0≤ρ≤1 证明了该猜想，并通过向上转移得到每个 1/2≤α<1 的对称稳定性不等式。",
+              "tldr": "该论文证明了在离散超立方体上，对于所有相关系数 0≤ρ≤1，独裁函数（dictators）在 1/2 阶对称噪声稳定性下取得最大值这一猜想。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13118",
+            "authors": [
+              "Jun Chen",
+              "Shun Watanabe",
+              "Lei Yu"
+            ],
+            "categories": [
+              "cs.IT",
+              "math.PR"
+            ],
+            "comment": "37 pages",
+            "id": "2612.13118",
+            "pdf": "https://arxiv.org/pdf/2612.13118",
+            "summary": "For balanced Boolean functions on the discrete hypercube, we study the conjecture that dictators maximize symmetric noise stability of order $1/2$. We prove the conjecture for every correlation $0\\le\\rho\\le1$. For $\\rho\\le1971/2000$ we use a one-sided kernel induction and a semigroup estimate. For $1971/2000\\le\\rho<1$ we track the costs of two reflected kernels and bound their geometric mean by a single polynomial in the mean of the Boolean function. A finite recursion initializes the bound, and four polynomial inequalities close the induction in all higher dimensions. Upward transfer gives the symmetric stability inequality for every $1/2\\le\\alpha<1$.",
+            "title": "Symmetric Noise Stability on the Hypercube: Order $1/2$"
+          },
+          "key": "4e6383ab0f6fbf81222b823333fbb7a6f1214bd44199c14a229371cd5b2adf87"
+        },
+        "2612.13139": {
+          "item": {
+            "AI": {
+              "conclusion": "该工作从信息论与编码角度系统刻画了差错网络中的鲁棒函数计算容量，扩展了网络纠错码的界理论，但属网络层/网络编码理论范畴，与无线CSI获取、信道估计或反馈压缩无直接关联。",
+              "method": "网络信息论与代数方法：定义鲁棒计算容量；对任意目标函数推导正容量必要条件与割集上界；针对向量线性函数利用系数矩阵T的代数结构给出两个上界并证明在T可逆且2τ小于最小割容量时紧；对线性/恒等函数在全割为最小割的网络中完全刻画容量；定义函数计算线性纠错码的最小距离，提出Singleton型与Hamming型界。",
+              "motivation": "网络编码框架下的函数计算在链路出错时的可靠性与容量极限尚不清楚，需要在有差错链路存在时刻画零差错计算的容量，并给出可用的编码设计界限。",
+              "relevance_reason": "论文研究网络编码下的鲁棒函数计算容量与纠错码界，属网络信息论/网络层理论，与CSI获取、信道估计、CSI反馈压缩或信道知识建模无直接联系。",
+              "relevance_score": 1,
+              "relevance_topics": [],
+              "result": "得到改进的割集上界；向量线性函数情形下两个上界在T可逆且2τ小于最小割容量时紧；对线性或恒等函数在全局割为最小割的网络中完全刻画鲁棒计算容量；向量线性函数的Singleton型界严格优于已有界，并在部分情形下紧。",
+              "tldr": "研究有向无环网络中链路可能被污染（至多τ条）时的鲁棒网络函数计算容量，给出一般函数的正容量必要条件与改进的割集上界，并对向量线性函数利用系数矩阵T的代数结构导出两个紧的上界，还提出函数计算线性纠错码的最小距离及Singleton/Hamming型界。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13139",
+            "authors": [
+              "Qin Zhou",
+              "Fang-Wei Fu"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": null,
+            "id": "2612.13139",
+            "pdf": "https://arxiv.org/pdf/2612.13139",
+            "summary": "In this paper, we investigate the robust network function computation problem in directed acyclic networks, where a sink node is required to compute a target function with zero error while communication links may suffer from errors. Given that up to {\\tau} communication links may be corrupted, the robust computing capacity is defined as the maximum average number of times the target function can be computed with zero error per network use. For arbitrary target functions, we establish a necessary condition for the robust computing capacity to be strictly positive, yielding improved cut-set upper bounds. Focusing on vector-linear target functions, we exploit the algebraic structure of the coefficient matrix T to derive two upper bounds on the robust computing capacity, and prove that they are tight when T is invertible and 2{\\tau} is less than the minimum cut capacity of the network. For linear or identity functions, we fully characterize the robust computing capacity for networks where a global cut serves as the minimum cut. Furthermore, we investigate function-computing linear error-correcting codes for arbitrary target functions over Fq. We define a minimum distance to measure the error-tolerant capability and propose both a Singleton-like bound and a Hamming-like bound. For vector-linear functions, our Singleton-like bound strictly improves upon the existing bound, and we demonstrate its tightness in certain scenarios.",
+            "title": "Coding Bounds for Robust Network Function Computation"
+          },
+          "key": "0012c05d48b5ddaa8e8fe334471de922fcbe56ca733ca6cca5799350035af307"
+        },
+        "2612.13176": {
+          "item": {
+            "AI": {
+              "conclusion": "R-TMA在提升多用户OFDM保密性能与降低硬件实现复杂度之间取得较好折中，是一种有潜力的物理层安全方案。",
+              "method": "周期性天线旋转产生依赖接收方位角的方向性增益脉冲；用其傅里叶系数建立频域信道模型（刻画子载波耦合与窃听者可用带外观测）；在每用户最小互信息约束下联合优化脉冲中心、信息预编码、人工噪声预编码与功率分配，并用交替投影算法求解。",
+              "motivation": "在OFDM多用户场景下提升物理层保密速率，同时降低时间调制阵列（如1-bit-TMA）的实现复杂度。",
+              "relevance_reason": "论文聚焦物理层安全与阵列预编码优化，虽含OFDM频域信道建模，但不涉及CSI获取、反馈压缩或AI方法，与研究者核心方向关联很弱。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "OFDM频域信道建模",
+                "物理层安全（非核心）"
+              ],
+              "result": "仿真表明该方案有效：保密速率与1-bit-TMA相当但实现复杂度更低；在相同复杂度下保密速率提升37.87%。",
+              "tldr": "该论文提出旋转式时间调制阵列（R-TMA），利用周期性天线旋转产生的方向增益脉冲实现多用户OFDM的物理层安全传输，并以傅里叶系数构建含子载波耦合的频域信道模型，联合优化脉冲中心、预编码与功率分配以最大化保密速率。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13176",
+            "authors": [
+              "Maolin Li",
+              "Feng Shu",
+              "Wei Gao",
+              "Minghao Chen",
+              "Liang yang",
+              "Nikola Zlatanov"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.13176",
+            "pdf": "https://arxiv.org/pdf/2612.13176",
+            "summary": "This letter develops a rotation-based time-modulated array (R-TMA) for secure multi-user orthogonal frequency-division multiplexing (OFDM). Periodic antenna rotation produces directional gain pulses whose centers depend on the receiver azimuth. The Fourier coefficients of these pulses yield a frequency-domain channel model that captures subcarrier coupling and the out-of-band observations available to an eavesdropper. To improve the secrecy rate (SR), the pulse centres, information precoders, artificial-noise precoder, and power allocation are jointly optimized under per-user minimum mutual-information constraints. An alternating projection algorithm is proposed to solve the formulated optimization problem. Simulation results validate the effectiveness of the proposed scheme. While achieving comparable SR performance, R-TMA has lower implementation complexity than 1-bit-TMA. Under the same implementation complexity, R-TMA can achieve a 37.87\\% improvement in SR performance.",
+            "title": "Secure OFDM Transmission via Rotation-Based Time Modulation"
+          },
+          "key": "dc84b9c041150ecadd2a4a37a23242d866708443793299cc07a65598de5f5825"
+        },
+        "2612.13198": {
+          "item": {
+            "AI": {
+              "conclusion": "网络控制中继器可有效扩展遮挡条件下的感知覆盖，联合预编码与中继增益优化配合合理拓扑设计能显著改善感知与检测性能。",
+              "method": "建立含放大噪声与杂波、中继与AP功率约束及中继群稳定性约束的接收感知SNR模型；对发射预编码器与复数中继增益进行联合优化以最大化感知SNR；分析线阵与圆阵等不同中继群拓扑。",
+              "motivation": "覆盖盲区与低秩信道问题推动网络控制中继器的部署，其在感知（尤其直射被遮挡场景）中的作用尚未被充分研究，需要评估中继辅助感知的可行性与优化潜力。",
+              "relevance_reason": "涉及中继辅助无线感知与预编码、增益优化，属物理层无线问题，但不涉及CSI获取、反馈压缩或信道知识建模，AI成分缺失，与研究方向仅弱相关。",
+              "relevance_score": 2,
+              "relevance_topics": [
+                "中继辅助感知",
+                "联合预编码优化",
+                "功率约束优化"
+              ],
+              "result": "相比固定增益中继操作，所提优化在两种拓扑下均提升目标检测性能，其中圆形部署整体表现更优。",
+              "tldr": "研究网络控制中继器（repeater）群辅助的双站感知系统，在直射路径被遮挡时通过可控中继间接照射目标，联合优化发射预编码与中继复增益以最大化感知SNR，并比较不同拓扑的检测性能。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13198",
+            "authors": [
+              "Henrik Åkesson",
+              "Diana P. M. Osorio",
+              "Erik G. Larsson"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.13198",
+            "pdf": "https://arxiv.org/pdf/2612.13198",
+            "summary": "Network-controlled repeaters have recently been envisioned as low-cost network components capable of mitigating coverage holes and enhancing channel rank. Despite their potential to extend sensing coverage when direct illumination of the target is blocked, their role in sensing remains largely unexplored. In this paper, we investigate a repeater-assisted bistatic sensing system in which a swarm of jointly controlled, mutually interacting repeaters provides an indirect propagation path between a transmitting access point (AP) and a blocked target. We formulate the received sensing SNR at a receiving AP while accounting for amplified noise and clutter, repeater and AP power constraints, and stability concerns in the repeater swarm. A joint optimization of the transmit precoder and the complex repeater gains is proposed to maximize sensing SNR. Different topologies for the repeater swarm are investigated and target detection capabilities are shown for both a uniform linear array deployment and a circular deployment. Results demonstrate improved target detection compared to fixed-gain repeater operation for both topologies, but the circular deployment performs better overall.",
+            "title": "Repeater-Assisted Sensing via Optimized Distributed Illumination"
+          },
+          "key": "dc7151209112e3184a0dbd8dc415481dc0924e411b1370a2b8f30bd400a7be62"
+        },
+        "2612.13439": {
+          "item": {
+            "AI": {
+              "conclusion": "在RT度量框架下建立了hull变化的完整理论，揭示了hull维度与MDS最优性之间的关系，并提供渐近刻画。",
+              "method": "采用反射归约（reflection reduction）与一种参数化构造，使每个可容许的反向Gram矩阵来自相同数目的码，从而将码的枚举化归为对给定秩矩阵的计数。",
+              "motivation": "解决每一RT类型等价类内的hull变化问题，确定可达hull维度的重数，并刻画码的计数与最优性；属于代数编码理论中的计数/枚举问题。",
+              "relevance_reason": "该文属纯代数编码理论中的hull计数与MDS问题，未涉及CSI获取、信道估计、反馈压缩或无线物理层AI方法，与研究画像无实质关联。",
+              "relevance_score": 0,
+              "relevance_topics": [],
+              "result": "得到完整的hull谱与精确计数；证明长度n、维数k的线性码可达的每个hull维度都能由该度量下的MDS码实现，优最小距离为n-k+1；并给出按hull维度的枚举与渐近分布。",
+              "tldr": "该论文在Rosenbloom–Tsfasman度量下、任意有限域上，借助反向内积定义hull，完整刻画了给定RT类型与hull维度的线性码的hull谱及精确计数，证明各维度均可由MDS码实现，最优最小距离为n-k+1，并给出hull维度的渐近分布。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13439",
+            "authors": [
+              "Linhan Xiong",
+              "Hongwei Liu"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": null,
+            "id": "2612.13439",
+            "pdf": "https://arxiv.org/pdf/2612.13439",
+            "summary": "In this paper, we determine the complete hull spectrum and exact number of linear codes with prescribed RT type and hull dimension in the Rosenbloom--Tsfasman metric over an arbitrary finite field, with hulls defined using the reverse inner product. The codes of each RT type form a single equivalence class with respect to this metric. These results solve the hull-variation problem within each class and give the multiplicity of each attainable hull dimension, with the weight distribution fixed by the RT type. By combining reflection reduction with a parametrization in which each admissible reverse Gram matrix arises from the same number of codes, we reduce code enumeration to counting matrices of prescribed rank. As an application, we prove that every hull dimension attainable by a linear code of length $n$ and dimension $k$ is realized by a maximum distance separable code in this metric. Consequently, the optimal minimum distance with prescribed hull dimension is $n-k+1$. We also enumerate these codes by hull dimension and study the resulting asymptotic distribution.",
+            "title": "Counting Linear Codes with Prescribed Rosenbloom--Tsfasman Type and Hull Dimension"
+          },
+          "key": "226d487bda0239b6458f485aa87180648d6342143eec22783d3875f52199b809"
+        },
+        "2612.13453": {
+          "item": {
+            "AI": {
+              "conclusion": "Q-ICC通过正交域分离消除符号叠加引起的误差平台，为集成通信与空中计算提供了一种高效、低复杂度的上行复用方案。",
+              "method": "采用I/Q正交复用：同相分量承载通信数据(QAM)，正交分量承载计算数据，实现与Q-OTAC的兼容；接收端采用基于广泛线性(WL)处理和软数据消除的低复杂度接收机进行联合检测与函数计算。",
+              "motivation": "现有功率域集成通信与计算(PD-ICC)将两路符号叠加在同一信号维度上，导致误码平台与计算精度受限，需要在保持同等能量的前提下提升数据与计算性能。",
+              "relevance_reason": "该文聚焦集成通信与空中计算的上行调制复用与接收机设计，不涉及CSI获取、信道估计、CSI反馈压缩或信道知识建模，仅在链路层面使用信道。",
+              "relevance_score": 1,
+              "relevance_topics": [],
+              "result": "理论上Q-ICC可达到纯数据QAM上行的数据性能与Q-OTAC的计算性能；仿真表明在等能量、同数据速率与同计算速率下，其计算精度优于现有ICC基线，且在低复杂度接收机下依然成立。",
+              "tldr": "提出正交集成通信与计算(Q-ICC)上行方案，将通信数据与计算数据分别映射到单个复符号的I/Q两路，AP在一次信道使用中联合检测数据流并计算全局OTAC目标函数。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13453",
+            "authors": [
+              "Hyeon Seok Rou",
+              "Junil Choi"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": "Submitted to the IEEE WCL",
+            "id": "2612.13453",
+            "pdf": "https://arxiv.org/pdf/2612.13453",
+            "summary": "In this letter, we propose quadrature integrated communication and computing (Q-ICC), a novel uplink scheme in which each edge device (ED) multiplexes its communications and computing data separately onto the in-phase and quadrature components of a single complex transmit symbol, such that the access point (AP) is able to jointly detect the individual data streams and compute the global over-the-air computing (OTAC) target function within a single channel use. It is shown that the proposed Q-ICC attains the data performance of a data-only quadrature amplitude modulation (QAM) uplink and the computing performance of quadrature over-the-air computing (Q-OTAC), unlike the power-domain (PD)-ICC scheme, whose superposition of the two symbols onto the same signal dimension leads to error floors. Simulation results validate that the proposed scheme outperforms the existing ICC baselines in computing accuracy at equal energy, data rate and computation rate, even under a low-complexity receiver structure based on widely linear (WL) processing and soft data cancellation.",
+            "title": "Integrated Communication and Computing via In-Phase and Quadrature Multiplexing"
+          },
+          "key": "a4d0a0e5646fa578f0bc629ef4ec886d65aaeebc121c9b452ac8bb6e9e37f973"
+        },
+        "2612.13473": {
+          "item": {
+            "AI": {
+              "conclusion": "矩阵逼近式ISAC波束成形设计可有效刻画感知-通信折中，传播环境显著影响功率分配结构。",
+              "method": "采用矩阵逼近（matrix nearness）方法优化发射协方差矩阵，使其逼近目标感知波束图，同时满足通信约束；在LoS、非LoS（分布式与集中式散射）条件下分析波束成形特性与权衡。",
+              "motivation": "ISAC系统需要在满足通信约束下实现期望的感知波束图，需理解感知与通信之间以及不同传播路径之间的功率分配权衡。",
+              "relevance_reason": "论文聚焦ISAC发射波束成形与感知-通信权衡，属经典优化设计，未涉及CSI获取、反馈压缩或AI方法。",
+              "relevance_score": 1,
+              "relevance_topics": [
+                "ISAC波束成形",
+                "发射协方差优化"
+              ],
+              "result": "揭示了感知与通信之间的功率权衡，以及不同传播路径之间的功率分配权衡，并刻画了不同用户传播条件下的波束成形特性。",
+              "tldr": "基于矩阵逼近方法设计ISAC发射波束成形，通过优化发射协方差矩阵逼近期望感知波束图，并分析不同传播条件（LoS/非LoS）下感知-通信功率权衡。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13473",
+            "authors": [
+              "Kenan Turbic",
+              "Berkan Kilic",
+              "Slawomir Stanczak"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": "Paper was presented at ASILOMAR 2026",
+            "id": "2612.13473",
+            "pdf": "https://arxiv.org/pdf/2612.13473",
+            "summary": "Beampattern design for optimal spatial power distribution and efficient receiver-side processing is one of the key aspects of array processing in multi-antenna communication, radar, and emerging integrated sensing and communication (ISAC) systems. This paper considers ISAC beamforming design based on a matrix nearness approach, optimizing the transmit covariance matrix to approximate a desired sensing beampattern while satisfying communication constraints. We investigate the resulting beamforming characteristics and sensing-communication tradeoffs under different user propagation conditions, including line-of-sight (LoS) and non-LoS scenarios with distributed and concentrated scattering. The results reveal the underlying power tradeoff between sensing and communication, as well as between different propagation paths.",
+            "title": "ISAC Beampattern Design and Performance Tradeoffs Under Different Propagation Conditions"
+          },
+          "key": "f1c5401bc8fb9775e9ecaf1b4cf393b1113d5fc7de5fe6a54f6a479fd31f622e"
+        },
+        "2612.13477": {
+          "item": {
+            "AI": {
+              "conclusion": "共享候选选择在不损害误码性能的前提下显著降低复杂度与面积，是一种硬件友好的高效能纠错码译码架构。",
+              "method": "节点级共享候选对选择：复用节点判决比较，每次访问按后验代价选出两个次优符号；各边仍计算自身回写代价；推导order-gap条件判定各边是否必然选择共享候选对；硬件上采用移位网络折叠半块偏移并剪枝未用路径。",
+              "motivation": "列分层TMM译码中逐边回写规则对节点每条边重复搜索同一候选集，计算冗余大、硬件开销高。",
+              "relevance_reason": "论文聚焦非二进制LDPC/TMM译码算法与ASIC实现，属于纠错编码硬件设计，与CSI获取、信道估计、CSI反馈压缩或无线信道AI方法无直接关联。",
+              "relevance_score": 1,
+              "relevance_topics": [],
+              "result": "三种GF(32)码的FER曲线几乎重合；同解码器下芯片面积较全列对齐减少4.3%；(837,726)码在8次迭代下信息吞吐5.27 Gb/s，面积效率为已发表实现最高值的2.8倍。",
+              "tldr": "提出一种列分层TMM译码器优化：节点每次访问只做一次判决比较以选出次优符号对，各边仅计算自身回写代价，并给出order-gap充要条件；误帧率几乎不变，硬件面积减少4.3%，28 nm实现信息吞吐5.27 Gb/s、面积效率为对比最优的2.8倍。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13477",
+            "authors": [
+              "Bozhi Wang",
+              "Min Lin"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": "10 pages, 14 figures, 3 tables",
+            "id": "2612.13477",
+            "pdf": "https://arxiv.org/pdf/2612.13477",
+            "summary": "The per-edge write-back rule in column-layered TMM decoding searches the same candidate set once for each edge of a node. To avoid this repetition, the proposed decoder reuses the node's decision comparisons to select the two next-best symbols by posterior cost once per visit. Each edge still computes its own write-back costs, and subtracting its row contribution may change the ranking. An order-gap condition identifies exactly when all edges would nevertheless select the shared pair. For each selected alternative and each remaining nondecision candidate, the posterior cost gap must exceed the largest reduction in that gap due to any row; equality suffices if candidate order favors the selected alternative. To assess the effect of local disagreements on frame decoding, simulations compared the two rules on three GF(32) codes. The two FER curves nearly coincided for each code. In hardware, the shift network folds the half-block offset into the shift amount and prunes unused paths. Together these changes reduce die area by 4.3% relative to full-column alignment in the same decoder. For the (837, 726) code at a common 8-iteration limit, the 28 nm decoder has a calculated information throughput of 5.27 Gb/s. Its area efficiency is 2.8 times the highest among the published implementations in this comparison.",
+            "title": "Node-Level Selection of Write-Back Candidates for Column-Layered Non-Binary LDPC Decoding"
+          },
+          "key": "df36ba7c8346139419a0da50a8d4de9e89467dfd171931838f8702f219c3fb21"
+        },
+        "2612.13487": {
+          "item": {
+            "AI": {
+              "conclusion": "峰值幅度受限标量高斯信道的 α-互信息容量具有普适的离散最优输入结构与 4/3 次幂的支撑计数标度律，其容量渐近由单一离散半直线平衡常数控制，揭示了信息论容量与约束幅度间的精确代数关系。",
+              "method": "利用最优输入的唯一性、对称性与离散性分析；在 (A,α) 平面构造非相交实解析阈值曲线刻画支撑点数的中心诞生/分裂交替；采用有序反射桥的秩移位行列式比较与局部化 Fourier 接触论证推导高幅度计数律、宏观计数密度及局部间距与质量轮廓；并以离散半直线平衡态给出边界超出量 α_*(α)，得到含指数小误差项的容量代数展开。",
+              "motivation": "针对峰值幅度受限的标量高斯信道，Sibson α-互信息（Rényi 阶互信息族）的最优输入结构与容量的幅度渐近此前缺乏严格刻画；作者希望给出有限 α 下最优输入的存在唯一性、离散支撑的相变规律，以及高幅度下容量的精确渐近展开。",
+              "relevance_reason": "该文为纯信息论的标量高斯信道容量渐近分析，未涉及MIMO/CSI获取、信道估计、反馈压缩或任何AI方法，与研究方向仅在最宽泛的\"信道容量\"层面弱相关。",
+              "relevance_score": 1,
+              "relevance_topics": [],
+              "result": "对任意有限 α>0 证明最优输入唯一、对称、有限离散且占据两端点；支撑数随 A 增大沿解析阈值曲线逐步加一，C_α 关于 A 为 C¹ 且二阶导上跳；高幅度下 N_α(A) ~ (3/2)(3/(16π²))^{1/3}(√α A)^{4/3}，并给出通用宏观计数密度与重标度坐标下的局部 profiles；得到 C_α(A) 的完整代数渐近展开（含 α_*(α)）及其导数的指数小误差估计，并在 α=1 处连续延拓。",
+              "tldr": "该论文刻画单位方差标量高斯信道在峰值幅度约束下Sibson α-互信息 C_α(A) 的最优输入分布：证明最优解唯一、对称、有限离散且取两端点；支撑点数沿 (A,α) 平面上一族不相交实解析阈值曲线逐一增加，交替出现中心诞生与分裂；并给出高幅度计数律 N_α(A) ~ (3/2)(3/(16π²))^{1/3}(√α A)^{4/3}、宏观计数密度与局部间距/质量轮廓，以及 C_α 的完整代数渐近展开和边界超出量 α_*(α)。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13487",
+            "authors": [
+              "Luyao Fan",
+              "Jiayang Zou",
+              "Jiayang Gao",
+              "Jia Wang"
+            ],
+            "categories": [
+              "cs.IT"
+            ],
+            "comment": "32 pages",
+            "id": "2612.13487",
+            "pdf": "https://arxiv.org/pdf/2612.13487",
+            "summary": "Let $C_\\alpha(A)$ be the maximum of Sibson's $\\alpha$-mutual information over a unit-variance scalar Gaussian channel with peak amplitude $A$, and let $N_\\alpha(A)$ be the number of positive-mass atoms of its maximizing input. For every finite $\\alpha>0$, the optimizer is unique, symmetric, finitely discrete, and occupies both endpoints. Its support count increases by one across each of a sequence of nonintersecting real-analytic threshold curves in the $(A,\\alpha)$-plane, alternating between central births and splits, while $C_\\alpha$ is $C^1$ in $A$ with upward second-derivative jumps. These curves continue nonsingularly in $\\alpha$ from $\\alpha=1/2$, where $C_{1/2}(A)=\\log(\\mathbf{1}^\\top R^{-1}\\mathbf{1})$ with $R_{ij}=e^{-(x_i-x_j)^2/8}$ on the optimal support $\\{x_i\\}$. For every fixed $\\alpha>0$, we prove the high-amplitude counting law \\[ N_\\alpha(A)\\sim\\frac{3}{2}\\left(\\frac{3}{16\\pi^2}\\right)^{1/3}(\\sqrt{\\alpha}\\,A)^{4/3}\\quad(A\\to\\infty), \\] together with the universal macroscopic counting density and local spacing and mass profiles in rescaled coordinates, via a rank-shift determinant comparison for ordered reflecting bridges and a localized Fourier contact argument. Finally, a unique discrete half-line equilibrium yields a boundary excess $\\alpha_*(\\alpha)$ governing the full algebraic capacity expansion: \\[ C_\\alpha(A)=\\log\\left(\\frac{2(\\sqrt{\\alpha}\\,A+\\alpha_*(\\alpha))}{\\sqrt{2\\pi}\\,\\alpha^{\\alpha/[2(\\alpha-1)]}}\\right)+O_\\alpha(e^{-c_\\alpha A^{2/3}}), \\] extended continuously at $\\alpha=1$, with $\\partial_A C_\\alpha(A)=\\sqrt{\\alpha}/(\\sqrt{\\alpha}\\,A+\\alpha_*(\\alpha))+O_\\alpha(e^{-c_\\alpha' A^{2/3}})$.",
+            "title": "Universality of Support Transitions and Counting Laws for Sibson Mutual Information over the Peak-Constrained Scalar Gaussian Channel"
+          },
+          "key": "57459f19c5dff1d0aaae47c250a32c56d953b574182aaae867e94c55703f1a4e"
+        },
+        "2612.13553": {
+          "item": {
+            "AI": {
+              "conclusion": "对确定性次级码，MH搜索空间的实际稀疏性使长相干积分计算上可行，为高效GNSS捕获提供低复杂度递推方案。",
+              "method": "证明只有作为次级码子序列出现的符号图样才物理可实现，可实现集稀疏且饱和于次级码相位数目；提出递推评估这些假设，并通过排序减少相邻相干相关结果间的符号变化，给出与Gray码MH处理及递推次级码相关的联系，并说明可分离的非相干扩展。",
+              "motivation": "长相干积分可提升GNSS捕获灵敏度，但次级码/数据符号翻转使跨主码周期的相干积分困难；传统多假设(MH)搜索空间为2^(N_C-1)，被认为仅适用于短相干时长。",
+              "relevance_reason": "涉及相干积分与信号捕获的序列/符号假设结构，与压缩感知式的稀疏搜索空间有方法论上的关联，但不涉及CSI获取、信道估计/重建、反馈压缩或无线AI方法。",
+              "relevance_score": 2,
+              "relevance_topics": [
+                "稀疏可实现假设集",
+                "多假设搜索",
+                "相干积分/信号捕获"
+              ],
+              "result": "初始过渡区后运算量随相干积分长度近似线性增长，显著低于典型次级码相关实现；适用于GPS L1C、BeiDou B1C、Galileo E1等长主码周期信号，以及Xona Pulsar X1/X5等较高功率信号。",
+              "tldr": "针对确定性次级码，指出物理可实现的多假设集合稀疏且在次级码相位处饱和，提出按符号变化最小排序的递推多假设相干积分方法，使运算量随积分长度近似线性增长。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13553",
+            "authors": [
+              "Jérôme Leclère",
+              "Rajnesh Joshi",
+              "Thyagaraja Marathe",
+              "Tyler G. R. Reid"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.13553",
+            "pdf": "https://arxiv.org/pdf/2612.13553",
+            "summary": "Long coherent integration is an efficient way to increase global navigation satellite system (GNSS) acquisition sensitivity, but secondary-code or data sign transitions complicate coherent integration beyond one primary-code period. Multi-hypothesis (MH) integration handles the uncertainty caused by secondary-code or data sign transitions by testing sign combinations over N_C consecutive primary-code periods. Its nominal search space contains 2^(N_C-1) hypotheses and is therefore usually considered practical only for short coherent spans. This paper revisits that interpretation for deterministic secondary codes. Only sign patterns that occur as secondary-code subsequences are physically realizable, and the realizable set becomes sparse and ultimately saturates at the number of secondary-code phases. The proposed method recursively evaluates these hypotheses, ordering them to reduce the sign changes between successive coherent correlation results. After an initial transition region, the operation count grows approximately linearly with coherent integration length, and remains substantially below typical secondary-code correlation implementation. The method is particularly attractive for signals with long primary-code periods such as GPS L1C, BeiDou B1C, and Galileo E1, where long coherent integration is possible with small N_C, and for higher-power signals, such as Xona Pulsar X1 and X5, which achieve comparable or improved acquisition sensitivity with substantially shorter integration times. The work also relates the proposed recursion to earlier Gray-code MH processing and recursive secondary-code correlation, and clarifies a separable non-coherent extension.",
+            "title": "Extended Coherent Integration for GNSS Signal Acquisition Under Unknown Sign Transitions via Recursive Gray-Code Multi-Hypothesis"
+          },
+          "key": "9b29fe07677771b10f8d2f568189210acd6dd983c172ec5313f33025a5dc66c3"
+        },
+        "2612.13606": {
+          "item": {
+            "AI": {
+              "conclusion": "DD域特征提取与TF导频读出训练的跨域储备池接收机可在高多普勒下以低复杂度实现接近理想CSI的均衡性能，为OFDM接收端轻量在线神经处理提供可行方案。",
+              "method": "推导含分数时延与分数多普勒的CP-OFDM DD域输入输出关系，建立循环DD滤波与时频均衡的等价联系；采用双侧循环DD加窗+复值二维储备池，时延/多普勒跨度分别由信道时延扩展与分数多普勒能量界确定；读出层用TF导频训练。",
+              "motivation": "高多普勒引起的符号内信道时变与时频快速演化使传统一抽头均衡性能下降，而DD域表示在帧内近似不变；同时希望保持常规CP-OFDM发射机、仅在接收端做轻量在线神经处理。",
+              "relevance_reason": "涉及OFDM接收端与DD域信道表示、导频训练的轻量神经处理，与物理层AI和时变信道建模相关，但聚焦均衡而非CSI获取/反馈/压缩。",
+              "relevance_score": 3,
+              "relevance_topics": [
+                "CP-OFDM",
+                "延迟-多普勒域信道表示",
+                "轻量神经接收机",
+                "高多普勒时变信道",
+                "导频训练"
+              ],
+              "result": "在3GPP TDL-C信道、最大多普勒达子载波间隔20%时，低多普勒下与基于估计CSI的一抽头MMSE相当；随多普勒增大相对增益上升并接近完美CSI的MMSE；优于时域1D-RC且复杂度更低。",
+              "tldr": "提出CP-OFDM跨域均衡方案：用二维储备池计算(2D-RC)做延迟-多普勒(DD)域特征提取，结合时频(TF)导频训练线性读出，实现帧内单组读出权重的低复杂度均衡，在高多普勒下优于一抽头MMSE与1D-RC。"
+            },
+            "abs": "https://arxiv.org/abs/2612.13606",
+            "authors": [
+              "Vineetha Yogesh",
+              "Robert Calderbank"
+            ],
+            "categories": [
+              "eess.SP"
+            ],
+            "comment": null,
+            "id": "2612.13606",
+            "pdf": "https://arxiv.org/pdf/2612.13606",
+            "summary": "Recently, reservoir computing (RC) has emerged as a framework for lightweight online neural receive processing in cyclic prefix orthogonal frequency division multiplexing (CP-OFDM), with a linear readout trained from over-the-air pilots. Doppler-induced time selectivity produces within-symbol channel variation and rapid evolution in the time-frequency (TF) domain, while the delay-Doppler (DD) representation remains approximately fixed over the frame. In this paper, we propose cross-domain equalization for CP-OFDM that combines DD feature extraction with TF pilot-based readout training, enabling frame-wise equalization with a single set of readout weights. It uses a two-dimensional RC (2D-RC) as a receiver-side processing scheme that retains the conventional CP-OFDM transmitter. We derive the DD-domain input-output relation for CP-OFDM with fractional delays and Dopplers and establish the connection between circular DD filtering and TF equalization. The proposed receiver combines novel two-sided circular DD windowing with a complex-valued 2D reservoir, with delay and Doppler spans guided by the channel delay spread and a fractional-Doppler energy bound, respectively. Simulations over the 3GPP TDL-C channel, with maximum Doppler up to 20 % of the subcarrier spacing, show that the proposed receiver performs on par with one-tap minimum mean square error (MMSE) equalization using estimated channel state information (CSI) at low Doppler. As the Doppler increases, its gain over one-tap MMSE grows, and its performance stays close to that of one-tap MMSE with perfect CSI. It also outperforms a time-domain one-dimensional RC (1D-RC) receiver as the Doppler increases, with lower complexity.",
+            "title": "Cross-domain equalization for CP-OFDM using two-dimensional reservoir computing"
+          },
+          "key": "6621991b1f0fd5199e3fe9300d93115992bd54fc61368d822557ec3bb736527f"
+        }
+      },
+      "candidates": [
+        "2612.11859",
+        "2612.12079",
+        "2612.12089",
+        "2612.12197",
+        "2612.12230",
+        "2612.12240",
+        "2612.12405",
+        "2612.12406",
+        "2612.12421",
+        "2612.12445",
+        "2612.12471",
+        "2612.12550",
+        "2612.12584",
+        "2612.12615",
+        "2612.12628",
+        "2612.12631",
+        "2612.12656",
+        "2612.12684",
+        "2612.12711",
+        "2612.12723",
+        "2612.12766",
+        "2612.12779",
+        "2612.12851",
+        "2612.12853",
+        "2612.12856",
+        "2612.12880",
+        "2612.12948",
+        "2612.13037",
+        "2612.13118",
+        "2612.13139",
+        "2612.13176",
+        "2612.13198",
+        "2612.13439",
+        "2612.13453",
+        "2612.13473",
+        "2612.13477",
+        "2612.13487",
+        "2612.13553",
+        "2612.13606"
+      ],
+      "errors": {},
+      "language": "Chinese",
+      "listing_complete": true,
+      "metadata": {
+        "2612.11859": {
+          "abs": "https://arxiv.org/abs/2612.11859",
+          "authors": [
+            "Guozheng Sun",
+            "Lei Wang",
+            "Yanhao Wang",
+            "Yimin Liu"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.11859",
+          "pdf": "https://arxiv.org/pdf/2612.11859",
+          "summary": "Radar automatic target recognition (RATR) based on high-resolution range profile (HRRP) has attracted increasing attention for its ability to capture fine-grained structural features. However, in multistatic radar systems, heterogeneous operating conditions such as varying radar positions and nonideal factors like clutter and interference can lead to multi-view HRRPs with inconsistent imaging quality. Existing recognition methods are generally unable to perceive such quality variations, thereby resulting in degraded recognition performance. To address this, we propose a quality-aware multi-view recognition network (QAMN) that explicitly models the reliability of each HRRP for robust multi-view target recognition. QAMN is trained in two stages: a UNet-based encoder is first pre-trained to learn robust HRRP feature representations. Subsequently, the encoder is fine-tuned to extract per-view features, while a quality-informed weighting network predicts reliability weights and applies them to weight the feature contributions. The weighted features are then concatenated and fed into a feature fusion module that performs efficient cross-view feature integration and classification. Experimental results demonstrate that the proposed QAMN significantly improves recognition performance in multistatic radar systems compared with existing methods.",
+          "title": "Quality-Aware HRRP Target Recognition Network for Multistatic Radar Systems"
+        },
+        "2612.12079": {
+          "abs": "https://arxiv.org/abs/2612.12079",
+          "authors": [
+            "Xinqi Bao",
+            "Lukas Uggla",
+            "Sophia Brismar Wendel",
+            "Max Gordon",
+            "Saikat Chatterjee"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.LG"
+          ],
+          "comment": null,
+          "id": "2612.12079",
+          "pdf": "https://arxiv.org/pdf/2612.12079",
+          "summary": "Anticipating neonatal outcomes during intrapartum monitoring could help clinical teams prepare for assessment and support. This study aimed to examine how well cardiotocography (CTG) predicts low Apgar score (smaller than 7) and how much maternal registry data add to that prediction in the real-world cohort. The cohort comprised 30,871 births at public hospitals in the Stockholm region, together with the registry data from Swedish Pregnancy Register. A temporal convolutional network was trained to learn the CTG representations. In 4,629 local test cases, it achieved an AUROC of 0.689 and average precision (AP) of 0.121, showing discrimination. When adding the registry data to the CTG feature representations, it further increased the performance with the AUROC to 0.763 and AP to 0.207. Besides, in the registry effect analysis, older maternal age, higher body mass index, and prior cesarean delivery were associated with higher odds of low Apgar, while greater parity and taller maternal stature were associated with lower odds. These findings provide real-world evidence for interpreting CTG and predicting neonatal outcomes.",
+          "title": "Cardiotocography and Registry Data for Predicting Neonatal Outcomes in a Real-World Cohort"
+        },
+        "2612.12089": {
+          "abs": "https://arxiv.org/abs/2612.12089",
+          "authors": [
+            "Xinqi Bao",
+            "Max Gordon",
+            "Sophia Brismar Wendel",
+            "Saikat Chatterjee"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12089",
+          "pdf": "https://arxiv.org/pdf/2612.12089",
+          "summary": "Publicly available intrapartum cardiotocography (CTG) data are limited, and labels for tasks such as birth outcome prediction and fetal heart rate deceleration localization are costly to obtain. This study introduces CTG-FM, a lightweight intrapartum CTG foundation model with convolutional layers, three bidirectional Transformer layers, and approximately 260,000 parameters, and evaluates how many labels self-supervised pretraining can save. CTG-FM was pretrained on unlabeled fetal heart rate and uterine contraction waveforms from 30,871 Stockholm deliveries by predicting teacher-derived features for masked segments. We compared the pretrained model with the same architecture trained from scratch in three settings: 13 birth outcome tasks at different label counts in Stockholm cohort (STHLM), birth outcome prediction in CTU-UHB by direct transfer and local fine-tuning, and deceleration localization after training in CTU-UHB and testing in the independent Lille cohort. Pretraining helped most when labels were scarce. For 1-min Apgar below 7, AUROC rose from 0.564 to 0.601 with 100 labels. With all labels, performance was similar (0.688 versus 0.689). In CTU-UHB, fine-tuning on 200 local recordings per fold achieved an AUROC of 0.628, exceeding 0.585 for training from scratch on all 441--442 (difference +0.043, 95% CI 0.006--0.079). With 130 CTU-UHB recordings for fine-tuning or 260 for training from scratch, event-level F1 in Lille was identical (0.428). Pretraining on a large unlabeled CTG cohort can replace a substantial share of the labeled data. The benefit varies by task and diminishes as more labels become available, helping teams with limited annotation resources conduct CTG research.",
+          "title": "CTG-FM: A Foundation Model for Intrapartum Cardiotocography Analysis"
+        },
+        "2612.12197": {
+          "abs": "https://arxiv.org/abs/2612.12197",
+          "authors": [
+            "Jinheng Zhang",
+            "Tara Javidi",
+            "Shirin Saeedi Bidokhti"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.12197",
+          "pdf": "https://arxiv.org/pdf/2612.12197",
+          "summary": "We study semantic text compression in the ultra-low-rate regime, where the decoder need not reproduce the source sentence exactly but should preserve its meaning under a semantic similarity measure. We propose Anchored Channel Simulation with Language Models (ACSLM), a two-stage compression scheme that extracts a compact anchor description for shared candidate reconstructions generation. The encoder first transmits selected anchor tokens and their positions, which condition a shared masked language model and concentrate the candidate-generation distribution around the semantic neighborhood of the source sentence. The encoder and decoder then generate a common finite pool of candidate reconstructions using shared randomness, and the encoder transmits an entropy-coded index identifying the candidate that best balances a tradeoff between rate and similarity. We evaluate the resulting rate--semantic-quality tradeoffs on WikiText and European Parliament corpora using embedding-based cosine similarity and bidirectional entailment as semantic quality metrics. Our results show that ACSLM substantially improves semantic quality especially at the ultra-low-rate regime compared with existing works.",
+          "title": "Ultra-Low-Rate Semantic Text Compression with Anchored Language Models"
+        },
+        "2612.12230": {
+          "abs": "https://arxiv.org/abs/2612.12230",
+          "authors": [
+            "Jalal Jalali",
+            "Mostafa Darabi",
+            "Rodrigo C. de Lamare",
+            "Marco Di Renzo"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12230",
+          "pdf": "https://arxiv.org/pdf/2612.12230",
+          "summary": "Programmable metasurfaces have changed the way in which wireless engineers view the radio channel. Within a few years, reconfigurable intelligent surfaces (RISs) turned the propagation environment from an uncontrollable impairment into a resource that can be optimized. The same metasurface hardware is now moving from the walls of the environment into the transceiver itself. The reconfigurable holographic surface (RHS) is the clearest example of this shift: a thin, low-cost antenna{, typically} with embedded feeds, elements that control how much of a guided reference wave leaks into free space, and beamforming achieved by recording an interference pattern in the same manner as an optical hologram. This paper is a survey and tutorial on the path from RIS to RHS. We first review the physical and historical roots of the field, from Gabor's holography and reflectarrays to coding metasurfaces. We then summarize what the RIS literature has established about signal and path-loss modeling, deployment and mounting, beamforming, channel estimation, prototypes and applications, and outline {how these results led to generalizations of the early concepts}. Next, we organize the many surface forms that emerged from RIS into a unified taxonomy: simultaneously transmitting and reflecting surfaces and intelligent omni-surfaces, active RIS, beyond-diagonal RIS, stacked intelligent metasurfaces, dynamic metasurface antennas, conformal and shape-adaptive surfaces, as well as fluid, movable and pinching antennas.",
+          "title": "From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces: A Comprehensive Survey for Future Wireless Networks"
+        },
+        "2612.12240": {
+          "abs": "https://arxiv.org/abs/2612.12240",
+          "authors": [
+            "Dong-ha Oh",
+            "Yu-jin Choi",
+            "Ji-sang Yoo",
+            "Jung-Hoon Noh"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "13 pages, 4 figures",
+          "id": "2612.12240",
+          "pdf": "https://arxiv.org/pdf/2612.12240",
+          "summary": "The level crossing rate (LCR) describes how often fades occur in wireless links. For composite free-space optical (FSO) channels with independent lognormal turbulence and Rician pointing displacement, exact LCR evaluation with both gains varying in time requires numerical integration. We analyze the root-sum-of-squares (RSS) approximation, a lower bound combining two quasi-static limiting LCRs. Each limiting LCR neglects one source of temporal variation while retaining both marginal gain distributions. From these rates, we derive a sharp weighted-sum upper bound that, together with the RSS lower bound, guarantees relative RSS underestimation uniformly below 3.21% across the stated model family. The geometric mean of the bounds gives a corrected estimate with a uniform two-sided relative-error bound below 1.65%. The limiting-rate ratio at the reception threshold also gives a sufficient condition for using the larger limiting LCR alone within a prescribed tolerance. At zero boresight, closed-form limiting LCRs enable quadrature-free evaluation of RSS, the weighted-sum upper bound, the corrected estimate, and the dominant-rate condition. Gaussian-process simulations assess the analytical LCRs. Separate comparisons with converged numerical integration across 1200 sampled conditions give maximum observed absolute relative errors of approximately 3.05% for RSS and 1.63% for the corrected estimate.",
+          "title": "Level Crossing Rate Approximations for Composite FSO Channels With Uniform Error Guarantees"
+        },
+        "2612.12405": {
+          "abs": "https://arxiv.org/abs/2612.12405",
+          "authors": [
+            "Soroush Zare",
+            "Ye Sun"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12405",
+          "pdf": "https://arxiv.org/pdf/2612.12405",
+          "summary": "Objective. Brain-computer interfaces based on code-modulated visual evoked potentials (c-VEPs) require calibration for new users and stimulus codes, limiting their flexibility. This study investigated which parts of a reconvolution decoder benefit from individual calibration and how flash timing affects temporal response transfer across codes. Approach. The decoder was evaluated in terms of a spatial filter, which forms a weighted sum of electroencephalography (EEG) channels, and a temporal response, which predicts the waveform evoked by a flash sequence. In three public datasets, each part was estimated from the target user or other users at matched training sizes. The effect of flash timing on decoding was tested in simulations and recorded EEG. Main results. Without target-user calibration, mean accuracy on 31.5 s Gold-code trials was 91.0% for new users and 92.4% for codes held out of training (chance 5%). On 2.2 s trials from new users, accuracy was 84.4% from m-sequence to burst codes and 72.2% in reverse (chance 25%). At the largest matched training sizes, individual spatial filters improved accuracy by 2.3 to 11.6 percentage points. Individual temporal responses improved accuracy by 2.3 to 11.3 percentage points within a code book but not detectably across the two code families. In the tested burst codes, every flash had the same duration, so onset and offset responses could not be estimated separately. This reproduced much of the transfer loss from burst to m-sequence codes in simulation, with partial support from recorded EEG. Significance. Training code timing can determine which response components a decoder learns for reuse with new codes. The planned code book and trial window can be assessed before EEG collection to determine whether onset and offset responses can be estimated separately.",
+          "title": "Flash timing shapes decoder transfer across stimulus codes in c-VEP brain-computer interfaces"
+        },
+        "2612.12406": {
+          "abs": "https://arxiv.org/abs/2612.12406",
+          "authors": [
+            "Adeel Mahmood",
+            "Aaron B. Wagner",
+            "Mark M. Wilde"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.12406",
+          "pdf": "https://arxiv.org/pdf/2612.12406",
+          "summary": "We establish matching second-order converse and achievability bounds with an $O(\\log n)$ remainder for classical communication over finite-input, finite-dimensional memoryless classical--quantum channels under simultaneous mean and variance constraints on the codeword cost. Over $n$ channel uses, the expected total cost is at most $n\\Gamma$ and its variance is at most $nV$, where $\\Gamma$ and $V$ are fixed. The receiver may perform an arbitrary collective measurement. Under suitable regularity conditions, the optimal first-order coding rate equals the constrained Holevo capacity for every fixed average error probability in $(0,1)$. The optimal second-order term is characterized by the same scalar Gaussian moment problem as in the classical mean--variance theorem, with quantum conditional information variance replacing classical conditional information variance. We establish that the scalar moment problem has a unique minimizing distribution supported on exactly two points whenever the variance allowance is positive and finite. The converse constructs codeword-indexed binary tests from an arbitrary stochastic code that preserve average decoding success and have average acceptance $1/M$ against any fixed reference state, where $M$ is the code size. For achievability, we partition the message set into two classes with prescribed proportions and target cost levels. Each class uses a separate constant-composition payload code, and a header of length $O(\\log n)$ identifies the class to the receiver.",
+          "title": "Communication over Classical-Quantum Channels under Mean and Variance Cost Constraints"
+        },
+        "2612.12421": {
+          "abs": "https://arxiv.org/abs/2612.12421",
+          "authors": [
+            "Zhiyu Yuan",
+            "Gennian Ge"
+          ],
+          "categories": [
+            "cs.IT",
+            "math.CO"
+          ],
+          "comment": null,
+          "id": "2612.12421",
+          "pdf": "https://arxiv.org/pdf/2612.12421",
+          "summary": "In an erasure-coded storage system, a failed node can be repaired using data read from surviving nodes. A key challenge in designing efficient distributed storage systems is minimizing the skip cost when repairing failed nodes, which measures the contiguity of the packets accessed at helper nodes during the repair process. We study the read patterns used by repair schemes with constant repair matrices in several existing MDS array codes. We consider the largest per-helper skip cost across all systematic-node repairs and give a lower bound on its minimum over all common packet orderings. For these read patterns, the bounds show that even the best common packet ordering leaves a substantial worst-case per-helper skip cost. For Construction A of Zhang et al., we also determine the minimum average total skip cost over all common orderings, summing over helpers for each repair and averaging over systematic-node failures. Moreover, inspired by the zigzag construction of Zhang et al., we develop a grouping framework and use it to construct a family of MDS array codes with optimal rebuilding and zero skip cost for systematic-node repair at asymptotic rate $3/4$, though our method requires a characteristic-two field of size exponential in the code length. For $M=4$, this asymptotic rate is proven to be optimal in our $(k+1)$-helper repair model with constant repair matrices.",
+          "title": "Skip Cost in MDS Array Codes: Lower Bounds and High-Rate Zero-Skip-Cost Repair"
+        },
+        "2612.12445": {
+          "abs": "https://arxiv.org/abs/2612.12445",
+          "authors": [
+            "Jianchen Zhu",
+            "Fengqing Wang",
+            "Jing Xu"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "Accepted for publication in IEEE Transactions on Vehicular Technology",
+          "id": "2612.12445",
+          "pdf": "https://arxiv.org/pdf/2612.12445",
+          "summary": "This paper studies user admission and power control (APC) for ultra-reliable low-latency communication (URLLC)-oriented cell-free massive multiple-input multiple-output (CF-mMIMO) systems under pilot reuse. Finite-blocklength reliability requirements are mapped to a target signal-to-interference-plus-noise ratio (SINR) to identify a large feasible set of user equipment (UEs) under access point (AP) power constraints. We propose a Perron-Frobenius-based APC (PF-APC) framework. Each AP-UE downlink power is decomposed into the total downlink power allocated to a UE and an AP power fraction in the UE's serving set. For fixed power fractions, this yields a reduced-dimensional linear power inequality, enabling a spectral radius-based feasibility test and computation of the minimum UE power vector. An exponentiated gradient update refines the power fractions, while matrix-free operations enable scalable feasibility testing and admission adjustment. Results show that PF-APC improves the admitted UE ratio under heavy pilot reuse and achieves lower runtime than the considered benchmarks in large-scale settings. Further simulations evaluate gaps between predicted admission and actual SINR satisfaction under nonideal conditions.",
+          "title": "User Admission and Power Control for URLLC in Cell-Free Massive MIMO"
+        },
+        "2612.12471": {
+          "abs": "https://arxiv.org/abs/2612.12471",
+          "authors": [
+            "Yining Xu",
+            "Cunhua Pan",
+            "Jun Tang",
+            "Hong Ren",
+            "Dongming Wang",
+            "Yongming Huang",
+            "Jiangzhou Wang"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "This work has been submitted to the IEEE for possible publication",
+          "id": "2612.12471",
+          "pdf": "https://arxiv.org/pdf/2612.12471",
+          "summary": "This paper investigates two cooperative integrated sensing and communication (ISAC) paradigms: multi-band coop- erative ISAC and co-frequency cooperative ISAC. In the multi- band paradigm, each access point (AP) is assigned a dedicated frequency band to eliminate co-channel interference. A tensor- decomposition-based method is first introduced to estimate sens- ing parameters locally at each AP, followed by information fusion for cooperative sensing. Although this setup is straightforward to implement, assigning orthogonal frequency bands to different APs causes the total sensing bandwidth to increase linearly with the number of cooperating APs, which limits its scalability in spectrum-constrained 6G networks. To address this limitation, we advocate a co-frequency configuration, where all APs share the same frequency band. In this paradigm, we propose a signal processing method for co-frequency cooperative ISAC. Specifi- cally, the received signal containing co-frequency interference is formulated as a tensor. Then, we exploit the special structure of the received signal tensors across different APs. Based on this structure, we design a tensor-based signal processing algorithm for single-AP parameter estimation which circumvents the impact of co-frequency interference, and then design a co-frequency data association and information fusion method to achieve coopera- tive sensing. Simulation results demonstrate that the proposed co-frequency paradigm achieves comparable sensing accuracy and robustness with lower spectrum usage and computational overhead than the multi-band paradigm.",
+          "title": "Paradigm Shift of Cooperative ISAC: From Multi-band to Co-frequency Configuration"
+        },
+        "2612.12550": {
+          "abs": "https://arxiv.org/abs/2612.12550",
+          "authors": [
+            "Yongqiang Zhang",
+            "Qurrat-Ul-Ain Nadeem"
+          ],
+          "categories": [
+            "cs.IT",
+            "eess.SY"
+          ],
+          "comment": "12 pages, 6 figures, submitted to an IEEE journal for publication",
+          "id": "2612.12550",
+          "pdf": "https://arxiv.org/pdf/2612.12550",
+          "summary": "In frequency-division duplexing (FDD) multi-user multiple-input multiple-output (MIMO) downlink systems, channel state information (CSI) acquisition relies on downlink CSI-reference signal (CSI-RS) transmission and finite-rate user equipment (UE) feedback. The 3rd Generation Partnership Project (3GPP) specifies Type I and Type II codebooks to enable structured finite-rate CSI feedback. In this paper, rather than explicitly reconstructing the channels at the BS, we investigate a task-oriented approach in which the limited UE feedback is optimized directly for the subsequent multi-user precoding decision. Specifically, we jointly design the CSI-RS, distributed feedback policies at the UEs, and a codebook-constrained multi-user precoding policy at the BS to maximize the downlink sum rate. Each UE maps its received CSI-RS observations to finite-rate feedback using a neural network followed by finite scalar quantization (FSQ), while the BS jointly maps the feedback from all UEs to transmit precoding directions drawn from the 3GPP Type I or Type II codebook. We refer to the resulting framework as end-to-end codebook-based precoding (eCoPrec), whose components are jointly trained under the sum-rate maximization objective. Numerical results demonstrate that eCoPrec outperforms learning-based baselines under the same CSI-RS overhead and feedback payload, despite constraining the final data precoding directions to the Type I/II codebooks.",
+          "title": "Task-Oriented Feedback and 3GPP Codebook-Based Precoding for FDD Multi-User MIMO"
+        },
+        "2612.12584": {
+          "abs": "https://arxiv.org/abs/2612.12584",
+          "authors": [
+            "Jiwoon Lee",
+            "Youngshin Kang",
+            "Junghwan Lee",
+            "Syed Bahauddin Alam",
+            "Cheolsoo Park"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.LG"
+          ],
+          "comment": "This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible",
+          "id": "2612.12584",
+          "pdf": "https://arxiv.org/pdf/2612.12584",
+          "summary": "When electrodes fail after a brain-computer interface (BCI) has been calibrated, the missing electroencephalography (EEG) channels are usually reconstructed so that the decoder can continue to operate, and the reconstruction method is typically chosen by signal error. Whether this choice preserves the decoder's predictions is unclear. We compared spherical-spline interpolation, three models trained for this study (two generative models and the self-attention model SAITS) and the pretrained ZUNA 1.1 model in nine BCI Competition IV Dataset 2a participants and 30 PhysioNet participants, at two channel-loss levels per dataset, with participant-specific Riemannian tangent-space classifiers held fixed. The ranking of methods depended on the criterion. SAITS achieved the lowest missing-channel mean absolute error (MAE) and spherical splines the lowest Frobenius covariance error, whereas all three study-trained models had lower log-Euclidean and affine-invariant Riemannian errors than splines in the BCI dataset. In participants excluded from model fitting and method selection, choosing the method by MAE rather than by prediction-change rate (the disagreement between predictions for reconstructed and fully observed signals) increased prediction changes by 7.9 and 7.0 percentage points with three and six missing BCI channels and by 7.4 points with eight missing PhysioNet channels, but decreased them by 6.9 points with 16. No criterion therefore transferred consistently to held-out participants. Reconstruction methods for covariance-based BCIs should be validated in held-out participants at the intended downstream endpoint, with prediction preservation reported separately from decoding accuracy.",
+          "title": "Beyond Reconstruction Error: Evaluating Missing-Channel EEG Recovery by Prediction Preservation in Brain-Computer Interfaces"
+        },
+        "2612.12615": {
+          "abs": "https://arxiv.org/abs/2612.12615",
+          "authors": [
+            "Ethan Y. Ge",
+            "Ian P. Roberts"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12615",
+          "pdf": "https://arxiv.org/pdf/2612.12615",
+          "summary": "Shared wireless testbeds broaden access to costly software-defined radios, phased arrays, and radars, yet existing platforms typically confine user code to remote virtual machines and remain difficult for individual labs to deploy or link across institutions. In this paper, we present the system architecture and evaluation of RemoteRF, an open-source platform that lets users reserve and control networked hardware from local Python scripts without installing device drivers. Schema-driven wrappers on servers and hosts route only device commands as remote procedure calls (RPCs), letting labs add new hardware without client updates while enforcing reservations, user-group permissions, and device lockouts centrally. To go beyond simple single-call RPCs, RemoteRF adds remote handle mirroring for stateful streaming drivers, server-side wrappers for latency-sensitive loops, and supervised lifecycles for long-running background processes such as full-stack 5G networks. Evaluations on UCLA's deployment of over 30 devices -- with over 8,000 reservations and 5,000 hours of use to date -- and an international link over RemoteRF Global demonstrate sub-15 ms on-campus control, a 34% transpacific latency reduction via direct links over relaying, and near-constant server latency across multiple concurrent radios.",
+          "title": "RemoteRF: System Architecture of a Globally Distributed Wireless Testbed"
+        },
+        "2612.12628": {
+          "abs": "https://arxiv.org/abs/2612.12628",
+          "authors": [
+            "Sivan Toledo",
+            "Yuval Birman"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.12628",
+          "pdf": "https://arxiv.org/pdf/2612.12628",
+          "summary": "We describe a method that allows wildlife tracking tags to emit a cyclic sequence of short coded pings, optimized for localization performance, which allows receivers to identify tags. All the tags emit the same set of $\\ell$ different codes, which we refer to as symbols. Each tag transmits a different unique sequence of $m$ symbols. The sequence is transmitted in pings equally-spaced in time, cyclically. Receivers can identify tags from essentially any short subsequence, which does not need to be contiguous. Receivers can easily detect identification errors using slightly longer subsequences. Receivers can also disambiguate transmissions from two tags that transmit almost simultaneously, without relying on the timing of pings, which might not be very precise. In addition, tags can transmit using several inter-ping intervals (appropriate for different species), and receivers can automatically determine the inter-ping times. Our method uses a Cartesian code, in which the low-order bit allows receivers to identify the phase of a subsequence (that is, when an instance of the cyclic sequence started) and to disambiguate some of the pings when two tags transmit almost concurrently. The other bits implement a fountain code that encodes the tag's identifier. We have implemented the method in the ATLAS wildlife tracking system and we have verified that it behaves according to our predictions. The testing includes both a simulator that emits simulated pings from several tags into a receiver and collects statistics about the receiver's identification performance, and using a real hardware tag that a physical receiver is able to identify.",
+          "title": "Self Identification of Time-of-Arrival Tracking Transmitters"
+        },
+        "2612.12631": {
+          "abs": "https://arxiv.org/abs/2612.12631",
+          "authors": [
+            "Yongqiang Zhang",
+            "Qurrat-Ul-Ain Nadeem"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "6 pages, 2 figures, submitted to an IEEE conference for publication",
+          "id": "2612.12631",
+          "pdf": "https://arxiv.org/pdf/2612.12631",
+          "summary": "Multiuser precoding in frequency-division duplexing (FDD) massive multiple-input multiple-output (MIMO) systems relies on channel information inferred from a short downlink training sequence and conveyed using a limited number of feedback bits. While end-to-end deep learning designs are the state of the art for this problem, their discrete feedback representations rely on learning mechanisms originally developed for other machine-learning tasks. In doing so, they do not explicitly exploit established results on finite-rate feedback and multiuser precoding. In this paper, we introduce a feedback and precoding scheme that builds on classical finite-rate feedback and precoding principles, while using deep learning selectively where mathematical model-based methods are limited. At each user, a deep neural network (DNN) extracts an initial channel direction from the received pilots, while mathematical model-based processing determines a refinement direction along with its relative amplitude and phase. Their quantization indices form the feedback report. From these indices, the base station (BS) constructs a channel proxy, computes a regularized zero-forcing (RZF) precoder in closed form, and uses a second DNN to learn a residual correction. The two DNNs are trained with separate loss functions, avoiding the need to propagate surrogate gradients through the discrete feedback bits. Simulation results show that the proposed scheme consistently outperforms the end-to-end deep learning-based designs across all considered feedback budgets and signal-to-noise ratios (SNRs), with the largest gains when the feedback budget is small and the SNR is high.",
+          "title": "Rethinking Deep Learning for FDD Massive MIMO: Interpretable Feedback and Precoding"
+        },
+        "2612.12656": {
+          "abs": "https://arxiv.org/abs/2612.12656",
+          "authors": [
+            "Fernando Marcos-Macías",
+            "María Pilar Daza-Llin",
+            "Mateo Cámara",
+            "José Luis Blanco"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "Paper presented at an oral session in the XIV Iberian Congress of Acoustics (Tecniacústica26), 8 pages, 3 figures",
+          "id": "2612.12656",
+          "pdf": "https://arxiv.org/pdf/2612.12656",
+          "summary": "Robust impulse-response (IR) identification often produces responses with noisy leading and trailing samples that are unnecessary for accurate rendering. When retained in a finite impulse response implementation, these coefficients increase storage, computational cost, and delay, and may complicate tasks such as inverse filtering. This paper presents Two-sided Zeno's Crop (2ZeC), an application-agnostic post-processing algorithm that truncates measured or generated IRs without access to the system under test. 2ZeC alternately advances two temporal boundaries and accepts a crop only when the normalized $p$-norm error between the original and cropped magnitude spectra remains below a prescribed tolerance. A coarse-to-fine, stride-halving search limits the computational cost and favors delay reduction. Experiments on synthetic FIR filters and measured room impulse responses show that the spectral tolerance is the dominant hyperparameter and that the $\\ell_\\infty$ norm is an efficient default. Compared with cumulative- and sliding-window-energy baselines, 2ZeC achieves a better balance between length reduction and synthesis error. In room-response equalization, it retains, on average, 24% of the original RIR length and reduces a representative inverse-filter delay from approximately 200 to 28 ms while largely preserving the equalizer response. MATLAB and Python implementations of the algorithm are provided for reproducibility purposes and to facilitate adoption: this https URL.",
+          "title": "2ZeC: spectrally-regularized truncation of impulse responses"
+        },
+        "2612.12684": {
+          "abs": "https://arxiv.org/abs/2612.12684",
+          "authors": [
+            "Fengchong Yao",
+            "Hailin Deng",
+            "Yanxin Peng",
+            "Jianbing Li"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.AI",
+            "cs.DC"
+          ],
+          "comment": null,
+          "id": "2612.12684",
+          "pdf": "https://arxiv.org/pdf/2612.12684",
+          "summary": "Distributed Internet of Things (IoT) infrastructures---spanning Cell-Free access-point (AP) networks and coherent antenna gateways---form non-Euclidean bipartite wireless graphs. However, Graph Representation Learning (GRL) for joint physical-layer authentication, spoofing defense, and spatial sensing faces three obstacles: static position shortcuts, homophilic corruption under Medium Access Control (MAC) spoofing and asynchronous AP oscillators, and overparameterization with open-set collapse in black-box neural sheaves. We propose \\textbf{PhySheaf}, a white-box cellular sheaf framework modeling multipath coupling, oscillator offsets, and MAC spoofing via orthogonal subspace splitting, vertex-anchored gauge trivialization, and coboundary jumps. A closed-form QR--Wiener stem (zero learned weights) partitions each preamble into orthogonal hardware and spatial stalks, on which cohomological unfolding strips drift-invariant 1-cochain oscillator offsets, applies per-AP Givens alignment, and severs forged links via tri-coboundary gating. Bidirectional readout shields unseen-device forward-Friis maximum a posteriori (MAP) trilateration, cancels unknown EIRP bias via unlabeled hardware affinity, and executes nullspace-identifiable unbalanced Dustbin--Sinkhorn transport without convolutions or BatchNorm, requiring only 25.0K--42.1K parameters (7.7x--12.2x fewer than O(d)-NSD). Across five benchmarks against 10 published GRL baselines and two controls over five seeds, PhySheaf boosts mean identification Macro-F1 by +5.9\\% (+6.3\\% with repulsion) and open-set AUROC by +19.6\\% over O(d)-NSD, cuts AP-outage localization RMSE by 2.19--2.34~m below all published GRL baselines, and raises regime F1 by +12.8\\% (+15.2\\% with repulsion) over HGT. Standalone code will be released upon acceptance.",
+          "title": "Orthogonal Dual-Stalk White-Box Cellular Sheaf Networks for Joint IoT Emitter Authentication, Spoofing Defense, and Spatial Sensing"
+        },
+        "2612.12711": {
+          "abs": "https://arxiv.org/abs/2612.12711",
+          "authors": [
+            "Seungwon Min"
+          ],
+          "categories": [
+            "cs.IT",
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12711",
+          "pdf": "https://arxiv.org/pdf/2612.12711",
+          "summary": "Isolating genuine channel-to-layout matching from mere scheduling-frequency shifts, this paper establishes the exact information-theoretic and physical-layer laws governing when ultra-low-rate semantic channel state information (CSI) improves deadline-constrained multiuser MIMO and how to carry it over coded uplinks. First, we prove that distributed scheduling gain scales universally as $\\Theta(r^{d^\\star/2})$ with minimal active ANOVA order $d^\\star$---mandating single-terminal concentration ($d^\\star=1$) before common CQI and equal-split multi-terminal reporting ($d^\\star\\ge 2$) afterward---while decoding latency and 3GPP transport-block modularity partition physical carriers into early orthogonal control, unpunctured Walsh overlay, and joint coding. Second, across 24 3GPP TR 38.901 sites and coded fading uplinks, we isolate pure state matching ($43.61$ of $128.04$ bits/frame), verify $\\le 10\\%$ BLER adaptive power gating (up to $+28.31$ bits/frame) and $+5.3$--$11.4$ pp modular Walsh gains, and show that once 4-bit CQI collapses phase-blind probes $6.2\\times$, zero-turnaround 2-bit coherent feedback adds $+24.73\\%$ and outperforms sequential cascades at every realistic turnaround ($\\tau\\ge 0.5$ ms).",
+          "title": "On the Scheduling Value of Semantic CSI"
+        },
+        "2612.12723": {
+          "abs": "https://arxiv.org/abs/2612.12723",
+          "authors": [
+            "Ethan Y. Ge",
+            "Ian P. Roberts"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12723",
+          "pdf": "https://arxiv.org/pdf/2612.12723",
+          "summary": "Beamforming is a promising enabler of in-band full-duplex massive multiple-input multiple-output (MIMO) communication systems, yet designing effective beams in practice is often hindered by the high overhead of explicitly estimating high-dimensional self-interference channels. Rather than explicitly estimate the full self-interference channel, we instead propose a closed-loop local beam refinement framework guided by a small sequence of scalar self-interference probing measurements. Starting from conventional beam alignment, our framework combines a transformer neural process surrogate with upper-quantile probing and correlation-calibrated stopping to guide local probing and halt early while restricting refined service to directly measured beam pairs. Decoupling self-interference prediction from the service interval allows a single trained model to adapt the number of probing measurements it takes based on both its observations and the interval length. Simulations incorporating 28 GHz phased-array self-interference measurements demonstrate that our approach collects roughly 11 probing measurements across 625 candidate pairs on average over a 100-slot service interval to achieve 86.7% median normalized effective sum spectral efficiency (1.59x half-duplex), outperforming STEER+, Gaussian-process Bayesian optimization, and fixed-budget policies.",
+          "title": "Learned Beam Refinement for Full-Duplex Wireless Communication Systems"
+        },
+        "2612.12766": {
+          "abs": "https://arxiv.org/abs/2612.12766",
+          "authors": [
+            "Wei Ren",
+            "Yimeng Zhao",
+            "Shuqin Dong",
+            "Jiahao Zheng",
+            "Changzhan Gu",
+            "Quanhua Liu",
+            "Jianqi Wang",
+            "Dapeng Wu",
+            "Fugui Qi"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "18 pages, 6 figures, 3 tables",
+          "id": "2612.12766",
+          "pdf": "https://arxiv.org/pdf/2612.12766",
+          "summary": "Radar offers a contactless way to monitor disease-related changes in cardiac and respiratory function through body-surface motion. In this review, Holographic Bio-Radar denotes radar sensing that resolves motion at distinct anatomical sites and preserves local waveform shape and timing within each cardiac or respiratory cycle. The field lacks a unified theoretical framework for comparing sensing methods and interpreting the motion they measure. We link the electromagnetic inverse problem of recovering site-specific motion from radar echoes to the physiological inverse problem of inferring the events that generated that motion. We draw on cardiopulmonary mechanics to explain why distributed thoracic motions vary by site and on electromagnetic scattering theory to describe how these motions modulate radar measurements. Using this framework, we compare signal processing methods and hardware systems in terms of spatial discrimination and temporal waveform fidelity. We also assess how synchronized reference measurements in available datasets support physiological interpretation. Across applications, research priorities include clarifying physiological origins of waveform features, recovering site-specific waveforms reliably, collecting data across diverse settings, and standardizing clinical validation. This synthesis provides a common basis for comparing studies and guides radar system design for disease screening and long-term monitoring.",
+          "title": "Holographic Bio-Radar for Spatiotemporal Fine-Grained Physiological Sensing: A Survey"
+        },
+        "2612.12779": {
+          "abs": "https://arxiv.org/abs/2612.12779",
+          "authors": [
+            "Jiaqi Xiong",
+            "Jiangbo Si",
+            "Jiale Bai",
+            "Zan Li",
+            "Naofal Al-Dhahir"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12779",
+          "pdf": "https://arxiv.org/pdf/2612.12779",
+          "summary": "In wideband multipath channels, frequency-dependent interference and jamming-path direction-of-arrival (DOA) errors complicate antenna position optimization for movable-antenna (MA) receivers. A geometry optimized at one frequency may provide insufficient interference suppression elsewhere in the band. We propose a robust MA-aided receiver design that jointly optimizes a common antenna geometry and frequency-specific receive combiners. The objective is to maximize the minimum output signal-to-interference-plus-noise ratio (SINR) over sampled frequencies and joint DOA error scenarios. For a fixed geometry, the robust combining problems are separable across frequencies. To reduce the computational cost of position optimization, we develop a certified active-frequency optimization (CAFO) algorithm. CAFO uses per-frequency primal--dual bounds to screen frequencies and full-band bounds to certify sufficient decrease at trial geometries. Simulations show that full-band position optimization improves the mean worst-case output SINR compared with center-frequency position optimization. CAFO substantially reduces design time relative to all-frequency sequential quadratic programming while achieving comparable worst-case output SINR.",
+          "title": "Robust Wideband Anti-Jamming With Movable Antennas"
+        },
+        "2612.12851": {
+          "abs": "https://arxiv.org/abs/2612.12851",
+          "authors": [
+            "Andrea Di Giusto",
+            "Alberto Ravagnani",
+            "Emina Soljanin"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.12851",
+          "pdf": "https://arxiv.org/pdf/2612.12851",
+          "summary": "We introduce a framework for studying the Service Rate Region of different generator matrices of the same linear code. We relate the structure of recovery sets of an arbitrary matrix to coset properties of the dual code. Under this approach, choosing a generator matrix with good recovery properties becomes a covering problem for the dual code. We apply this insight to optimize the maximum achievable rate for each data object. We develop bounds and other mathematical tools to study arbitrary generator matrices, showing that certain carefully chosen non-systematic matrices perform better than any systematic matrix generating the same code. This arguably counterintuitive result follows directly from the code-theoretic study of this problem. We then examine different families of codes, constructing examples where this performance improvement is achieved, such as oval codes and codes supporting $q$-ary designs. Finally, we establish a new link between the Service Rate Region and list decoding, using worst-case list-decoding configurations to improve the recovery of a single data object in MDS-coded systems.",
+          "title": "Improving Maximum Service Rates in Coded Distributed Storage Through Non-Systematic Recovery"
+        },
+        "2612.12853": {
+          "abs": "https://arxiv.org/abs/2612.12853",
+          "authors": [
+            "Zhen Zhang",
+            "Jianhua Zhang",
+            "Silu Xing",
+            "Yuxiang Zhang",
+            "Li Yu",
+            "Yichen Cai",
+            "Nan Cheng",
+            "Guangjin Pan",
+            "Yaru Fu"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12853",
+          "pdf": "https://arxiv.org/pdf/2612.12853",
+          "summary": "Open and intelligent 6G radio access networks (RANs) require channel intelligence that is independent of vendor-specific implementations and reusable across heterogeneous network functions. However, existing channel predictions lack a unified learning foundation for capturing the mapping from physical environments to wireless channels, making them difficult to transfer and reuse in open and disaggregated RAN architectures. In this paper, we propose ChannelFM-GT, a digital twin (DT)-enabled channel foundation model with generative Transformers that establishes an end-to-end environment-to-channel learning capability. Coordinate radiation maps and material-aware point clouds are constructed to encode transmitter (Tx)/receiver (Rx) locations, scene geometry, and electromagnetic material properties. Based on this unified DT representation, a generative Transformer predicts structured multipath characteristics at the Tx and Rx sides using power, delay, and mask matrices, accommodating the variable number and unordered nature of multipath components. A statistically calibrated Hungarian matching scheme aligns the two predicted path sets and reconstructs the wideband channel. For Open RAN integration, ChannelFM-GT separates model management and training/update orchestration from near-real-time inference, in which a proposed service exposes reusable, environment-aware, structured channel knowledge to downstream applications. Simulation results show that ChannelFM-GT achieves accurate multipath prediction, reliable channel reconstruction, and robust generalization to previously unseen scenes.",
+          "title": "ChannelFM-GT: A Generative Transformer-Based Channel Foundation Model for Full-Dimensional Channel Prediction from Digital Twin Environments"
+        },
+        "2612.12856": {
+          "abs": "https://arxiv.org/abs/2612.12856",
+          "authors": [
+            "Sourav Mukherjee",
+            "Bho Matthiesen",
+            "Dirk Wübben",
+            "Armin Dekorsy",
+            "Petar Popovski"
+          ],
+          "categories": [
+            "cs.IT",
+            "eess.SP"
+          ],
+          "comment": "5 pages, 6 figures, submitted to IEEE for possible publication. Copyright can be transferred without any notice",
+          "id": "2612.12856",
+          "pdf": "https://arxiv.org/pdf/2612.12856",
+          "summary": "Integrated terrestrial and non-terrestrial networks (TN-NTN) conventionally handover the uplink (UL) and downlink (DL) jointly, while existing decoupled access schemes often prescribe a fixed order, such as UL via TN and DL via NTN. However, there remains a gap in characterizing the transition region when a user moves from TN connectivity to NTN or vice versa. In this context, fixing a transition order, such as TN-UL and TN-DL, followed by TN-UL and NTN-DL, and finally NTN-UL and NTN-DL, is a convenient choice. We show that this fixed assignment can be suboptimal considering network conditions, and that the transition order depends on the channel, offered rate, bandwidth, and NTN usage cost in the UL and DL directions. Towards this, we propose a \\emph{partial handover} framework in which the UL and DL transition independently between the TN and NTN. Further, we formulate the association as a utility-maximization problem that balances achievable rate and NTN usage cost, and derive its closed-form solution. Based on this result, we characterize the \\emph{split region}, where the UL and DL are served by different networks, determine its extent, and derive the corresponding handover boundaries. This leads to a simple criterion that determines which direction transitions first. The analysis shows that this transition order is governed by a defined scalar quantity relative NTN handover pressure of the two directions. This provides a simple criterion to decide which direction should move first and, for a given set of parameters, whether the links should be decoupled at all.",
+          "title": "Decoupled Access for Integrated Terrestrial--Non-Terrestrial Networks"
+        },
+        "2612.12880": {
+          "abs": "https://arxiv.org/abs/2612.12880",
+          "authors": [
+            "Fardad Vakilipoor",
+            "Nora Hirschmann",
+            "Bastian Heinlein",
+            "Julian Schladt",
+            "Annette Reineke",
+            "Robert Schober",
+            "Kathrin Castiglione",
+            "Maximilian Schäfer"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.12880",
+          "pdf": "https://arxiv.org/pdf/2612.12880",
+          "summary": "In agriculture, molecular communication (MC) offers a framework for smart pest control. While conventional approaches rely on synthetic plant protection products that pose environmental risks, harnessing plant signaling processes enables nature-inspired, sustainable alternatives. We consider a system where herbivore-induced plant volatiles (HIPVs), specifically methyl salicylate (MeSA), are encapsulated into microspheres deployed on plant leaves. The release of MeSA from these microspheres, acting as transmitters (TXs), deters pests and attracts their antagonists, offering an eco-friendly alternative to synthetic products. Based on experiments, we derive an analytical model for the MeSA release kinetics and its spatiotemporal concentration. To describe MeSA propagation in farming environments, we formulate a three-dimensional advection-diffusion equation incorporating a time-varying wind field and eddy diffusion coefficients derived from meteorological data, obtained via an API for specific dates and locations in Germany. We introduce the coverage effectiveness index (CEI), the time-averaged fraction of volume where MeSA concentration exceeds a given threshold, and analyze it across deployment scenarios. Results show that placing microspheres at the corners of the deployment region and releasing during periods of weaker convective mixing, typical at night, yields the highest coverage, whereas midday release and strongly windy days are unfavorable. We developed a web-based application letting practitioners and researchers explore the CEI for different combinations of location, date, ground boundary, TX arrangement, and release time. This analysis guides the practical design and deployment of microspheres to enhance coverage and improve antagonist attraction for crop protection.",
+          "title": "Molecular Communication for Agriculture: Channel Modeling and Deployment Strategies for Nature-Inspired Pest Control"
+        },
+        "2612.12948": {
+          "abs": "https://arxiv.org/abs/2612.12948",
+          "authors": [
+            "Minhan Gao",
+            "Kenneth W. Shum"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.12948",
+          "pdf": "https://arxiv.org/pdf/2612.12948",
+          "summary": "In this paper, we study access-optimal functional-repair regenerating codes for a single node failure, where each helper node directly transmits selected stored symbols without local computation. For arbitrary integer parameters $1\\leq k\\leq d\\leq n-1$ and $d-k+1\\leq\\alpha\\leq d$, we construct codes with $\\beta=1$ that attain the classical cut-set bound, covering all corner points of the storage-bandwidth tradeoff curve as $\\alpha$ varies. The helper nodes are selected according to a causal rule, and we establish the optimality of the construction under this rule. The codes preserve the data-recovery property under an arbitrarily long sequence of repairs over a fixed finite field, with bounded memory. We further give an explicit sufficient field-size bound by identifying the rank requirements needed to maintain recovery through subsequent repairs. The code construction and its recovery guarantees have been formalized in Lean~4.",
+          "title": "Access-optimal Functional-repair Regenerating Codes"
+        },
+        "2612.13037": {
+          "abs": "https://arxiv.org/abs/2612.13037",
+          "authors": [
+            "Shigeichi Hirasawa",
+            "Gendo Kumoi",
+            "Hideki Yagi",
+            "Manabu Kobayashi",
+            "Toshiyasu Matsushima"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "10 pages, 3 figures, 1 table, submitted for publication to IEEE Trans. Inf. Theory",
+          "id": "2612.13037",
+          "pdf": "https://arxiv.org/pdf/2612.13037",
+          "summary": "Consider a method to solve the $M$-value ($M \\ge 3$) classification problem by introducing the concept of error-correcting codes, known as the ECOC (Error-Correcting Output Codes) method using $N$ binary $n$ vs. the Rest-type classifiers. Codes obtained utilizing an $M \\times N$ codeword table are called $n$vR codes. We give a recursive construction of their codeword tables and show that the resulting codes are nonlinear, equidistant, and constant-weight except when $n = M/2$ ($M$: even). We further show that concatenating the codeword tables of $n$vR codes for distinct $n$ preserves these properties as well as the validity for ECOC, and that a family of the resulting codes maximizes the minimum distance among all valid codeword tables of the same size. We evaluated the properties of these codes, in particular their minimum distance and asymptotic distance properties, and found that the $n$vR codes have many interesting properties. We conclude that they have excellent performance.",
+          "title": "New Results on Codes Derived from $n$ vs. the Rest-Type Binary Classifiers Used for ECOC Methods"
+        },
+        "2612.13118": {
+          "abs": "https://arxiv.org/abs/2612.13118",
+          "authors": [
+            "Jun Chen",
+            "Shun Watanabe",
+            "Lei Yu"
+          ],
+          "categories": [
+            "cs.IT",
+            "math.PR"
+          ],
+          "comment": "37 pages",
+          "id": "2612.13118",
+          "pdf": "https://arxiv.org/pdf/2612.13118",
+          "summary": "For balanced Boolean functions on the discrete hypercube, we study the conjecture that dictators maximize symmetric noise stability of order $1/2$. We prove the conjecture for every correlation $0\\le\\rho\\le1$. For $\\rho\\le1971/2000$ we use a one-sided kernel induction and a semigroup estimate. For $1971/2000\\le\\rho<1$ we track the costs of two reflected kernels and bound their geometric mean by a single polynomial in the mean of the Boolean function. A finite recursion initializes the bound, and four polynomial inequalities close the induction in all higher dimensions. Upward transfer gives the symmetric stability inequality for every $1/2\\le\\alpha<1$.",
+          "title": "Symmetric Noise Stability on the Hypercube: Order $1/2$"
+        },
+        "2612.13139": {
+          "abs": "https://arxiv.org/abs/2612.13139",
+          "authors": [
+            "Qin Zhou",
+            "Fang-Wei Fu"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.13139",
+          "pdf": "https://arxiv.org/pdf/2612.13139",
+          "summary": "In this paper, we investigate the robust network function computation problem in directed acyclic networks, where a sink node is required to compute a target function with zero error while communication links may suffer from errors. Given that up to {\\tau} communication links may be corrupted, the robust computing capacity is defined as the maximum average number of times the target function can be computed with zero error per network use. For arbitrary target functions, we establish a necessary condition for the robust computing capacity to be strictly positive, yielding improved cut-set upper bounds. Focusing on vector-linear target functions, we exploit the algebraic structure of the coefficient matrix T to derive two upper bounds on the robust computing capacity, and prove that they are tight when T is invertible and 2{\\tau} is less than the minimum cut capacity of the network. For linear or identity functions, we fully characterize the robust computing capacity for networks where a global cut serves as the minimum cut. Furthermore, we investigate function-computing linear error-correcting codes for arbitrary target functions over Fq. We define a minimum distance to measure the error-tolerant capability and propose both a Singleton-like bound and a Hamming-like bound. For vector-linear functions, our Singleton-like bound strictly improves upon the existing bound, and we demonstrate its tightness in certain scenarios.",
+          "title": "Coding Bounds for Robust Network Function Computation"
+        },
+        "2612.13176": {
+          "abs": "https://arxiv.org/abs/2612.13176",
+          "authors": [
+            "Maolin Li",
+            "Feng Shu",
+            "Wei Gao",
+            "Minghao Chen",
+            "Liang yang",
+            "Nikola Zlatanov"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.13176",
+          "pdf": "https://arxiv.org/pdf/2612.13176",
+          "summary": "This letter develops a rotation-based time-modulated array (R-TMA) for secure multi-user orthogonal frequency-division multiplexing (OFDM). Periodic antenna rotation produces directional gain pulses whose centers depend on the receiver azimuth. The Fourier coefficients of these pulses yield a frequency-domain channel model that captures subcarrier coupling and the out-of-band observations available to an eavesdropper. To improve the secrecy rate (SR), the pulse centres, information precoders, artificial-noise precoder, and power allocation are jointly optimized under per-user minimum mutual-information constraints. An alternating projection algorithm is proposed to solve the formulated optimization problem. Simulation results validate the effectiveness of the proposed scheme. While achieving comparable SR performance, R-TMA has lower implementation complexity than 1-bit-TMA. Under the same implementation complexity, R-TMA can achieve a 37.87\\% improvement in SR performance.",
+          "title": "Secure OFDM Transmission via Rotation-Based Time Modulation"
+        },
+        "2612.13198": {
+          "abs": "https://arxiv.org/abs/2612.13198",
+          "authors": [
+            "Henrik Åkesson",
+            "Diana P. M. Osorio",
+            "Erik G. Larsson"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.13198",
+          "pdf": "https://arxiv.org/pdf/2612.13198",
+          "summary": "Network-controlled repeaters have recently been envisioned as low-cost network components capable of mitigating coverage holes and enhancing channel rank. Despite their potential to extend sensing coverage when direct illumination of the target is blocked, their role in sensing remains largely unexplored. In this paper, we investigate a repeater-assisted bistatic sensing system in which a swarm of jointly controlled, mutually interacting repeaters provides an indirect propagation path between a transmitting access point (AP) and a blocked target. We formulate the received sensing SNR at a receiving AP while accounting for amplified noise and clutter, repeater and AP power constraints, and stability concerns in the repeater swarm. A joint optimization of the transmit precoder and the complex repeater gains is proposed to maximize sensing SNR. Different topologies for the repeater swarm are investigated and target detection capabilities are shown for both a uniform linear array deployment and a circular deployment. Results demonstrate improved target detection compared to fixed-gain repeater operation for both topologies, but the circular deployment performs better overall.",
+          "title": "Repeater-Assisted Sensing via Optimized Distributed Illumination"
+        },
+        "2612.13439": {
+          "abs": "https://arxiv.org/abs/2612.13439",
+          "authors": [
+            "Linhan Xiong",
+            "Hongwei Liu"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.13439",
+          "pdf": "https://arxiv.org/pdf/2612.13439",
+          "summary": "In this paper, we determine the complete hull spectrum and exact number of linear codes with prescribed RT type and hull dimension in the Rosenbloom--Tsfasman metric over an arbitrary finite field, with hulls defined using the reverse inner product. The codes of each RT type form a single equivalence class with respect to this metric. These results solve the hull-variation problem within each class and give the multiplicity of each attainable hull dimension, with the weight distribution fixed by the RT type. By combining reflection reduction with a parametrization in which each admissible reverse Gram matrix arises from the same number of codes, we reduce code enumeration to counting matrices of prescribed rank. As an application, we prove that every hull dimension attainable by a linear code of length $n$ and dimension $k$ is realized by a maximum distance separable code in this metric. Consequently, the optimal minimum distance with prescribed hull dimension is $n-k+1$. We also enumerate these codes by hull dimension and study the resulting asymptotic distribution.",
+          "title": "Counting Linear Codes with Prescribed Rosenbloom--Tsfasman Type and Hull Dimension"
+        },
+        "2612.13453": {
+          "abs": "https://arxiv.org/abs/2612.13453",
+          "authors": [
+            "Hyeon Seok Rou",
+            "Junil Choi"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "Submitted to the IEEE WCL",
+          "id": "2612.13453",
+          "pdf": "https://arxiv.org/pdf/2612.13453",
+          "summary": "In this letter, we propose quadrature integrated communication and computing (Q-ICC), a novel uplink scheme in which each edge device (ED) multiplexes its communications and computing data separately onto the in-phase and quadrature components of a single complex transmit symbol, such that the access point (AP) is able to jointly detect the individual data streams and compute the global over-the-air computing (OTAC) target function within a single channel use. It is shown that the proposed Q-ICC attains the data performance of a data-only quadrature amplitude modulation (QAM) uplink and the computing performance of quadrature over-the-air computing (Q-OTAC), unlike the power-domain (PD)-ICC scheme, whose superposition of the two symbols onto the same signal dimension leads to error floors. Simulation results validate that the proposed scheme outperforms the existing ICC baselines in computing accuracy at equal energy, data rate and computation rate, even under a low-complexity receiver structure based on widely linear (WL) processing and soft data cancellation.",
+          "title": "Integrated Communication and Computing via In-Phase and Quadrature Multiplexing"
+        },
+        "2612.13473": {
+          "abs": "https://arxiv.org/abs/2612.13473",
+          "authors": [
+            "Kenan Turbic",
+            "Berkan Kilic",
+            "Slawomir Stanczak"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "Paper was presented at ASILOMAR 2026",
+          "id": "2612.13473",
+          "pdf": "https://arxiv.org/pdf/2612.13473",
+          "summary": "Beampattern design for optimal spatial power distribution and efficient receiver-side processing is one of the key aspects of array processing in multi-antenna communication, radar, and emerging integrated sensing and communication (ISAC) systems. This paper considers ISAC beamforming design based on a matrix nearness approach, optimizing the transmit covariance matrix to approximate a desired sensing beampattern while satisfying communication constraints. We investigate the resulting beamforming characteristics and sensing-communication tradeoffs under different user propagation conditions, including line-of-sight (LoS) and non-LoS scenarios with distributed and concentrated scattering. The results reveal the underlying power tradeoff between sensing and communication, as well as between different propagation paths.",
+          "title": "ISAC Beampattern Design and Performance Tradeoffs Under Different Propagation Conditions"
+        },
+        "2612.13477": {
+          "abs": "https://arxiv.org/abs/2612.13477",
+          "authors": [
+            "Bozhi Wang",
+            "Min Lin"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "10 pages, 14 figures, 3 tables",
+          "id": "2612.13477",
+          "pdf": "https://arxiv.org/pdf/2612.13477",
+          "summary": "The per-edge write-back rule in column-layered TMM decoding searches the same candidate set once for each edge of a node. To avoid this repetition, the proposed decoder reuses the node's decision comparisons to select the two next-best symbols by posterior cost once per visit. Each edge still computes its own write-back costs, and subtracting its row contribution may change the ranking. An order-gap condition identifies exactly when all edges would nevertheless select the shared pair. For each selected alternative and each remaining nondecision candidate, the posterior cost gap must exceed the largest reduction in that gap due to any row; equality suffices if candidate order favors the selected alternative. To assess the effect of local disagreements on frame decoding, simulations compared the two rules on three GF(32) codes. The two FER curves nearly coincided for each code. In hardware, the shift network folds the half-block offset into the shift amount and prunes unused paths. Together these changes reduce die area by 4.3% relative to full-column alignment in the same decoder. For the (837, 726) code at a common 8-iteration limit, the 28 nm decoder has a calculated information throughput of 5.27 Gb/s. Its area efficiency is 2.8 times the highest among the published implementations in this comparison.",
+          "title": "Node-Level Selection of Write-Back Candidates for Column-Layered Non-Binary LDPC Decoding"
+        },
+        "2612.13487": {
+          "abs": "https://arxiv.org/abs/2612.13487",
+          "authors": [
+            "Luyao Fan",
+            "Jiayang Zou",
+            "Jiayang Gao",
+            "Jia Wang"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "32 pages",
+          "id": "2612.13487",
+          "pdf": "https://arxiv.org/pdf/2612.13487",
+          "summary": "Let $C_\\alpha(A)$ be the maximum of Sibson's $\\alpha$-mutual information over a unit-variance scalar Gaussian channel with peak amplitude $A$, and let $N_\\alpha(A)$ be the number of positive-mass atoms of its maximizing input. For every finite $\\alpha>0$, the optimizer is unique, symmetric, finitely discrete, and occupies both endpoints. Its support count increases by one across each of a sequence of nonintersecting real-analytic threshold curves in the $(A,\\alpha)$-plane, alternating between central births and splits, while $C_\\alpha$ is $C^1$ in $A$ with upward second-derivative jumps. These curves continue nonsingularly in $\\alpha$ from $\\alpha=1/2$, where $C_{1/2}(A)=\\log(\\mathbf{1}^\\top R^{-1}\\mathbf{1})$ with $R_{ij}=e^{-(x_i-x_j)^2/8}$ on the optimal support $\\{x_i\\}$. For every fixed $\\alpha>0$, we prove the high-amplitude counting law \\[ N_\\alpha(A)\\sim\\frac{3}{2}\\left(\\frac{3}{16\\pi^2}\\right)^{1/3}(\\sqrt{\\alpha}\\,A)^{4/3}\\quad(A\\to\\infty), \\] together with the universal macroscopic counting density and local spacing and mass profiles in rescaled coordinates, via a rank-shift determinant comparison for ordered reflecting bridges and a localized Fourier contact argument. Finally, a unique discrete half-line equilibrium yields a boundary excess $\\alpha_*(\\alpha)$ governing the full algebraic capacity expansion: \\[ C_\\alpha(A)=\\log\\left(\\frac{2(\\sqrt{\\alpha}\\,A+\\alpha_*(\\alpha))}{\\sqrt{2\\pi}\\,\\alpha^{\\alpha/[2(\\alpha-1)]}}\\right)+O_\\alpha(e^{-c_\\alpha A^{2/3}}), \\] extended continuously at $\\alpha=1$, with $\\partial_A C_\\alpha(A)=\\sqrt{\\alpha}/(\\sqrt{\\alpha}\\,A+\\alpha_*(\\alpha))+O_\\alpha(e^{-c_\\alpha' A^{2/3}})$.",
+          "title": "Universality of Support Transitions and Counting Laws for Sibson Mutual Information over the Peak-Constrained Scalar Gaussian Channel"
+        },
+        "2612.13553": {
+          "abs": "https://arxiv.org/abs/2612.13553",
+          "authors": [
+            "Jérôme Leclère",
+            "Rajnesh Joshi",
+            "Thyagaraja Marathe",
+            "Tyler G. R. Reid"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.13553",
+          "pdf": "https://arxiv.org/pdf/2612.13553",
+          "summary": "Long coherent integration is an efficient way to increase global navigation satellite system (GNSS) acquisition sensitivity, but secondary-code or data sign transitions complicate coherent integration beyond one primary-code period. Multi-hypothesis (MH) integration handles the uncertainty caused by secondary-code or data sign transitions by testing sign combinations over N_C consecutive primary-code periods. Its nominal search space contains 2^(N_C-1) hypotheses and is therefore usually considered practical only for short coherent spans. This paper revisits that interpretation for deterministic secondary codes. Only sign patterns that occur as secondary-code subsequences are physically realizable, and the realizable set becomes sparse and ultimately saturates at the number of secondary-code phases. The proposed method recursively evaluates these hypotheses, ordering them to reduce the sign changes between successive coherent correlation results. After an initial transition region, the operation count grows approximately linearly with coherent integration length, and remains substantially below typical secondary-code correlation implementation. The method is particularly attractive for signals with long primary-code periods such as GPS L1C, BeiDou B1C, and Galileo E1, where long coherent integration is possible with small N_C, and for higher-power signals, such as Xona Pulsar X1 and X5, which achieve comparable or improved acquisition sensitivity with substantially shorter integration times. The work also relates the proposed recursion to earlier Gray-code MH processing and recursive secondary-code correlation, and clarifies a separable non-coherent extension.",
+          "title": "Extended Coherent Integration for GNSS Signal Acquisition Under Unknown Sign Transitions via Recursive Gray-Code Multi-Hypothesis"
+        },
+        "2612.13606": {
+          "abs": "https://arxiv.org/abs/2612.13606",
+          "authors": [
+            "Vineetha Yogesh",
+            "Robert Calderbank"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.13606",
+          "pdf": "https://arxiv.org/pdf/2612.13606",
+          "summary": "Recently, reservoir computing (RC) has emerged as a framework for lightweight online neural receive processing in cyclic prefix orthogonal frequency division multiplexing (CP-OFDM), with a linear readout trained from over-the-air pilots. Doppler-induced time selectivity produces within-symbol channel variation and rapid evolution in the time-frequency (TF) domain, while the delay-Doppler (DD) representation remains approximately fixed over the frame. In this paper, we propose cross-domain equalization for CP-OFDM that combines DD feature extraction with TF pilot-based readout training, enabling frame-wise equalization with a single set of readout weights. It uses a two-dimensional RC (2D-RC) as a receiver-side processing scheme that retains the conventional CP-OFDM transmitter. We derive the DD-domain input-output relation for CP-OFDM with fractional delays and Dopplers and establish the connection between circular DD filtering and TF equalization. The proposed receiver combines novel two-sided circular DD windowing with a complex-valued 2D reservoir, with delay and Doppler spans guided by the channel delay spread and a fractional-Doppler energy bound, respectively. Simulations over the 3GPP TDL-C channel, with maximum Doppler up to 20 % of the subcarrier spacing, show that the proposed receiver performs on par with one-tap minimum mean square error (MMSE) equalization using estimated channel state information (CSI) at low Doppler. As the Doppler increases, its gain over one-tap MMSE grows, and its performance stays close to that of one-tap MMSE with perfect CSI. It also outperforms a time-domain one-dimensional RC (1D-RC) receiver as the Doppler increases, with lower complexity.",
+          "title": "Cross-domain equalization for CP-OFDM using two-dimensional reservoir computing"
+        }
+      },
+      "sources": {
+        "cs.IT": {
+          "announcement": "2026-12-09",
+          "complete": true,
+          "total": 31
+        },
+        "eess.SP": {
+          "announcement": "2026-12-09",
+          "complete": true,
+          "total": 41
+        }
+      },
+      "status": "prepared",
+      "targets": [
+        "cs.IT",
+        "eess.SP"
+      ]
     }
   },
   "transport": {
-    "last_response_at": 1796732290.7948017,
-    "next_allowed_at": 1796732305.7948017
+    "last_response_at": 1796822964.056021,
+    "next_allowed_at": 1796822979.056021
   },
   "version": 1
 }
