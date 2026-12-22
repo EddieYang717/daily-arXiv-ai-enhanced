@@ -7,7 +7,7 @@
     <title>Settings - Daily arXiv AI Enhanced</title>
     <link rel="icon" type="image/png" href="assets/logo2-removebg-preview.png">
     <link rel="shortcut icon" type="image/png" href="assets/logo2-removebg-preview.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=2">
     <link rel="stylesheet" href="css/settings.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 
@@ -80,7 +80,7 @@
             <div class="settings-container">
                 <div class="settings-header">
                     <h1>Settings</h1>
-                    <p>Customize your Daily arXiv AI Enhanced experience</p>
+                    <p>Changes are saved automatically in this browser. Export a JSON backup to transfer your lists.</p>
                 </div>
 
                 <div class="settings-content">
@@ -147,7 +147,9 @@
 
                 <div class="settings-actions">
                     <button id="resetSettings" class="button">Reset to Default</button>
-                    <button id="saveSettings" class="button primary">Save Settings</button>
+                    <input type="file" id="preferencesFile" accept=".json,application/json" hidden>
+                    <button id="importSettings" class="button">Import JSON</button>
+                    <button id="exportSettings" class="button primary">Export JSON</button>
                 </div>
             </div>
         </main>
@@ -159,6 +161,7 @@
         </footer>
     </div>
 
-    <script src="js/settings.js"></script>
+    <script src="js/preferences.js"></script>
+    <script src="js/settings.js?v=2"></script>
 </body>
 </html> 

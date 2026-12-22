@@ -10,222 +10,188 @@ let paperData = {};
 let flatpickrInstance = null;
 let isRangeMode = false;
 let activeKeywords = []; // 存储激活的关键词
-let userKeywords = []; // 存储用户的关键词
 let activeAuthors = []; // 存储激活的作者
-let userAuthors = []; // 存储用户的作者
 let currentPaperIndex = 0; // 当前查看的论文索引
 let currentFilteredPapers = []; // 当前过滤后的论文列表
 let textSearchQuery = ''; // 实时文本搜索查询
 let previousActiveKeywords = null; // 文本搜索激活时，暂存之前的关键词激活集合
 let previousActiveAuthors = null; // 文本搜索激活时，暂存之前的作者激活集合
 
-function normalizePreferenceList(value) {
-  if (!Array.isArray(value)) {
-    return [];
-  }
+let filters = { authors: [], keywords: [] };
+let editingFilters = false;
+let filtersLoaded = false;
+let noticeTimer;
 
-  return value
-    .map(item => String(item).trim())
-    .filter(item => item.length > 0);
+function filterNotice(message, undo) {
+  const notice = document.getElementById('filterNotice');
+  notice.querySelector('span').textContent = message;
+  const button = notice.querySelector('button');
+  button.hidden = !undo;
+  button.onclick = () => {
+    notice.hidden = true;
+    undo();
+  };
+  notice.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, 5000);
 }
 
-function readSavedPreferenceList(storageKey, fallbackList = []) {
-  const savedValue = localStorage.getItem(storageKey);
-  if (!savedValue) {
-    return normalizePreferenceList(fallbackList);
-  }
+// During a text search, edit the selection that will be restored on clear.
+function selection(kind) {
+  return kind === 'authors'
+    ? previousActiveAuthors ?? activeAuthors
+    : previousActiveKeywords ?? activeKeywords;
+}
 
+function updateList(kind, items, selected) {
+  if (!filtersLoaded) {
+    filterNotice('Preferences unavailable. Reload or restore a backup in Settings.');
+    return false;
+  }
   try {
-    const savedList = normalizePreferenceList(JSON.parse(savedValue));
-    return savedList.length > 0 ? savedList : normalizePreferenceList(fallbackList);
-  } catch (error) {
-    console.error(`解析本地偏好失败: ${storageKey}`, error);
-    return normalizePreferenceList(fallbackList);
+    filters = Preferences.save({ ...filters, [kind]: items });
+  } catch {
+    filterNotice('Could not save. Check browser storage.');
+    return false;
+  }
+  const current = selection(kind);
+  current.splice(0, current.length, ...selected);
+  renderFilterTags();
+  renderPapers();
+  return true;
+}
+
+function removeFilter(kind, item) {
+  const original = filters[kind];
+  const before = [...selection(kind)];
+  const without = value => value !== item;
+  if (updateList(kind, original.filter(without), before.filter(without))) {
+    filterNotice('Removed ' + item, () => {
+      const restored = selection(kind).slice();
+      if (before.includes(item)) restored.push(item);
+      updateList(kind, original, restored);
+    });
   }
 }
 
-async function loadDefaultPreferences() {
-  try {
-    const response = await fetch('assets/preferences.json', { cache: 'no-store' });
-    if (!response.ok) {
-      return { keywords: [], authors: [] };
-    }
-
-    const preferences = await response.json();
-    return {
-      keywords: normalizePreferenceList(preferences.keywords),
-      authors: normalizePreferenceList(preferences.authors)
-    };
-  } catch (error) {
-    console.warn('加载默认偏好失败:', error);
-    return { keywords: [], authors: [] };
-  }
-}
-
-// 加载用户的关键词设置
-function loadUserKeywords(defaultKeywords = []) {
-  userKeywords = readSavedPreferenceList('preferredKeywords', defaultKeywords);
-  activeKeywords = [...userKeywords];
-  
-  // renderKeywordTags();
-  renderFilterTags();
-}
-
-// 加载用户的作者设置
-function loadUserAuthors(defaultAuthors = []) {
-  userAuthors = readSavedPreferenceList('preferredAuthors', defaultAuthors);
-  activeAuthors = [...userAuthors];
-  
-  renderFilterTags();
-}
-
-// 渲染过滤标签（作者和关键词）
 function renderFilterTags() {
-  const filterTagsElement = document.getElementById('filterTags');
-  const filterContainer = document.querySelector('.filter-label-container');
-  
-  // 如果没有作者和关键词，仅隐藏标签区域，保留容器（以显示搜索按钮）
-  if ((!userAuthors || userAuthors.length === 0) && (!userKeywords || userKeywords.length === 0)) {
-    filterContainer.style.display = 'flex';
-    if (filterTagsElement) {
-      filterTagsElement.style.display = 'none';
-      filterTagsElement.innerHTML = '';
+  for (const row of document.querySelectorAll('.filter-row')) {
+    const kind = row.dataset.list;
+    const container = row.querySelector('.filter-scroll');
+    const scroll = container.scrollLeft;
+    container.replaceChildren();
+    for (const item of filters[kind]) {
+      const tag = document.createElement('span');
+      tag.className = 'category-button ' + (kind === 'authors' ? 'author-button' : 'keyword-button');
+      const toggle = document.createElement('button');
+      toggle.textContent = item;
+      toggle.disabled = Boolean(textSearchQuery);
+      const selected = selection(kind);
+      const showState = () => {
+        const active = !textSearchQuery && selected.includes(item);
+        tag.classList.toggle('active', active);
+        toggle.setAttribute('aria-pressed', active);
+      };
+      showState();
+      toggle.onclick = () => {
+        const index = selected.indexOf(item);
+        if (index < 0) selected.push(item);
+        else selected.splice(index, 1);
+        showState();
+        renderPapers();
+      };
+      tag.append(toggle);
+      if (editingFilters) {
+        const remove = document.createElement('button');
+        remove.className = 'remove-filter';
+        remove.textContent = '×';
+        remove.setAttribute('aria-label', 'Remove ' + item);
+        remove.onclick = () => removeFilter(kind, item);
+        tag.append(remove);
+      }
+      container.append(tag);
     }
+    container.scrollLeft = scroll;
+  }
+}
+
+async function loadFilters() {
+  try {
+    filters = await Preferences.load();
+    filtersLoaded = true;
+  } catch {
+    filtersLoaded = false;
+    filterNotice('Could not load preferences. Check storage or import a backup in Settings.');
     return;
   }
-  
-  filterContainer.style.display = 'flex';
-  if (filterTagsElement) {
-    filterTagsElement.style.display = 'flex';
-  }
-  filterTagsElement.innerHTML = '';
-  
-  // 先添加作者标签
-  if (userAuthors && userAuthors.length > 0) {
-    userAuthors.forEach(author => {
-      const tagElement = document.createElement('span');
-      tagElement.className = `category-button author-button ${activeAuthors.includes(author) ? 'active' : ''}`;
-      tagElement.textContent = author;
-      tagElement.dataset.author = author;
-      tagElement.title = "匹配作者姓名";
-      
-      tagElement.addEventListener('click', () => {
-        toggleAuthorFilter(author);
-      });
-      
-      filterTagsElement.appendChild(tagElement);
-      
-      // 添加出现动画后移除动画类
-      if (!activeAuthors.includes(author)) {
-        tagElement.classList.add('tag-appear');
-        setTimeout(() => {
-          tagElement.classList.remove('tag-appear');
-        }, 300);
-      }
-    });
-  }
-  
-  // 再添加关键词标签
-  if (userKeywords && userKeywords.length > 0) {
-    userKeywords.forEach(keyword => {
-      const tagElement = document.createElement('span');
-      tagElement.className = `category-button keyword-button ${activeKeywords.includes(keyword) ? 'active' : ''}`;
-      tagElement.textContent = keyword;
-      tagElement.dataset.keyword = keyword;
-      tagElement.title = "匹配标题和摘要中的关键词";
-      
-      tagElement.addEventListener('click', () => {
-        toggleKeywordFilter(keyword);
-      });
-      
-      filterTagsElement.appendChild(tagElement);
-      
-      // 添加出现动画后移除动画类
-      if (!activeKeywords.includes(keyword)) {
-        tagElement.classList.add('tag-appear');
-        setTimeout(() => {
-          tagElement.classList.remove('tag-appear');
-        }, 300);
-      }
-    });
-  }
+  activeAuthors = [...filters.authors];
+  activeKeywords = [...filters.keywords];
+  if (textSearchQuery) suspendFilters();
+  document.getElementById('filterNotice').hidden = true;
+  renderFilterTags();
+  if (Object.keys(paperData).length) renderPapers();
 }
 
-// 切换关键词过滤
-function toggleKeywordFilter(keyword) {
-  const index = activeKeywords.indexOf(keyword);
-  
-  if (index === -1) {
-    // 激活该关键词
-    activeKeywords.push(keyword);
-  } else {
-    // 取消激活该关键词
-    activeKeywords.splice(index, 1);
-  }
-  
-  // 更新关键词标签UI
-  const keywordTags = document.querySelectorAll('[data-keyword]');
-  keywordTags.forEach(tag => {
-    if (tag.dataset.keyword === keyword) {
-      // 先移除上一次可能的高亮动画
-      tag.classList.remove('tag-highlight');
-      
-      // 添加/移除激活状态
-      tag.classList.toggle('active', activeKeywords.includes(keyword));
-      
-      // 添加高亮动画
-      setTimeout(() => {
-        tag.classList.add('tag-highlight');
-      }, 10);
-      
-      // 移除高亮动画
-      setTimeout(() => {
-        tag.classList.remove('tag-highlight');
-      }, 1000);
+function initFilters() {
+  const edit = document.getElementById('editFilters');
+  edit.onclick = () => {
+    editingFilters = !editingFilters;
+    edit.textContent = editingFilters ? 'Done' : 'Edit';
+    edit.setAttribute('aria-pressed', editingFilters);
+    renderFilterTags();
+  };
+
+  for (const row of document.querySelectorAll('.filter-row')) {
+    const kind = row.dataset.list;
+    const add = row.querySelector('.add-filter');
+    const form = row.querySelector('form');
+    const input = form.querySelector('input');
+    const list = row.querySelector('.filter-scroll');
+    function showForm(open) {
+      form.hidden = !open;
+      list.hidden = open;
+      add.textContent = open ? '×' : '＋';
+      add.setAttribute('aria-expanded', open);
+      add.setAttribute('aria-label', (open ? 'Cancel adding ' : 'Add ') + kind);
+      if (open) input.focus();
+      else {
+        form.reset();
+        add.focus();
+      }
     }
+    add.onclick = () => showForm(form.hidden);
+    input.onkeydown = event => {
+      if (event.key === 'Escape') showForm(false);
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const next = Preferences.normalize([...filters[kind], ...input.value.split(/[,，]/)]);
+      const added = next.slice(filters[kind].length);
+      if (!added.length) {
+        filterNotice('Enter a new name or keyword.');
+        input.select();
+        return;
+      }
+      if (updateList(kind, next, [...selection(kind), ...added])) {
+        showForm(false);
+        list.scrollLeft = list.scrollWidth;
+        filterNotice('Saved in this browser.');
+      }
+    };
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === Preferences.key || event.key === null) loadFilters();
   });
-  
-  // 重新渲染论文列表
-  renderPapers();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) loadFilters();
+  });
 }
 
-
-// 切换作者过滤
-function toggleAuthorFilter(author) {
-  const index = activeAuthors.indexOf(author);
-  
-  if (index === -1) {
-    // 激活该作者
-    activeAuthors.push(author);
-  } else {
-    // 取消激活该作者
-    activeAuthors.splice(index, 1);
-  }
-  
-  // 更新作者标签UI
-  const authorTags = document.querySelectorAll('[data-author]');
-  authorTags.forEach(tag => {
-    if (tag.dataset.author === author) {
-      // 先移除上一次可能的高亮动画
-      tag.classList.remove('tag-highlight');
-      
-      // 添加/移除激活状态
-      tag.classList.toggle('active', activeAuthors.includes(author));
-      
-      // 添加高亮动画
-      setTimeout(() => {
-        tag.classList.add('tag-highlight');
-      }, 10);
-      
-      // 移除高亮动画
-      setTimeout(() => {
-        tag.classList.remove('tag-highlight');
-      }, 1000);
-    }
-  });
-  
-  // 重新渲染论文列表
-  renderPapers();
+function suspendFilters() {
+  previousActiveAuthors = activeAuthors;
+  previousActiveKeywords = activeKeywords;
+  activeAuthors = [];
+  activeKeywords = [];
 }
 
 // 从URL参数中获取category
@@ -392,13 +358,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   fetchGitHubStats();
 
-  const defaultPreferences = await loadDefaultPreferences();
-
-  // 加载用户关键词
-  loadUserKeywords(defaultPreferences.keywords);
-
-  // 加载用户作者
-  loadUserAuthors(defaultPreferences.authors);
+  await loadFilters();
+  initFilters();
 
   // 解析URL中的category、json、author和keywords参数
   urlCategoryParam = getUrlCategory();
@@ -481,7 +442,7 @@ function initEventListeners() {
     // 检查是否有输入框或文本区域处于焦点状态
     const activeElement = document.activeElement;
     const isInputFocused = activeElement && (
-      activeElement.tagName === 'INPUT' || 
+      activeElement.tagName === 'INPUT' || activeElement.tagName === 'BUTTON' ||
       activeElement.tagName === 'TEXTAREA' || 
       activeElement.isContentEditable
     );
@@ -528,42 +489,17 @@ function initEventListeners() {
   });
   
   // 添加鼠标滚轮横向滚动支持
-  const categoryScroll = document.querySelector('.category-scroll');
-  const keywordScroll = document.querySelector('.keyword-scroll');
-  const authorScroll = document.querySelector('.author-scroll');
-  
-  // 为类别滚动添加鼠标滚轮事件
-  if (categoryScroll) {
-    categoryScroll.addEventListener('wheel', function(e) {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        this.scrollLeft += e.deltaY;
+  document.querySelectorAll('.category-scroll, .filter-scroll').forEach(list => {
+    list.addEventListener('wheel', event => {
+      if (event.deltaY && list.scrollWidth > list.clientWidth && !event.ctrlKey) {
+        list.scrollLeft += event.deltaY;
+        event.preventDefault();
       }
     });
-  }
-  
-  // 为关键词滚动添加鼠标滚轮事件
-  if (keywordScroll) {
-    keywordScroll.addEventListener('wheel', function(e) {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        this.scrollLeft += e.deltaY;
-      }
-    });
-  }
-  
-  // 为作者滚动添加鼠标滚轮事件
-  if (authorScroll) {
-    authorScroll.addEventListener('wheel', function(e) {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        this.scrollLeft += e.deltaY;
-      }
-    });
-  }
+  });
 
   // 其他事件监听器...
-  const categoryButtons = document.querySelectorAll('.category-button');
+  const categoryButtons = document.querySelectorAll('.category-button[data-category]');
   categoryButtons.forEach(button => {
     button.addEventListener('click', () => {
       const category = button.dataset.category;
@@ -609,37 +545,16 @@ function initEventListeners() {
     const handleInput = () => {
       const value = searchInput.value.trim();
       textSearchQuery = value;
-      // 有非空文本时：通过切换函数真正停用关键词/作者过滤，并记录之前状态
-      if (textSearchQuery.length > 0) {
-        if (previousActiveKeywords === null) {
-          previousActiveKeywords = [...activeKeywords];
-        }
-        if (previousActiveAuthors === null) {
-          previousActiveAuthors = [...activeAuthors];
-        }
-        // 逐个停用当前激活的关键词/作者
-        // 注意：在遍历前复制数组，避免在切换过程中修改原数组导致遍历问题
-        const keywordsToDisable = [...activeKeywords];
-        const authorsToDisable = [...activeAuthors];
-        keywordsToDisable.forEach(k => toggleKeywordFilter(k));
-        authorsToDisable.forEach(a => toggleAuthorFilter(a));
-      } else {
-        // 文本删除为空，恢复之前记录的关键词/作者激活状态
-        if (previousActiveKeywords && previousActiveKeywords.length > 0) {
-          previousActiveKeywords.forEach(k => {
-            // 若当前未激活则切换回激活
-            if (!activeKeywords.includes(k)) toggleKeywordFilter(k);
-          });
-        }
-        if (previousActiveAuthors && previousActiveAuthors.length > 0) {
-          previousActiveAuthors.forEach(a => {
-            if (!activeAuthors.includes(a)) toggleAuthorFilter(a);
-          });
-        }
-        previousActiveKeywords = null;
+      if (value && previousActiveAuthors === null) {
+        suspendFilters();
+        renderFilterTags();
+      } else if (!value) {
+        activeAuthors = previousActiveAuthors ?? activeAuthors;
+        activeKeywords = previousActiveKeywords ?? activeKeywords;
         previousActiveAuthors = null;
-        // 文本为空时自动隐藏输入框
+        previousActiveKeywords = null;
         searchWrapper.style.display = 'none';
+        renderFilterTags();
       }
 
       // 控制清除按钮显示
@@ -654,24 +569,7 @@ function initEventListeners() {
     searchClear.addEventListener('click', (e) => {
       e.stopPropagation();
       searchInput.value = '';
-      textSearchQuery = '';
-      searchClear.style.display = 'none';
-      // 恢复之前的过滤状态（如有）
-      if (previousActiveKeywords && previousActiveKeywords.length > 0) {
-        previousActiveKeywords.forEach(k => {
-          if (!activeKeywords.includes(k)) toggleKeywordFilter(k);
-        });
-      }
-      if (previousActiveAuthors && previousActiveAuthors.length > 0) {
-        previousActiveAuthors.forEach(a => {
-          if (!activeAuthors.includes(a)) toggleAuthorFilter(a);
-        });
-      }
-      previousActiveKeywords = null;
-      previousActiveAuthors = null;
-      renderPapers();
-      // 清空后隐藏输入框
-      searchWrapper.style.display = 'none';
+      handleInput();
     });
 
     // 失焦时：若文本为空则隐藏输入框（保持有文本时不隐藏）
@@ -1049,7 +947,7 @@ function filterByCategory(category) {
     window.history.replaceState({}, '', url);
   }
 
-  document.querySelectorAll('.category-button').forEach(button => {
+  document.querySelectorAll('.category-button[data-category]').forEach(button => {
     button.classList.toggle('active', button.dataset.category === category);
   });
 
@@ -1817,7 +1715,7 @@ async function loadPapersByDateRange(startDate, endDate) {
 // 清除所有激活的关键词
 function clearAllKeywords() {
   activeKeywords = [];
-  // renderKeywordTags();
+  renderFilterTags();
   // 重新渲染论文列表，移除关键词匹配的高亮和优先排序
   renderPapers();
 }

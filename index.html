@@ -7,7 +7,7 @@
     <title>Daily arXiv AI Enhanced</title>
     <link rel="icon" type="image/png" href="assets/logo2-removebg-preview.png">
     <link rel="shortcut icon" type="image/png" href="assets/logo2-removebg-preview.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -146,13 +146,32 @@
                             <button id="textSearchClear" class="clear-x" title="Clear" style="display: none;">×</button>
                         </div>
                     </div>
-                    <div class="filter-scroll" id="filterTags">
-                        <!-- Authors and Keywords will be dynamically added here -->
-                    </div>
+                    <button id="editFilters" class="filter-action" aria-pressed="false">Edit</button>
+                </div>
+                <div class="filter-row" data-list="authors">
+                    <span class="filter-nav-label">Authors</span>
+                    <div class="filter-scroll" role="group" aria-label="Authors"></div>
+                    <form hidden>
+                        <input required aria-label="Add authors" placeholder="Separate with commas">
+                        <button class="filter-action">Add</button>
+                    </form>
+                    <button class="filter-action add-filter" aria-label="Add authors" aria-expanded="false">＋</button>
+                </div>
+                <div class="filter-row" data-list="keywords">
+                    <span class="filter-nav-label">Keywords</span>
+                    <div class="filter-scroll" role="group" aria-label="Keywords"></div>
+                    <form hidden>
+                        <input required aria-label="Add keywords" placeholder="Separate with commas">
+                        <button class="filter-action">Add</button>
+                    </form>
+                    <button class="filter-action add-filter" aria-label="Add keywords" aria-expanded="false">＋</button>
                 </div>
             </div>
         </header>
 
+        <div id="filterNotice" role="status" hidden>
+            <span></span> <button hidden>Undo</button>
+        </div>
         <main>
             <div class="date-picker-modal" id="datePickerModal">
                 <div class="date-picker-content">
@@ -242,6 +261,7 @@
         </svg>
     </button>
 
-    <script src="js/app.js?v=1.0.1"></script>
+    <script src="js/preferences.js"></script>
+    <script src="js/app.js?v=2"></script>
 </body>
 </html> 
