@@ -219,6 +219,73 @@ class RunnerTests(unittest.TestCase):
         runner.save()
         return state
 
+    def run_snapshot(self, runner, day):
+        with patch('arxiv_daily.runner.utc_date', return_value=day), patch.object(runner, 'collect_daily'):
+            return runner.run('daily', day)
+
+    def test_daily_partial_publishes_valid_rows_and_retries_only_missing(self):
+        day = '2026-12-21'
+        missing = '2612.30651'
+        def partial(items, model, language, callback):
+            for item in items:
+                result = enriched(item)
+                if item['id'] == missing:
+                    result['title'] = 'changed by AI'
+                callback(item['id'], result)
+        runner = self.runner(enhancer=partial)
+        self.seed(runner, day, [paper('2612.30000'), paper(missing), paper('2612.30700')])
+        self.assertTrue(self.run_snapshot(runner, day))
+        info = runner.report['days'][day]
+        self.assertEqual(info['status'], 'partial')
+        self.assertEqual(info['missing_ai'], [missing])
+        path = self.root / f'data/{day}_AI_enhanced_Chinese.jsonl'
+        before = read_jsonl(path)
+        self.assertEqual([i['id'] for i in before], ['2612.30000', '2612.30700'])
+        self.assertIn(f'data/{day}.md', publication_paths(self.root, runner.report, 'Chinese'))
+        info['missing_ai'] = ['2612.30000']
+        with self.assertRaises(ValueError):
+            publication_paths(self.root, runner.report, 'Chinese')
+
+        calls = []
+        def success(items, model, language, callback):
+            for item in items:
+                calls.append(item['id'])
+                callback(item['id'], enriched(item))
+        resumed = self.runner(enhancer=success)
+        self.seed(resumed, '2026-12-22', [paper('2612.31000')])
+        self.assertTrue(self.run_snapshot(resumed, '2026-12-22'))
+        self.assertEqual(calls, ['2612.31000', missing])
+        self.assertNotIn('retry_pending', resumed.day(day))
+        self.assertEqual(len(read_jsonl(path)), 3)
+        self.assertEqual([i for i in read_jsonl(path) if i['id'] != missing], before)
+        self.assertIn(f'data/{day}.md', publication_paths(self.root, resumed.report, 'Chinese'))
+
+    def test_failed_retry_does_not_block_today_or_create_empty_digest(self):
+        day = '2026-12-21'
+        def fail_one(items, model, language, callback):
+            for item in items:
+                callback(item['id'], None if item['id'] == '2609.00001' else enriched(item))
+        runner = self.runner(enhancer=fail_one)
+        self.seed(runner, day)
+        self.assertFalse(self.run_snapshot(runner, day))
+        for n in range(22, 26):
+            current = f'2026-12-{n}'
+            runner = self.runner(enhancer=fail_one)
+            self.seed(runner, current, [paper(f'2612.310{n}')])
+            self.assertTrue(self.run_snapshot(runner, current))
+            self.assertIn(f'data/{current}.md', publication_paths(self.root, runner.report, 'Chinese'))
+            self.assertFalse((self.root / f'data/{day}.jsonl').exists())
+        self.assertEqual(runner.day(day)['retry_count'], 3)
+        self.assertNotIn(day, runner.report['days'])
+
+    def test_daily_bad_metadata_does_not_block_other_papers(self):
+        day = '2026-12-21'
+        runner = self.runner(enhancer=lambda rows, m, l, cb: [cb(i['id'], enriched(i)) for i in rows])
+        self.seed(runner, day, [paper(), dict(paper('2609.00002'), title='')])
+        self.assertTrue(self.run_snapshot(runner, day))
+        self.assertEqual(runner.report['days'][day]['missing_metadata'], ['2609.00002'])
+        self.assertIn(f'data/{day}.md', publication_paths(self.root, runner.report, 'Chinese'))
+
     def test_ai_failure_preserves_day_and_resume_reuses_success(self):
         day = '2026-09-28'
         existing = enriched(paper('2609.00000'))

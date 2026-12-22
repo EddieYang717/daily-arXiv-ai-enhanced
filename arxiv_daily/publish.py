@@ -16,7 +16,7 @@ def publication_paths(root, report, language):
         return paths
     if report.get('publication_ready'):
         for day, info in report.get('days', {}).items():
-            if info.get('status') != 'prepared':
+            if info.get('status') not in ('prepared', 'partial'):
                 continue
             if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
                 raise ValueError('Invalid publication date')
@@ -25,6 +25,12 @@ def publication_paths(root, report, language):
             md_path = f'data/{day}.md'
             raw, enhanced = read_jsonl(root / raw_path), read_jsonl(root / enhanced_path)
             expected = set(info['expected_ids'])
+            if info['status'] == 'partial':
+                deferred = set(info['missing_metadata']) | set(info['missing_ai'])
+                if (report.get('mode') != 'daily' or not info['listing_complete']
+                        or not deferred or not deferred < expected):
+                    raise ValueError(f'{day}: invalid deferred IDs')
+                expected -= deferred
             if (len(raw) != len(expected) or len(enhanced) != len(expected)
                     or {i['id'] for i in raw} != expected or {i['id'] for i in enhanced} != expected
                     or not all(successful_ai(i, historical=True) for i in enhanced)):

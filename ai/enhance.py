@@ -14,6 +14,7 @@ import dotenv
 import argparse
 from tqdm import tqdm
 
+from pydantic import ValidationError
 import langchain_core.exceptions
 from langchain_openai import ChatOpenAI
 from langchain.prompts import (
@@ -190,7 +191,10 @@ def process_single_item(chain, item: Dict, language: str) -> Dict:
         item['AI'] = {**default_ai_fields, **partial_data}
         print(f"Using partial AI data for {item.get('id', 'unknown')}: {list(partial_data.keys())}", file=sys.stderr)
     except Exception as e:
-        # Catch any other exceptions and provide default values
+        if isinstance(e, ValidationError):
+            # Log only schema locations and error types, never the model response.
+            fields = [(err['loc'], err['type']) for err in e.errors(include_input=False)]
+            print(f"Validation issues for {item.get('id', 'unknown')}: {fields}", file=sys.stderr)
         print(f"Unexpected error for {item.get('id', 'unknown')}: {type(e).__name__}", file=sys.stderr)
         item['AI'] = default_ai_fields
     

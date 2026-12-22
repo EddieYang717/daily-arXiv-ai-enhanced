@@ -158,10 +158,10 @@ class Runner:
         expected -= skipped
         work = expected - retained.keys()
         for identifier in sorted(work):
-            if identifier in state['metadata']:
-                validate_metadata(state['metadata'][identifier])
-                continue
             try:
+                if identifier in state['metadata']:
+                    validate_metadata(state['metadata'][identifier])
+                    continue
                 item = parse_abstract(self.client.get(f'https://arxiv.org/abs/{identifier}'), identifier)
                 # Unknown subjects in a daily listing must be checked after recovery.
                 if state.get('scope') != 'explicit-id-manifest' and item['categories'][0] not in state['targets']:
@@ -171,7 +171,8 @@ class Runner:
                 else:
                     state['metadata'][identifier] = item
                     state['errors'].pop(identifier, None)
-            except (FetchError, ValueError) as exc:
+            except (FetchError, ValueError, TypeError, KeyError, AttributeError) as exc:
+                state['metadata'].pop(identifier, None)
                 state['errors'][identifier] = str(exc)
             self.save()
         missing = expected - retained.keys() - state['metadata'].keys()
@@ -184,11 +185,14 @@ class Runner:
             info['status'] = 'ready_for_ai' if state['listing_complete'] and not missing else 'incomplete'
             return info['status'] != 'incomplete'
         # Collect metadata even for a listing gap, but never spend AI/publish an unknown set.
-        if missing or not state['listing_complete']:
+        daily = self.report['mode'] == 'daily'
+        if not state['listing_complete'] or (missing and not daily):
             info['status'] = state['status'] = 'incomplete'
             self.save()
             return False
         if not expected:
+            state.pop('retry_pending', None)
+            state.pop('retry_count', None)
             info['status'] = state['status'] = 'no_new_content'
             self.save()
             return True
@@ -197,7 +201,7 @@ class Runner:
         results = dict(retained)
         pending = []
         keys = {}
-        for identifier in sorted(expected - retained.keys()):
+        for identifier in sorted(expected - retained.keys() - missing):
             item = state['metadata'][identifier]
             key = cache_key(item, self.context)
             keys[identifier] = key
@@ -208,12 +212,15 @@ class Runner:
                 pending.append(copy.deepcopy(item))
 
         def checkpoint(identifier, item):
-            if identifier not in keys or not item or item.get('id') != identifier or not successful_ai(item):
-                state['errors'][identifier] = 'AI output incomplete or contains fallback placeholders'
-            else:
+            try:
+                if identifier not in keys or not successful_ai(item) or item.get('id') != identifier:
+                    raise ValueError('Invalid or incomplete AI output')
                 validate_metadata(item)
                 if cache_key(item, self.context) != keys[identifier]:
                     raise ValueError('AI changed source metadata')
+            except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                state['errors'][identifier] = str(exc)
+            else:
                 state['ai'][identifier] = {'key': keys[identifier], 'item': item}
                 state['errors'].pop(identifier, None)
                 results[identifier] = item
@@ -225,14 +232,25 @@ class Runner:
             except Exception as exc:
                 state['errors']['_ai'] = f'AI processing failed: {type(exc).__name__}'
                 self.report['errors'].append(f'{day}: AI processing failed: {type(exc).__name__}')
-        if set(results) != expected:
+        unresolved = expected - results.keys()
+        if unresolved:
+            info['missing_ai'] = sorted(unresolved - missing)
             info['status'] = state['status'] = 'incomplete'
-            info['missing_ai'] = sorted(expected - results.keys())
-            self.save()
-            return False
-        state['errors'].pop('_ai', None)
-        self.stage_day(day, results, expected)
-        info['status'] = state['status'] = 'prepared'
+            # Never publish an empty digest or remove existing records. Explicit
+            # manifest backfills retain their all-or-nothing contract.
+            if not daily or not results or not existing.keys() <= results.keys():
+                if daily:
+                    state['retry_pending'] = True
+                self.save()
+                return False
+            print(f"::warning::{day} deferred {len(unresolved)} papers: {sorted(unresolved)}")
+            state['retry_pending'] = True
+        else:
+            state['errors'].pop('_ai', None)
+            state.pop('retry_pending', None)
+            state.pop('retry_count', None)
+        self.stage_day(day, results, set(results))
+        info['status'] = state['status'] = 'partial' if unresolved else 'prepared'
         info['papers'] = len(results)
         self.dates[day] = results
         self.published.update({i: day for i in results})
@@ -257,6 +275,22 @@ class Runner:
             for name in (raw_name, ai_name, f'{day}.md'):
                 atomic_text(self.root / 'data' / name, (staging / name).read_text(encoding='utf-8'))
 
+    def retry_deferred(self, today):
+        # Only retry verified daily snapshots. Never recrawl a historical /new page.
+        for day, state in sorted(self.state['days'].items()):
+            if (day >= today or not state.get('retry_pending') or not state['listing_complete']
+                    or state['language'] != self.language or state.get('retry_count', 0) >= 3):
+                continue
+            state['retry_count'] = state.get('retry_count', 0) + 1
+            try:
+                self.process_day(day, reserve_earlier=False)
+            except (ValueError, KeyError, TypeError) as exc:
+                # Invalid historical inputs must not suppress today's valid digest.
+                print(f"::warning::{day} retry failed: {type(exc).__name__}")
+                self.report['errors'].append(f'{day}: retry failed: {type(exc).__name__}')
+            if state.get('retry_pending') and state['retry_count'] == 3:
+                print(f"::warning::{day} still incomplete after three retries. Check crawl.json.")
+
     def run(self, mode, day=None, manifest=None):
         self.report['mode'] = mode
         ok, papers = True, []
@@ -271,6 +305,8 @@ class Runner:
                 self.collect_daily(day)
                 # An unfinished historical day must not fail or claim papers from today's run.
                 ok = self.process_day(day, reserve_earlier=False)
+                if ok and not self.dry_run:
+                    self.retry_deferred(day)
             else:
                 days, papers = self.seed_backfill(manifest)
                 for target in days:
