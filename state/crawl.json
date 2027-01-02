@@ -164185,11 +164185,727 @@
         "cs.IT",
         "eess.SP"
       ]
+    },
+    "2027-01-02": {
+      "ai": {},
+      "candidates": [
+        "2612.49229",
+        "2612.49264",
+        "2612.49292",
+        "2612.49522",
+        "2612.49551",
+        "2612.49575",
+        "2612.49670",
+        "2612.49714",
+        "2612.49908",
+        "2612.49937",
+        "2612.49960",
+        "2612.50020",
+        "2612.50069",
+        "2612.50120",
+        "2612.50161",
+        "2612.50178",
+        "2612.50222",
+        "2612.50227",
+        "2612.50303",
+        "2612.50311",
+        "2612.50432",
+        "2612.50465",
+        "2612.50475",
+        "2612.50488",
+        "2612.50508",
+        "2612.50537",
+        "2612.50538",
+        "2612.50546",
+        "2612.50565",
+        "2612.50617",
+        "2612.50645",
+        "2612.50680",
+        "2612.50709",
+        "2612.50829",
+        "2612.50837",
+        "2612.50946",
+        "2612.50966",
+        "2612.50986",
+        "2612.51166"
+      ],
+      "errors": {},
+      "language": "Chinese",
+      "listing_complete": true,
+      "metadata": {
+        "2612.49229": {
+          "abs": "https://arxiv.org/abs/2612.49229",
+          "authors": [
+            "Xindan Zhang",
+            "Sirui Liu",
+            "Zongpeng Li",
+            "Xiying Fan",
+            "Baochun Li"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "6 pages, 4 figures, 3 tables",
+          "id": "2612.49229",
+          "pdf": "https://arxiv.org/pdf/2612.49229",
+          "summary": "Network coding allows intermediate nodes to combine the information they receive before forwarding it. Intra-session coding combines information only within a single session, whereas inter-session coding allows information from different sessions to be combined so that a single transmission can serve multiple sessions. We show that in undirected networks, inter-session coding can offer a throughput advantage over intra-session coding alone even with just one unicast and one multicast. Our key idea is to merge two of three unicasts into a single multicast and connect the multicast receivers to the original network in a way that preserves the coding advantage. This construction transforms any undirected three-unicast network with a coding advantage into an undirected network with two sessions in which inter-session coding offers a throughput advantage. We use this construction to obtain a 28-vertex network with one unicast and one multicast with three receivers. We prove that the throughput advantage of inter-session coding over intra-session coding alone is $98/97$. After removing one of the multicast receivers, we show that inter-session coding still offers a throughput advantage of $162/161$ and characterize the capacity regions with and without inter-session coding. Finally, we prove that for one unicast and one multicast with $k$ receivers, the throughput advantage of inter-session coding is at most $2-1/k$.",
+          "title": "Inter-Session Coding in Undirected Networks: One Unicast, One Multicast"
+        },
+        "2612.49264": {
+          "abs": "https://arxiv.org/abs/2612.49264",
+          "authors": [
+            "Parsa Rajabi",
+            "Pejman Moghayyad",
+            "Mohammad Reza Abedi",
+            "Paeiz Azmi",
+            "Nader Mokari"
+          ],
+          "categories": [
+            "eess.SP",
+            "physics.app-ph"
+          ],
+          "comment": "Simulation Codes: this https URL",
+          "id": "2612.49264",
+          "pdf": "https://arxiv.org/pdf/2612.49264",
+          "summary": "Near-field physical-layer authentication (PLA) exploits spatial variations in spherical wavefronts to distinguish legitimate transmitters from impersonators. However, the authentication performance depends on the accuracy of both the stored enrollment pilot and the current verification pilot. This paper investigates joint pilot energy allocation for authentication and range sensing in near-field systems with multiple receive panels. A two-pilot authentication test is developed to accommodate independent variations in complex channel gains across panels. We derive a sharp false rejection (FR) bound for arbitrary legitimate pilot energies and establish a separate threshold for reused enrollment references. Furthermore, the exact high-energy false acceptance (FA) exponent and its optimality under uniform FR control are established. A noncentral chi-square approximation characterizes authentication performance for small spatial displacements. Based on these results, a convex optimization problem is formulated to maximize the worst case FA exponent subject to a Cramer-Rao bound constraint on range estimation. A computable optimality gap is also established for continuous angular sectors. Simulation results at 28 GHz show that the proposed joint allocation increases the worst case FA exponent by approximately 90.5% compared with the optimized equal-panel allocation. At an alternative position of 6.5 m and 7 degrees, with a normalized pilot budget of 420, FA decreases from 31.91% to 2.45% under the same minimum sensing requirement.",
+          "title": "Pilot Energy Allocation for Near-Field Physical-Layer Authentication and Range Sensing"
+        },
+        "2612.49292": {
+          "abs": "https://arxiv.org/abs/2612.49292",
+          "authors": [
+            "Hanwen Zhang",
+            "Yunfan Leng",
+            "Bo Yuan",
+            "Zhenlin An",
+            "Haijian Sun"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "9 pages, 14 figures, 2 tables",
+          "id": "2612.49292",
+          "pdf": "https://arxiv.org/pdf/2612.49292",
+          "summary": "Neural transceivers are emerging as a promising approach to automatically adapt wireless communication to increasingly diverse and dynamic propagation environments. However, most existing designs remain built around hand-engineered communication modules and predefined waveform structures, which constrain end-to-end optimization and limit their ability to fully exploit changing channel conditions. To address this limitation, we present S-Wave, to our knowledge the first end-to-end channel-adaptive neural transceiver that directly generates time-domain waveforms from coded bits and recovers the transmitted bits from received signals. Using channel-response and mobility information, S-Wave jointly optimizes waveform synthesis and decoding, allowing it to discover signaling strategies tailored to different multipath channels and user speeds. With estimated channel responses, S-Wave reduces mean bit error rate (BER) relative to the state-of-the-art model by 25.1% on statistical channels and 22.1% across nine unseen ray-tracing scenarios. We further implement S-Wave on an SDR testbed and evaluate it over real-world channels. S-Wave requires 2.73 dB less transmit power than OFDM to achieve a mean BER of $10^{-3}$ in measured-channel experiments.",
+          "title": "S-Wave: An End-to-End Channel-Conditioned Neural Transceiver with Waveform Synthesis"
+        },
+        "2612.49522": {
+          "abs": "https://arxiv.org/abs/2612.49522",
+          "authors": [
+            "Mohammad Javad Salariseddigh"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "103 pages, 16 figures",
+          "id": "2612.49522",
+          "pdf": "https://arxiv.org/pdf/2612.49522",
+          "summary": "We study deterministic identification over the two-receiver physically degraded discrete memoryless broadcast channel under maximal type-I and type-II error probabilities and a per-codeword input-cost constraint. We develop a two-level superposition code based on packing through expurgation. Cloud centers, carrying the weaker receiver's message, are drawn uniformly from a type class, and satellites, carrying the stronger receiver's message, from the corresponding conditional type classes. Successive expurgation enforces linear Hamming separation while retaining at least half of the cloud and satellite indices, except with doubly exponentially small probability. The resulting packing bounds are determined by the entropies $H(U)$, $H(X|U)$, and $H(X)$ rather than by mutual informations. We further derive an outer bound on the identification capacity region, showing that the weaker receiver's ability to distinguish channel inputs limits its own message rate, while that of the stronger receiver limits the sum rate.",
+          "title": "Broadcast Identification"
+        },
+        "2612.49551": {
+          "abs": "https://arxiv.org/abs/2612.49551",
+          "authors": [
+            "Cheuk Ting Li"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "17 pages, 2 figures",
+          "id": "2612.49551",
+          "pdf": "https://arxiv.org/pdf/2612.49551",
+          "summary": "We introduce a large-scale multi-user Poisson channel, called Poisson pulse network (PPN), where every point in a Euclidean space can be a node capable of emitting pulses according to a Poisson process and detecting them. A pulse propagates like a sphere with radius increasing with time, which models the scenarios in underwater acoustic networks, molecular communication, and information propagation in a crowd. Unlike prior works on scaling limits of networks with a growing number of nodes, PPN can have a number of nodes that is exactly the size of the continuum, and can also encompass finite-node networks. This is accomplished by considering a general node power measure which can be continuous or discrete. We exactly characterize the capacity region of the uniform PPN where the node power measure is a multiple of the Lebesgue measure. We also characterize the capacity when there is one message, with countably many transmitter nodes and finitely many receiver nodes.",
+          "title": "Poisson Pulse Network: A Multi-User Poisson Channel with a Continuum of Nodes"
+        },
+        "2612.49575": {
+          "abs": "https://arxiv.org/abs/2612.49575",
+          "authors": [
+            "Yueyue Guo",
+            "Yuanhao Cui",
+            "Qiankai Shen",
+            "Xiaojun Jing",
+            "Jie Yang",
+            "Zhiyong Feng"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "3 figures, 3 tables",
+          "id": "2612.49575",
+          "pdf": "https://arxiv.org/pdf/2612.49575",
+          "summary": "Sleep bruxism involves jaw-muscle activity during sleep. Grinding moves the jaw and deforms the overlying skin, whereas sustained clenching may involve limited jaw displacement. Facial electrodes can make repeated overnight assessments burdensome. Radar and Wi-Fi can remotely detect changes in radio-frequency signals reflected by moving tissue, including contributions from chest motion (respiration and cardiac motion), throat motion (swallowing), and other body movements. We therefore examine how to distinguish jaw motion from these competing sources and group detections from successive analysis windows into a single candidate jaw-motion event. The tutorial relates current assessment methods to physical changes accessible to wireless sensing. Numerical examples then explain how motion direction, overlapping reflections, and signal processing shape measurements. In 40 awake adults, we tested whether selected 2-s radar spectrograms could distinguish instructed grinding, other movements, and stillness in participants held out from training. Temporal sequence models achieved mean Macro-F1 scores of 88.32%-89.26%, outperforming the model that averaged features over the whole window (78.09%). An evidence ladder and validation protocol chart a path from controlled recognition to continuous overnight and multi-night monitoring. Although respiratory and cardiac motion can complicate jaw-motion attribution, we propose testing whether including them alongside jaw-motion measurements improves agreement with independently scored sleep events. Reliable nightly monitoring requires well-defined candidate-event boundaries, validation against an independent sleep reference, and explicit accounting of usable sleep observation time.",
+          "title": "Wireless Sensing for Sleep Bruxism Monitoring: What Radar Measures and What Needs Validation"
+        },
+        "2612.49670": {
+          "abs": "https://arxiv.org/abs/2612.49670",
+          "authors": [
+            "Haotian Rong",
+            "Yong Zeng",
+            "Xiaoli Xu",
+            "Ruoguang Li",
+            "Yutong Sun",
+            "Jialin Wang",
+            "Zhigang Zhong",
+            "Jie Xu",
+            "Cheng-Xiang Wang"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.49670",
+          "pdf": "https://arxiv.org/pdf/2612.49670",
+          "summary": "Channel knowledge map (CKM) is a promising technology to enable environment-aware low-altitude wireless networks, by providing location-specific channel priors in complex environments. However, constructing high-quality 3D CKMs for low-altitude applications remains challenging due to the complex spatial variations of wireless channels across different altitudes, limited channel observations, and the high computational complexity of 3D modeling. To address these challenges, this paper proposes 3DCKMDiff, a 3D CKM construction method based on the 2D generative diffusion model. By learning the joint distribution of channel knowledge across 2D slices of different altitudes, the proposed method captures 3D channel priors. Beyond observation-based reconstruction, we further investigate how incomplete physical environment information can be exploited to enhance CKM generation. To this end, an environment-aware fine-tuning strategy is designed to incorporate incomplete physical environment information while preserving the channel priors learned by the pre-trained diffusion model, thereby improving reconstruction accuracy. Simulation results demonstrate that the proposed 3DCKMDiff achieves superior accuracy in both channel gain map and angle of arrival (AoA) map construction tasks, while substantially reducing the number of model parameters compared with the 3D U-Net models.",
+          "title": "3DCKMDiff: Efficient 3D CKM Construction for Low-Altitude Urban Environments via 2D Diffusion and Environmental Fine-Tuning"
+        },
+        "2612.49714": {
+          "abs": "https://arxiv.org/abs/2612.49714",
+          "authors": [
+            "Yizhen Jia",
+            "Rong Fan",
+            "Wenqin Wang",
+            "Shunsheng Zhang",
+            "Limin Gui",
+            "Wenkai Jia"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.49714",
+          "pdf": "https://arxiv.org/pdf/2612.49714",
+          "summary": "Anti-jamming and clutter suppression in digital array radar are increasingly challenged by complex electromagnetic environments and cognitive electronic warfare. The performance of conventional analytical methods is limited by model mismatch, whereas purely data-driven deep learning methods often suffer from limited interpretability, poor generalization, and substantial training data requirements. These limitations can be mitigated by incorporating prior knowledge of radar physics into explainable artificial intelligence (AI) models. This article presents a comprehensive review of interpretable methods for anti-jamming and clutter suppression in digital array radar. The echo separation mechanisms of waveform-diverse radar, frequency diverse array radar, and multiple-input multiple-output radar are systematically compared. The statistical characteristics of ground, weather, and sea clutter are examined, together with the waveform correlation and spatial coherence of various types of interference. According to how physical knowledge is incorporated into neural networks, existing methods are classified into three categories, namely, physics-guided representation and constraint networks, model-driven learning and algorithm unrolling networks, and domain knowledge-embedded networks. For each category, the mechanisms through which physical knowledge enhances interpretability are analyzed, and representative methods are compared across different radar applications. Finally, key technical challenges and promising research directions are identified for the development of next-generation intelligent radar systems.",
+          "title": "A Review of Interpretable AI for Anti-Jamming and Clutter Suppression in Digital Array Radar"
+        },
+        "2612.49908": {
+          "abs": "https://arxiv.org/abs/2612.49908",
+          "authors": [
+            "Xiaofeng Chen",
+            "Chuangqiang Hu",
+            "Guorui Ma"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.49908",
+          "pdf": "https://arxiv.org/pdf/2612.49908",
+          "summary": "We determine how many projections suffice for rank-metric list decoding when some local decoder outputs are incorrect. At least $H$ outputs agree with the transmitted word, but their indices are unknown. For each set of $H$ retained blocks, we form the span of the local residual entries. If any two such spans intersect in dimension at least $a$, the uniform decoding radius is at least $\\lfloor(d-1+a)/2\\rfloor$ for minimum rank distance $d$. We give conditions for equality, including for nonlinear codes. For each prime power $q$ and positive integer $h$, we fix six received blocks of a length-$66h$ code with $H=3$. Four preselected projections recover the complete list through rank $\\lfloor31h/2\\rfloor$ by bounded-distance Gabidulin decoding. For $\\lfloor31h/2\\rfloor<T\\leqslant16h$, the minimum number is $(3+O(q^{-1}))q^{(2T-31h)(66h-T)}$ as $q$ grows, uniformly in $h,T$. At rank $15h$, the optimal worst-case counts are two projections and four single-block shortenings. With a first kernel independent of the remaining symbols, adaptive projection has optimal worst-case expected cost $5/4$. In five batches of 30 constructed inputs, projection used 31 calls against 46. It reduced mean online time by 12.2--16.6 relative to one call-minimizing shortening order. Shortening was faster on all 100 inputs with equal call counts. Projection was faster on the other 50.",
+          "title": "Rank-Metric Decoding with Incorrect Local Decoder Outputs"
+        },
+        "2612.49937": {
+          "abs": "https://arxiv.org/abs/2612.49937",
+          "authors": [
+            "Alejandro Parada-Mayorga",
+            "Dominique Guillot",
+            "Sebastian Cioaba"
+          ],
+          "categories": [
+            "eess.SP",
+            "math.CO"
+          ],
+          "comment": null,
+          "id": "2612.49937",
+          "pdf": "https://arxiv.org/pdf/2612.49937",
+          "summary": "We address the calculation of uniqueness sets of bandlimited signals defined on cographs. Exploiting the cotree representation of a cograph, we show that the bandwidth of the Paley--Wiener space propagates through the cotree by subtraction alone, and that every minimal uniqueness set is obtained by distributing a single conserved quantity --- which we call a \\emph{token} --- from the root of the cotree down to its leaves. This yields a complete characterization of the minimal uniqueness sets of any Paley--Wiener space of a cograph, together with a linear-time algorithm that requires neither spectral decompositions nor geodesic distances. As by-products we obtain a closed-form expression for the dimension of the Paley--Wiener space in terms of the cotree, and the identity relating the propagated bandwidth at a vertex to its degree. For complete multipartite graphs we characterize all minimal uniqueness sets in closed form, and for threshold graphs we prove that the vertices of lowest degree always constitute a uniqueness set of any Paley--Wiener space. We also exhibit a three-vertex cograph showing that comparing the degrees of a set of vertices with the bandwidth is neither a sufficient nor a necessary test for that set to be a minimal uniqueness set, which delimits the scope of the closed-form results. In numerical experiments, uniqueness sets computed from a cograph remain uniqueness sets for the low-frequency space of perturbed versions of the graph in most cases, although their conditioning deteriorates. This suggests that cographs can serve as simple models of graphs that are close to them.",
+          "title": "Uniqueness and Optimal Sampling Sets in the Paley--Wiener Space of Cographs"
+        },
+        "2612.49960": {
+          "abs": "https://arxiv.org/abs/2612.49960",
+          "authors": [
+            "Takanori Hara"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.IT"
+          ],
+          "comment": "This work has been submitted to the IEEE for possible publication",
+          "id": "2612.49960",
+          "pdf": "https://arxiv.org/pdf/2612.49960",
+          "summary": "This paper investigates a grant-free non-orthogonal multiple access (GF-NOMA) system in the presence of both timing offsets (TOs) and carrier frequency offsets (CFOs). To mitigate the effects of these offsets, we propose a receiver employing independent component analysis (ICA) and differential phase-shift keying (DPSK) for active user detection (AUD) and data detection without explicit channel estimation. The proposed receiver estimates the number of active users by averaging sample covariance matrices obtained from the interval over which the frames of all active users overlap. Each ICA classifier estimates and compensates for TOs based on the power of the separated signals, while DPSK mitigates the effects of CFOs. Furthermore, we propose a correlation-based soft combining scheme that exploits the estimated TOs and payload waveform correlations to combine the outputs of multiple ICA classifiers before ID decoding. Numerical results demonstrate the effectiveness of the proposed receiver in terms of AUD and data detection performance under imperfect time and frequency synchronization.",
+          "title": "ICA-Based Massive Grant-Free Access Design Under Imperfect Synchronization"
+        },
+        "2612.50020": {
+          "abs": "https://arxiv.org/abs/2612.50020",
+          "authors": [
+            "Boris Ryabko"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.50020",
+          "pdf": "https://arxiv.org/pdf/2612.50020",
+          "summary": "We propose a constrained coding method that exponentially reduces the encoding and decoding time complexity compared to previously known approaches. The proposed method combines arithmetic coding with a compact floating-point representation of the conditional probabilities used during the coding process, achieving a redundancy of at most 3 bits and a per-symbol time complexity of O(log^3 n) without performing arithmetic operations on $O(n)$-bit integers.",
+          "title": "Arithmetic Coding as a Tool for Accelerating Constrained Codes"
+        },
+        "2612.50069": {
+          "abs": "https://arxiv.org/abs/2612.50069",
+          "authors": [
+            "Tingting Wu",
+            "Lanqiang Li",
+            "Xianhong Xie"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.50069",
+          "pdf": "https://arxiv.org/pdf/2612.50069",
+          "summary": "We derive two upper bounds on the number of distinct nonzero Hamming weights of a repeated-root cyclic code of length N = p^sn over Fq , where q = p^r , s \\geq 1. At this length, the Frobenius substitution fails to permute the coordinates. By the Chinese remainder theorem, there is a unique unit b modulo N satisfying b = 1 (mod p^s) and b = q (mod n). The corresponding multiplier {\\mu}_b, which we call the canonical lift, stabilizes every cyclic code of length N over Fq . We obtain the first bound by adjoining {\\mu}_b to the group generated by cyclic shifts and nonzero scalar multiplications. For the second bound, we adjoin all multipliers that stabilize the code. Burnside's lemma reduces the evaluation of both bounds to computing fixed-subcode dimensions. For the canonical lift, a relative norm and a truncated p-adic valuation give closed formulas for these dimensions and the ranks of the lifting obstructions, even when p divides the order of the induced field automorphism. For the full multiplier stabilizer, we compute the contribution of each cycle of primary components from the rank of a matrix over a fixed field. Each matrix has at most p^s columns. For a family of binary repeated-root cyclic codes of length 2n, the lifted multiplier strictly improves the shift-and-scalar bound for every odd n \\geq 5. The full multiplier stabilizer gives a further strict improvement if and only if 2 does not generate the group of units modulo n.",
+          "title": "Upper Bounds on the Number of Nonzero Weights of Repeated-Root Cyclic Codes"
+        },
+        "2612.50120": {
+          "abs": "https://arxiv.org/abs/2612.50120",
+          "authors": [
+            "Han-Gyeol Lee",
+            "Jingon Joung",
+            "Hamid Jafarkhani"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "13 pages, 6 figures",
+          "id": "2612.50120",
+          "pdf": "https://arxiv.org/pdf/2612.50120",
+          "summary": "Differential space-time line coding (DSTLC) is a full spatial diversity technique for noncoherent communication with a single transmit antenna and multiple receive antennas. In DSTLC encoding, a power scaling factor for power normalization incurs amplitude ambiguity, limiting the use of non-constant modulus constellations. To address this limitation, this paper proposes a decision-feedback-based DSTLC scheme that estimates the power scaling factor from previously detected symbols at the receiver. The amplitude ambiguity can be resolved by using the estimated power scaling factor to compensate for power normalization at the receiver, and the proposed decision-feedback-based DSTLC scheme can use non-constant modulus constellations, including quadrature amplitude modulation. To evaluate the effect of error propagation on the performance, the approximate symbol error rate and mean error burst length are analyzed using a finite-state Markov model of the decision-feedback process. In addition, lower and upper bounds on the symbol error rate prove that the proposed scheme achieves full spatial diversity under quasi-static channels. The analyses show that the proposed scheme is robust against error propagation. Numerical results over time-varying channels verify the accuracy of the analyses and confirm that, for higher-order constellations, the proposed scheme can outperform conventional DSTLCs using phase-shift keying and amplitude and phase-shift keying, as well as differential space-time block coding using quadrature amplitude modulation.",
+          "title": "Decision-Feedback-Based Differential Space-Time Line Coding for Non-Constant Modulus Constellations"
+        },
+        "2612.50161": {
+          "abs": "https://arxiv.org/abs/2612.50161",
+          "authors": [
+            "Yibeltal Abebaw Molla",
+            "Abdul Karim Gizzini",
+            "Yahia Medjahdi",
+            "Ahmed Meddahi"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.AI"
+          ],
+          "comment": "This work has been submitted to the 2027 IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN) on December 31, 2026",
+          "id": "2612.50161",
+          "pdf": "https://arxiv.org/pdf/2612.50161",
+          "summary": "Deep Learning (DL) has emerged as a promising paradigm for wireless receivers, enabling Joint Channel Estimation and Signal Detection (JCESD) with superior performance over conventional methods. However, their black-box nature and high computational complexity hinder transparency, reliability, and practical deployment. To bridge this gap, we introduce X-CEED, an Entropy-CAM-based explainable artificial intelligence (XAI) framework. By integrating Shannon entropy measure, X-CEED effectively suppresses noisy and low-informative inputs, kernels, and layers while isolating critical decision-making features. The results reveal that DL-based JCESD reliably leverages pilot symbols to extract high-level representations from data symbols for Log-Likelihood Ratio (LLR) estimation. Furthermore, these explanations guide an XAI-assisted structural optimization process to efficiently compress the employed architecture. Experimental results demonstrate that X-CEED reduces the computational complexity of DenseNet and DeepRx JCESD models by 70.13% and 86.34%, respectively, while fully preserving bit error rate (BER) performance. These findings establish X-CEED as an interpretable and complexity-efficient solution for reliable DL-based physical-layer design.",
+          "title": "X-CEED: eXplainable CAM-based Entropy framework for joint Estimation and Detection"
+        },
+        "2612.50178": {
+          "abs": "https://arxiv.org/abs/2612.50178",
+          "authors": [
+            "Mengyuan Li"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "25 pages, 2 tables",
+          "id": "2612.50178",
+          "pdf": "https://arxiv.org/pdf/2612.50178",
+          "summary": "Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$. Felke showed that the differential uniformity of the power permutation $P(x)=x^{\\frac{q-1}{2}+3^m+1}$ over $\\mathbb{F}_q$ is either $3$ or $4$. In this paper, we prove that $P$ is differentially $4$-uniform and determine the differential spectrum of $P$ and its inverse by counting the solutions of a system of equations in four variables. Let $\\chi$ be the quadratic character of $\\mathbb{F}_q$. Multiplying $P^{-1}(x)$ by $\\chi(x)$ gives the known almost perfect nonlinear (APN) power function $F(x)=\\chi(x)P^{-1}(x)$. In counting the quadruples associated with $P$ and $F$, we are led to the same system in three variables with different conditions on the quadratic character of the third variable. We prove that the two sets of triples have the same cardinality. It follows that $\\omega_2(F)=4\\omega_4(P)$, where $\\omega_i(f)$ denotes the number of $b\\in\\mathbb{F}_q$ for which $f(x+1)-f(x)=b$ has exactly $i$ solutions. This equality also holds for a second family of ternary APN power functions having the same spectrum as $F$. By counting eighth powers of relative trace $2$ in $\\mathbb{F}_{q^2}$, we express both frequencies in terms of a quadratic character sum satisfying a second-order linear recurrence.",
+          "title": "Differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic"
+        },
+        "2612.50222": {
+          "abs": "https://arxiv.org/abs/2612.50222",
+          "authors": [
+            "Mustafa Furkan Beker",
+            "Ahmet Muaz Aktas",
+            "Sefa Kayraklik",
+            "Sultangali Arzykulov",
+            "Mehmet Nuri Akinci",
+            "Ali Gorcin"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "6 pages, 7 figures. Accepted to IEEE VTC2027-Spring",
+          "id": "2612.50222",
+          "pdf": "https://arxiv.org/pdf/2612.50222",
+          "summary": "Reconfigurable intelligent surfaces (RISs) and artificial noise (AN) are promising tools for securing multiuser wireless transmission. However, when AN protects several legitimate users, the reliability of each user depends jointly on the power allocation and on the sharing of the RIS elements. This paper investigates the physical layer security of an RIS-assisted system in which the binary phase-shift keying streams of two legitimate users (Bobs) are carried on the in-phase and quadrature components. A structured quadrature phase-shift keying AN superposed on both streams is canceled by the Bobs, whereas an eavesdropper (Eve) without AN cancellation remains impaired by the AN. A two-stage optimization framework is proposed to minimize the worst-user bit error rate (BER) while keeping the BER at Eve high. The framework first optimizes the power allocation among the AN and the two data streams at a reference RIS configuration, penalizing allocations that reduce the BER at Eve below a security threshold. Then, each binary RIS element is configured sequentially for the user with the currently larger BER, so that the element allocation between the Bobs is not fixed in advance. In this scheme, the BER at Eve approaches 0.5 as the AN power share increases relative to that of the data streams. Simulations and experimental measurements with a software-defined radio testbed and a binary RIS prototype show that the framework substantially improves the reliability of both legitimate users while Eve's reception remains degraded.",
+          "title": "BER-Driven Power and RIS Element Allocation for Secure Two-User Transmission with Artificial Noise"
+        },
+        "2612.50227": {
+          "abs": "https://arxiv.org/abs/2612.50227",
+          "authors": [
+            "Guangjin Pan",
+            "Zhiqiang Yuan",
+            "Minjie Tang",
+            "Lu Bai",
+            "Jeongwan Kang",
+            "Henk Wymeersch"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.LG",
+            "cs.NI",
+            "eess.SY"
+          ],
+          "comment": null,
+          "id": "2612.50227",
+          "pdf": "https://arxiv.org/pdf/2612.50227",
+          "summary": "Continuous user equipment (UE) tracking is required by many location-based services in 5G and 6G networks, but transmitting the positioning reference signal (PRS) in every slot occupies a large amount of time-frequency resources. This raises the question of how to allocate the PRS across base stations (BSs) and slots to track the UE with fewer resources. We study this problem where a central controller decides in each slot how many subcarriers each BS uses for the PRS, with the goal of minimizing a weighted sum of the PRS cost and the tracking error. We formulate it as a partially observable Markov decision process and decompose it into an estimation subproblem and a policy optimization subproblem. Since the UE mobility and the site-specific channel are unknown, we propose JEPA-Loc, which learns a world model based on the joint embedding predictive architecture (JEPA). The world model keeps a latent belief state of the UE, from which the position and the tracking error are predicted. The allocation policy is then trained by proximal policy optimization on trajectories imagined by the world model. Ray-tracing simulations show that JEPA-Loc achieves lower tracking errors than the baseline trackers across all considered PRS sizes and requires fewer PRS resources to achieve the same tracking accuracy.",
+          "title": "JEPA-Loc: Learning to Track with Fewer Wireless Resources via World Models"
+        },
+        "2612.50303": {
+          "abs": "https://arxiv.org/abs/2612.50303",
+          "authors": [
+            "Özlem Tuğfe Demir"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.IT"
+          ],
+          "comment": "5 pages, 3 figures, to appear in the Asilomar 2026 proceedings",
+          "id": "2612.50303",
+          "pdf": "https://arxiv.org/pdf/2612.50303",
+          "summary": "Extremely large aperture arrays operating in the near-field regime enable beamfocusing in both angle and distance. However, near-field beamfocusing studies often assume fully digital architectures with one radio-frequency (RF) chain per antenna, which is prohibitive for large arrays due to the hardware cost and power consumption. This paper considers array-of-subarray architectures, where the antennas of each subarray share one RF chain and transmit identical signals, as in industrial large-array implementations. We show that sharing an RF chain introduces a sinc-shaped amplitude taper over the aperture, since each subarray sees the user equipment from a different local angle. Then, we derive closed-form expressions for the focal gain loss, the focal shift, and the beam depth inflation as functions of the number of RF chains, the aperture, and the focal distance. The analysis reveals that the number of RF chains needed for a given focusing performance grows with the square of the aperture and decreases inversely with the focal distance. Numerical results show that a 256-antenna array at 7.5 GHz needs only 32 RF chains to focus at 40 m with at most 1 dB focal gain loss and 10\\% beam depth inflation.",
+          "title": "How Many RF Chains Are Needed for Near-Field Beamfocusing? Beam Depth Analysis of Array-of-Subarray Architectures"
+        },
+        "2612.50311": {
+          "abs": "https://arxiv.org/abs/2612.50311",
+          "authors": [
+            "Özlem Tuğfe Demir",
+            "Alva Kosasih"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.IT"
+          ],
+          "comment": "5 pages, 3 figures, to appear in Asilomar 2026 proceedings",
+          "id": "2612.50311",
+          "pdf": "https://arxiv.org/pdf/2612.50311",
+          "summary": "This paper considers an uplink integrated sensing and communication (ISAC) system, where a full-duplex base station (BS) transmits a probing signal to detect a passive target while it receives the data of multiple user equipments (UEs), and a swarm of network-controlled repeaters (NCRs) assists both functionalities. Since the NCRs observe the target from different angles, the target reflects the signal of each path with a different and unknown coefficient. We utilize the generalized likelihood ratio test (GLRT) detector, which does not require the statistics of the reflection coefficients. We then maximize the sensing signal-to-noise ratio (SNR), which is the sum of the strengths of the echo paths, subject to the uplink signal-to-interference-plus-noise ratio (SINR) requirements, and we propose an alternating optimization of the uplink powers and the illumination power, where the powers are updated by a fixed-point iteration and the sensing SNR improves monotonically. Numerical results show that the joint design increases the detection probability from 0.30 to 0.76 at a 10 dB uplink SINR target compared to UEs that transmit with full power, and it achieves a higher detection probability with 8 probing symbols than a fixed beamformer with 16 symbols.",
+          "title": "Uplink-Aware Target Detection in Swarm NCR-Assisted ISAC"
+        },
+        "2612.50432": {
+          "abs": "https://arxiv.org/abs/2612.50432",
+          "authors": [
+            "Witold Sikora"
+          ],
+          "categories": [
+            "cs.IT",
+            "math.NT"
+          ],
+          "comment": null,
+          "id": "2612.50432",
+          "pdf": "https://arxiv.org/pdf/2612.50432",
+          "summary": "A generalized Reed-Solomon (GRS) code with evaluation set $A\\subseteq\\mathbb{F}_q$ can be made self-dual exactly when the quadratic characters $\\eta(P'(a))$, $a\\in A$, are all equal, where $P=\\prod_{a\\in A}(x-a)$; extended GRS codes satisfy a similar criterion. We study the joint distribution of these $n=|A|$ signs for a random $n$-set $A$. Their product is fixed, and we prove that, apart from this one constraint, they are equidistributed, with relative error at most $2^{-n/2-1}$ whenever $n\\le\\sqrt{q}/7$. As a consequence, MDS self-dual codes of every admissible length $L$ exist over $\\mathbb{F}_q$ as soon as $q\\ge 16L^2$, and asymptotically as soon as $q\\ge(4+o(1))L^2$; the explicit thresholds known before were exponential in $L$. We also count the evaluation sets of self-dual GRS codes asymptotically for all lengths up to order $\\sqrt{q}$; such counts were known before only for $n=o(q^{1/4})$. The proof writes the distribution of the signs as a sum of character sums of polynomials and bounds them by Weil's bound. The key point is a symmetry that allows us to work only with polynomials of degree at most $n/2$. The same expansion gives exact results: closed formulas for small lengths, including length $8$, where the count is governed by the numbers of points on elliptic curves; an exact relation between GRS and extended GRS codes of the same length; and, for every odd $q$, the complete list of lengths up to $14$ of self-dual GRS and extended GRS codes. Every admissible length occurs except for seven pairs $(q,L)$, all with $q\\le L+5$. For four of these pairs we exhibit MDS self-dual codes that are neither GRS nor extended GRS codes.",
+          "title": "Equidistribution of quadratic characters at the roots of a polynomial, and self-dual generalized Reed-Solomon codes"
+        },
+        "2612.50465": {
+          "abs": "https://arxiv.org/abs/2612.50465",
+          "authors": [
+            "Jonathan N. Gois",
+            "Wesley L. Passos",
+            "Marcel W. R. da Silva",
+            "José F. de Rezende",
+            "Valmir C. Barbosa"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.50465",
+          "pdf": "https://arxiv.org/pdf/2612.50465",
+          "summary": "Max-min fair power allocation in cell-free massive MIMO is challenging when the access points (APs) are distributed among multiple central processing units (CPUs), since no single CPU has all the channel information needed to evaluate the users' true signal-to-interference-plus-noise ratios (SINRs). We propose a distributed method split into two stages. In the first stage, each AP applies fractional power control using only large-scale fading coefficients. In the second, the CPUs iteratively balance the user SINRs under per-AP power constraints, exchanging only aggregate amplitude matrices: each CPU sends a number of real values that depends only on the number of users, regardless of the number of APs. We prove that this exchange exactly reconstructs the SINRs induced by the available channel estimates and, under a reachability assumption, is dimensionally minimal among continuous, memoryless, one-shot protocols. In simulations, three iterations raise the median minimum spectral efficiency from 1.77 to 2.34 bit/s/Hz with maximum-ratio precoding and from 2.22 to 3.15 bit/s/Hz with partial minimum mean-square error (P-MMSE) precoding, whereas local regularized zero-forcing and local P-MMSE precoding show no appreciable gain over their best local allocation at this budget. The proposed distributed method is therefore scalable with network densification, as more APs can be deployed without increasing the size of the messages exchanged between CPUs.",
+          "title": "Scalable two-stage power allocation for max-min fairness in multi-CPU cell-free massive MIMO"
+        },
+        "2612.50475": {
+          "abs": "https://arxiv.org/abs/2612.50475",
+          "authors": [
+            "Mohammad Mahdi Mojahedian",
+            "Musa Furkan Keskin",
+            "Fan Liu",
+            "Visa Koivunen",
+            "Henk Wymeersch"
+          ],
+          "categories": [
+            "cs.IT",
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.50475",
+          "pdf": "https://arxiv.org/pdf/2612.50475",
+          "summary": "As integrated sensing and communications (ISAC) systems scale to higher frequencies, oscillator phase noise (PN) emerges as a severe performance-degrading impairment. In orthogonal frequency division multiplexing (OFDM) radar, PN-induced inter-carrier interference (ICI) from strong targets creates a dense interference floor that masks weaker echoes. Conventional 2D-FFT processing and standard interference cancellation fail under these conditions, yielding spurious detections and missed targets. To address this, we propose a multi-target detection algorithm based on the orthogonal matching pursuit (OMP) framework. By integrating a hybrid maximum likelihood/maximum a posteriori (ML/MAP) estimator in a monostatic setting with a shared noisy local oscillator, the algorithm jointly estimates the delay, Doppler, and target-specific differential PN realization, enabling the precise reconstruction and cancellation of strong-target ICI footprints. Simulations confirm that the proposed PN-aware OMP algorithm effectively suppresses interference, reduces spurious detections, and successfully identifies weak targets that traditional methods fail to detect.",
+          "title": "Successive Multi-Target Detection in OFDM ISAC Systems Under Phase Noise"
+        },
+        "2612.50488": {
+          "abs": "https://arxiv.org/abs/2612.50488",
+          "authors": [
+            "Thuan Van Le",
+            "Nguyen Cong Luong",
+            "Duc-Tan Tran",
+            "Thai-Hoc Vu",
+            "Trong-Dai Hoang",
+            "Vo Nguyen Quoc Bao",
+            "Ngo Hoang Tu",
+            "Huy T. Nguyen"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": "This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible",
+          "id": "2612.50488",
+          "pdf": "https://arxiv.org/pdf/2612.50488",
+          "summary": "Internet of Things (IoT) links are hard to protect by conventional means. Devices cannot afford heavy cryptography or large antenna arrays, eavesdroppers are passive, and dense deployments place them close to legitimate receivers, which is exactly where fixed-array physical-layer security (PLS) is weakest. Movable antennas (MAs), fluid antenna systems (FAS), and pinching-antenna systems (PASS) change this premise by making the radiating position a design variable, so that the channel itself, and not only the transmitted signal, can be shaped against an adversary. This survey argues that the security value of such spatial reconfiguration is not set by how far an antenna can move but by three mismatches between the defender and the adversary: the spatial scale of the feasible set relative to the receiver-eavesdropper separation, the reconfiguration time relative to channel and adversary dynamics, and the information each side holds about the other. We use this space-time-information view to read the MA, FAS, and PASS security literature on eavesdropping, covert communication, jamming, secure sensing, and key generation. Simple simulations make the axes concrete. With the eavesdropper 0.2 m from the receiver, position control alone raises the secrecy rate of a fixed radiator by up to 8.3 times, whereas 15 dB of extra transmit power adds only 0.07\\,bit/s/Hz, and a larger movement region degrades a design whose eavesdropper-angle uncertainty is not calibrated. The same three ingredients decide whether an adversary can turn reconfiguration against the defender, and they yield IoT-specific design rules and open problems.",
+          "title": "Physical-Layer Security for IoT with Movable, Fluid, and Pinching Antennas: A Space-Time-Information Perspective"
+        },
+        "2612.50508": {
+          "abs": "https://arxiv.org/abs/2612.50508",
+          "authors": [
+            "Yiqian Liang"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "36 pages, 2 figures",
+          "id": "2612.50508",
+          "pdf": "https://arxiv.org/pdf/2612.50508",
+          "summary": "A causal quantizer must meet a global error bound on every input. A finer bound applies when the input is close to the preceding reconstruction. How many transmissions determine the alphabet size needed for indefinite operation? We answer this question for ordered vectors under maximum coordinate error. For fixed real tolerances, the exact minimum stabilizes after finitely many transmissions. Even in one dimension the first increase from one symbol to two can be delayed arbitrarily. At high resolution, the leading term in dimension d is determined by at most 2d + 1 transmissions, including initialization. This bound is sharp. For fixed positive global and trigger radii, we give a geometric formula for the leading coefficient at every horizon. We also characterize the first horizon at which it reaches its limiting value. When all three radii vary, a uniform bound holds from the dimension-dependent cutoff onward. Its remainder has optimal order over the full parameter range. For rational radii, exact feasibility can be decided by a finite recursion over reconstruction states. The converses allow arbitrary causal memory.",
+          "title": "Causal Quantization of Ordered Vectors: Finite Horizons and High-Resolution Limits"
+        },
+        "2612.50537": {
+          "abs": "https://arxiv.org/abs/2612.50537",
+          "authors": [
+            "Sagnik De",
+            "Anil Kumar Gupta"
+          ],
+          "categories": [
+            "eess.SP",
+            "cs.LG"
+          ],
+          "comment": "16 pages, 6 figures, 5 tables",
+          "id": "2612.50537",
+          "pdf": "https://arxiv.org/pdf/2612.50537",
+          "summary": "Consumer wearable smartwatches record single-lead (Lead I) ECGs, whereas reference algorithms rely on diagnostic 12-lead recorders. To quantify the resulting signal gap, this study analyzes 647 thirty-second Garmin Venu 3 Lead I tracings (128 Hz) recorded simultaneously with Mason-Likar 12-lead ECGs (500 Hz) from 32 healthy adults at rest before and after exercise, yielding 601 aligned pairs without clinician-adjudicated diagnoses. Cross-spectral analysis characterizes the effective passband; beat morphology, ST-segment bias, and 30 s HRV are evaluated with Pan-Tompkins and Hilbert-envelope detectors; and 8-fold subject-grouped cross-validation compares robust Wiener filters with a 6,481-parameter 1D residual CNN (ResCNN). Median clinical Lead I energy above 64 Hz is 0.0007% (mean 0.001%), ruling out 128 Hz sampling as the primary limit. Instead, the wearable shows linear midband gain (5-22 Hz, median +0.96 dB, coherence 0.887), a steep low-pass cutoff near 24-25 Hz (-20.6 dB at 30 Hz), and sub-2 Hz drift ($\\gamma^2 \\le 0.10$). Negative ST bias appears in 98.7% of windows (median -40.1 $\\mu$V), and filtering clinical Lead I to 1.5-25 Hz cuts this bias by 74% (-10.1 $\\mu$V). Both detectors confirm an HRV threshold, with RMSSD MAE of 0.70-0.71 ms at $F_1 = 1.0$ versus 66.0-81.3 ms at $F_1 < 1.0$. All three unmodified wearable AF labels arise in one 19-year-old with high cyclical RR variability. On held-out subjects, the three-initialization ResCNN ensemble attains median $r = 0.944$, SNR +9.13 dB, LSD 2.68 dB, ST bias -1.1 $\\mu$V, and beat correlation 0.986. Overall, wearable Lead I distortion stems primarily from a 1.2-25 Hz passband and drift, and passband matching, RR artifact filtering, and lightweight adaptation markedly improve clinical agreement.",
+          "title": "Signal Distortion, ST-Segment Bias, and Waveform Adaptation in Simultaneous Wearable Smartwatch and 12-Lead Electrocardiograms"
+        },
+        "2612.50538": {
+          "abs": "https://arxiv.org/abs/2612.50538",
+          "authors": [
+            "Alexandre L. M. Levada"
+          ],
+          "categories": [
+            "cs.IT",
+            "cond-mat.stat-mech",
+            "physics.app-ph",
+            "physics.data-an"
+          ],
+          "comment": "26 pages and 15 figures",
+          "id": "2612.50538",
+          "pdf": "https://arxiv.org/pdf/2612.50538",
+          "summary": "How many spatial modes of a Gaussian random field must we observe to tell which of two images came first? We consider a stationary scalar field on a two-dimensional lattice with a local asymmetric drift. An observer retains a disk of long wavelengths at a fixed frame interval. We first assume known dynamics. The optimal decision combines signed areas traced by pairs of field amplitudes. At fixed distance from criticality, reaching any fixed accuracy strictly between chance and certainty requires a number of real Fourier coordinates proportional to the square root of the number of sites. In the critical window a bounded number suffices, and any diverging subextensive disk yields vanishing error while capturing a vanishing share of entropy production. When the two independent pairs share an unknown nonzero local drift, one labeled pair calibrates the direction of playback for the other. Pooling signed areas then yields vanishing error under the same spatial scaling as the known-drift classifier. A contrasting nonlocal drive makes even complete movies reversible at resonant frame intervals. These results separate the spatial information needed to recognize the arrow of time from the dissipation that generates it.",
+          "title": "Detecting the Arrow of Time in Gaussian Random Fields Near Criticality"
+        },
+        "2612.50546": {
+          "abs": "https://arxiv.org/abs/2612.50546",
+          "authors": [
+            "Xiaoqiang Wang",
+            "Jing Qiu",
+            "Yaozong Zhang",
+            "Dabin Zheng"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": null,
+          "id": "2612.50546",
+          "pdf": "https://arxiv.org/pdf/2612.50546",
+          "summary": "Let $q=2^m$, where $m\\ge5$ is odd. We use polynomial evaluation to construct near-MDS additive codes over $\\F_{q^2}$ with parameters $(q+1,(q^2)^{q-5},6)_{q^2}$. The distinct supports of their minimum-weight codewords form nontrivial simple $5$-$(q+1,6,(q-8)/2)$ designs. To the best of our knowledge, this is the first explicit infinite family of near-MDS additive codes of unbounded length whose distinct minimum supports form nontrivial simple $5$-designs. We determine the multiplicities of the minimum supports and their frequencies. The supports of multiplicity greater than one form a subdesign isomorphic to the Tang--Ding $4$-design. The minimum supports of the trace duals form the complementary designs, and complementary supports have equal multiplicities. These results yield the weight distributions of the codes and their trace duals.",
+          "title": "An Infinite Family of Near-MDS Additive Codes Supporting $5$-Designs"
+        },
+        "2612.50565": {
+          "abs": "https://arxiv.org/abs/2612.50565",
+          "authors": [
+            "Sergei Gorbunov"
+          ],
+          "categories": [
+            "cs.IT",
+            "eess.SP"
+          ],
+          "comment": "5 pages, 2 figures",
+          "id": "2612.50565",
+          "pdf": "https://arxiv.org/pdf/2612.50565",
+          "summary": "A detector can retain every interaction involving a target symbol and still report incorrect bit probabilities. For finite alphabets and a fixed auxiliary factorization, we decompose the normalized bit log-likelihood ratio correction into signed contributions from connected disagreements between two words drawn independently from the physical and auxiliary posteriors. For binary quadratic metrics with identical linear terms, only residual couplings crossing the component boundary enter the conditional odds of its two orientations. We derive a sharp lower bound on component size and illustrate the mechanism in MIMO and SEFDM.",
+          "title": "Which Symbol Changes Contribute to an LLR Correction in Approximate Soft Detection?"
+        },
+        "2612.50617": {
+          "abs": "https://arxiv.org/abs/2612.50617",
+          "authors": [
+            "Mohammad Salahshour"
+          ],
+          "categories": [
+            "cs.IT",
+            "cs.LG"
+          ],
+          "comment": "17 pages, 5 figures, 1 table",
+          "id": "2612.50617",
+          "pdf": "https://arxiv.org/pdf/2612.50617",
+          "summary": "When two systems represent the same data differently, a translation gives them common ground. How much of that translation they must store can depend on questions they never have to answer. Here we show that a translation compressed for known questions may not support later ones. In image networks, a translation compressed for five yes-or-no questions yielded 48% balanced accuracy on five later ones, compared with 90% without compression and 50% for random guessing. We prove in a model that the leading storage cost per halving of the error grows linearly with dimension when the next question is known and quadratically when its direction is unrestricted. With partial knowledge, this cost rises in steps as the tolerance falls below successive scaled widths. Between trained networks, storing only what a list of possible questions required took 41-45% fewer bytes than uniformly quantizing the full translation under the same accuracy criterion.",
+          "title": "The geometry of an uncertain future sets the cost of common ground"
+        },
+        "2612.50645": {
+          "abs": "https://arxiv.org/abs/2612.50645",
+          "authors": [
+            "Ying Shang",
+            "Yiwei Zhang"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "To be revised and submitted soon",
+          "id": "2612.50645",
+          "pdf": "https://arxiv.org/pdf/2612.50645",
+          "summary": "The sequence reconstruction problem over deletion channels seeks to uniquely recover a sequence from multiple noisy reads affected by deletions, and plays a key role in current DNA data storage. Let $B_t(\\boldsymbol{x})$ denote the error ball centered at a codeword $\\boldsymbol{x}$, which consists all the possible output of a $t$-deletion channel when transmitting $\\boldsymbol{x}$. A central problem for sequence reconstruction is to characterize the intersection sizes of deletion balls. In particular, it is known that for sufficiently large $n$ and distinct $\\boldsymbol{x},\\boldsymbol{y}\\in\\{0,1\\}^n$ with deletion distance at least $t$, the maximum intersection size of $|B_t(\\boldsymbol{x})\\cap B_t(\\boldsymbol{y})|$ is $M_t \\triangleq \\binom{2t}{t}$. Sun and Ge proposed the definition of $t$-deletion feasibility for an integer $M$, in the sense that there exist $\\boldsymbol{x},\\boldsymbol{y}\\in\\{0,1\\}^n$ with deletion distance at least $t$ such that $|B_t(\\boldsymbol{x})\\cap B_t(\\boldsymbol{y})|$ is exactly $M$. They further conjectured that every integer below $M_t$ is feasible. In this paper, for every $t\\geq 3$ we disprove this conjecture by showing that the three largest feasible values are $M_t$, $M_t - 1$, and $M_t - t$, i,e, the $t - 2$ integers from $M_t - t + 1$ to $M_t - 2$ form a non-feasible gap. Moreover, we explicitly characterize the necessary and sufficient conditions for the pairs $\\boldsymbol{x},\\boldsymbol{y}$ attaining these intersection sizes. As a direct byproduct, we show that from a $t$-deletion-correcting code one can get a $t$-deletion-reconstruction code using $M_t-t+1$ reads (and even less upon closer analysis), by screening out the pairs with intersection sizes exactly $M_t$ or $M_t-1$. This procedure only requires $\\log\\log n + O_t(1)$ additional bits.",
+          "title": "Intersection Sizes of Binary Deletion Balls: Settling a Conjecture by Sun and Ge"
+        },
+        "2612.50680": {
+          "abs": "https://arxiv.org/abs/2612.50680",
+          "authors": [
+            "Alireza Shokrani",
+            "Mohammad M. Mojahedian",
+            "Rouhollah Amiri",
+            "Mohammad H. Yassaee"
+          ],
+          "categories": [
+            "cs.IT",
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.50680",
+          "pdf": "https://arxiv.org/pdf/2612.50680",
+          "summary": "In wideband line-of-sight (LoS) multiple-input multiple-output (MIMO) links, the spatial-wideband effect causes inter-stream interference. To mitigate this effect, we develop a rate-aware design of per-antenna true-time delays at both arrays, accommodating fixed precoding and combining within each subband. A second-order expansion of spectral efficiency yields a concave quadratic objective, whose unconstrained maximizer follows from a linear system. Numerical results demonstrate substantial spectral efficiency gains over conventional delay-spread minimization, particularly with few subbands, while iterative refinement provides only marginal additional gains.",
+          "title": "Rate-Aware True-Time-Delay Design for Wideband Line-of-Sight MIMO"
+        },
+        "2612.50709": {
+          "abs": "https://arxiv.org/abs/2612.50709",
+          "authors": [
+            "Guoqiang Ren"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "17 pages, 2 figures, 5 tables",
+          "id": "2612.50709",
+          "pdf": "https://arxiv.org/pdf/2612.50709",
+          "summary": "We study whether conditional entropy determines the finite, fixed-length memory needed to attain a specified decision risk. Embedding established regular hypergraph constructions in strictly positive, doubly stochastic two-level transition matrices gives channels with identical row and column probability multisets and equal Shannon capacity. Nevertheless, their optimal memory budgets differ. We derive exact finite-menu risk curves: for $n = 6 \\times 2^q$ states, the two constructions require $q+1$ and $q+2$ bits, respectively, through an explicit range of regret tolerances in this class. For a four-bit random-access problem with a fixed three-bit archive, we prove that four canonical reconstruction sets suffice for every conditional posterior. This exact exclusion-cost realization separates irreducible historical uncertainty from compression regret. At age two, two four-state processes with matching conditional entropy yield optimal one-bit excess errors of 0.4525 and 0.5500 percentage points. Their minimum memory budgets at a tolerance of 0.5 percentage points are one and two bits, respectively. Independent exhaustive computation reproduces all 96 analytical conditions. A fixed-seed replay of 24 paired simulation batches reproduces the archived records, consistent with the predicted one-bit risk difference. The examples identify how decision compatibility, rather than posterior entropy alone, can determine finite task-specific memory requirements.",
+          "title": "Equal Entropy, Unequal Memory: Decision Compatibility and an Exact Random-Access Counterexample"
+        },
+        "2612.50829": {
+          "abs": "https://arxiv.org/abs/2612.50829",
+          "authors": [
+            "Szymon Tworz",
+            "Wawrzyniec Bieniawski"
+          ],
+          "categories": [
+            "cs.IT",
+            "cs.FL"
+          ],
+          "comment": "8 pages, 4 figures, 5 tables",
+          "id": "2612.50829",
+          "pdf": "https://arxiv.org/pdf/2612.50829",
+          "summary": "Two length-twelve binary words share all repeats, their counts and maximum disjoint counts. Five compression measures (LZ76, LZ77, LZW, Re-Pair and Sequitur) agree in both reading directions, yet the assembly indices (ASIs) are seven and eight. Over growing alphabets the additive gap can grow linearly with word length. All five measures reverse the ASI ranking for a second pair. At length fifteen the reversal survives all Re-Pair digram ties and both LZ77 overlap conventions. Across 28,000 tRNA shuffles, the Spearman correlation of ASI with LZW is 0.863 when pooled, but its mean within source sequences stays below 0.02 in either reading direction.",
+          "title": "Assembly Theory and the Limits of Compression Measures"
+        },
+        "2612.50837": {
+          "abs": "https://arxiv.org/abs/2612.50837",
+          "authors": [
+            "Jie Yang",
+            "Wanchen Hu",
+            "Yi Song",
+            "Shuangyang Li",
+            "Burak Çakmak",
+            "Lei Liu",
+            "Xin Wang",
+            "Giuseppe Caire"
+          ],
+          "categories": [
+            "eess.SP"
+          ],
+          "comment": null,
+          "id": "2612.50837",
+          "pdf": "https://arxiv.org/pdf/2612.50837",
+          "summary": "This paper investigates per-layer random multiplexing (RM) for multiple-input multiple-output orthogonal frequency division multiplexing (MIMO-OFDM) systems to achieve shaping gain and enhanced spectral efficiency (SE) while using standard equispaced and finite QAM alphabets without probabilistic or geometric shaping. The proposed layered RM introduces a \\textit{compression factor} as an additional design variable to adjust the number of modulation symbols on each spatial layer alongside the modulation and coding scheme (MCS). Moreover, its layered structure enables a low-complexity orthogonal approximate message passing (OAMP) detector, whose linear equalization reduces to diagonal operations in the eigen-domain, avoiding large matrix inversions. We provide a thorough performance evaluation based on the replica-symmetric (RS) analysis, which characterizes the system performance by a set of fixed-point equations. We highlight the existence of multiple fixed-points and derive the analytical upper bounds on the corresponding mutual information gap and the critical compression factor that introduces the \\textit{phase transition}. Based on our analysis, joint compression and MCS optimization is proposed under both instantaneous channel and statistical channels, under given predicted block error rate (BLER) constraints. Our numerical results demonstrate a significant shaping gain achieved by using small constellations and well-optimized compression factor, which goes beyond the state-of-the-art results obtained by rate-compatible 5G MCS over a large range of SEs.",
+          "title": "Achieving High Shaping Gain for MIMO-OFDM via Per-Layer Random Multiplexing with Compression"
+        },
+        "2612.50946": {
+          "abs": "https://arxiv.org/abs/2612.50946",
+          "authors": [
+            "Henry D. Pfister"
+          ],
+          "categories": [
+            "cs.IT",
+            "cs.CC"
+          ],
+          "comment": "40 pages, extended version of a submission to ISIT 2027",
+          "id": "2612.50946",
+          "pdf": "https://arxiv.org/pdf/2612.50946",
+          "summary": "A self-contained analysis is given for nested symmetric codes on binary memoryless symmetric channels. For Reed-Muller (RM) codes, it establishes vanishing block error probability up to capacity without using Fourier analysis, hypercontractivity, list decoding, or bounds on the weight enumerator. Like previous work, the idea is to combine many weak estimates of a target bit. The difference is better control of the dependence between these estimates. Each estimate is defined by puncturing the code down to a subset of indices containing the target bit and computing the target's extrinsic probability given channel observations of all other bits in the subset. Finner's inequality, which is an improved version of Hölder's inequality, then proves that combining all of these estimates results in a bit-error probability for the target that is much smaller than in previous approaches. For RM codes, one can choose the subsets to be affine subspaces of the binary index space that contain the target coordinate. In addition, this argument extends to camellia codes and to generalized Reed-Muller codes over non-binary fields on symmetric non-binary channels.",
+          "title": "Yet Another Proof that Reed-Muller Codes Achieve Capacity"
+        },
+        "2612.50966": {
+          "abs": "https://arxiv.org/abs/2612.50966",
+          "authors": [
+            "Ajay Mohanan"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "6 pages, 1 figure, 1 table. IEEEtran journal format",
+          "id": "2612.50966",
+          "pdf": "https://arxiv.org/pdf/2612.50966",
+          "summary": "We study small-erasure expansions of cycle-balanced dual bounds for the binary erasure channel under the $(1,\\infty)$ runlength constraint. Explicit output-history test distributions give locally analytic branches at every finite memory. We prove that every memory at least two matches the known capacity value and first derivative, and that every memory at least three shares one quadratic coefficient, in closed form. With an explicit first-order Markov input this bounds the limiting second-order behaviour of capacity by exact expressions, with no second-order capacity expansion assumed. Ten coefficients are computed, with numerical evidence for a stabilisation conjecture.",
+          "title": "Small-Erasure Expansions of Dual Bounds for the $(1,\\infty)$-Constrained BEC"
+        },
+        "2612.50986": {
+          "abs": "https://arxiv.org/abs/2612.50986",
+          "authors": [
+            "Qi Chen",
+            "Minquan Cheng"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "81 pages, 2 figures",
+          "id": "2612.50986",
+          "pdf": "https://arxiv.org/pdf/2612.50986",
+          "summary": "For any positive integer n, an n-column array is quasi-uniform if, in every projection onto a nonempty set of columns, all tuples that occur have the same multiplicity. A profile prescribes the number of distinct tuples in each such projection. It is realizable if some quasi-uniform array has exactly these counts. We characterize realizability for three columns in terms of coverings of biregular bipartite graphs and give explicit constructions. For arbitrary alphabet sizes, the coordinatewise logarithm of every three-column profile satisfying the elementary divisibility and size conditions is the entropy function of three finite-valued random variables. Consequently, information inequalities cannot rule out any such profile. When the alphabet sizes are pairwise coprime (type A), exactly one profile is realizable. The distinct rows of every realization form the full Cartesian product. For alphabet sizes pq, pr, qr with p, q, r pairwise coprime (type B), we classify all profiles with at most 3pqr distinct rows. Among profiles in this range that satisfy the elementary conditions, exactly five are unrealizable up to column permutation. For equal alphabet sizes (type C), we classify all admissible profiles with common alphabet size at most nine. We also give an eventual divisibility criterion for realizability when all profile entries except the first alphabet size are scaled together.",
+          "title": "Quasi-Uniform Arrays With Three Columns"
+        },
+        "2612.51166": {
+          "abs": "https://arxiv.org/abs/2612.51166",
+          "authors": [
+            "Robin Wydaeghe"
+          ],
+          "categories": [
+            "cs.IT"
+          ],
+          "comment": "46 pages, 2 figures. Partial formal verification in Lean",
+          "id": "2612.51166",
+          "pdf": "https://arxiv.org/pdf/2612.51166",
+          "summary": "We construct a finite Gaussian relay network whose capacity is a noncomputable real number. One source sends one message to one destination. Each node has a single antenna. The gains are rational, the relays are strictly causal and the noises are independent standard white Gaussian processes. Computing the capacity of this fixed network to arbitrary precision is Turing equivalent to solving the halting problem. More generally, the capacities of finite acyclic networks in this model with unit power at every transmitter are exactly the finite limits of computable nondecreasing sequences of nonnegative rational numbers. On the same graph we can obtain every positive such limit by varying only the link gains, all positive and each with a finite binary expansion. The sum capacities of scalar Gaussian interference channels with rational gains and unit powers have exactly the same range, including zero. One fixed number of users suffices. Given a relay network with $N$ nodes, one algorithm can estimate its capacity with a worst-case error of order $N$ bits per use for unrestricted gains and of order $\\log N$ for gains of magnitude at most one. Both orders are optimal, even if we give the algorithm an explicit formula for the cut-set bound.",
+          "title": "The uncomputability of Gaussian network capacity"
+        }
+      },
+      "sources": {
+        "cs.IT": {
+          "announcement": "2027-01-01",
+          "complete": true,
+          "total": 55
+        },
+        "eess.SP": {
+          "announcement": "2027-01-01",
+          "complete": true,
+          "total": 36
+        }
+      },
+      "status": "no_new_content",
+      "targets": [
+        "cs.IT",
+        "eess.SP"
+      ]
     }
   },
   "transport": {
-    "last_response_at": 1798793496.456455,
-    "next_allowed_at": 1798793511.456455
+    "last_response_at": 1798877922.2562196,
+    "next_allowed_at": 1798877937.2562196
   },
   "version": 1
 }
